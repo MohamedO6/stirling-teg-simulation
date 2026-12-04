@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/stirling-teg-repo/validation.py", line 111, in <module>
+    f"{u['gross_convention_W']:.0f} W / {u['gross_convention_eta']*100:.1f} %")
+       ~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'gross_convention_W'
