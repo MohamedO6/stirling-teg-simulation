@@ -87,3 +87,23 @@ commit `76d3d75` (main). One dated entry per completed step.
   conversion of source heat BASE discards below its heater outlet and
   only 102 W (1.9 %) is a separate-cooling advantage (counterfactual:
   A cold junctions raised to the BASE cold-end temperature).
+
+## 2026-12-04 — Step 7: hypothesis test (WS6) + property treatments
+- Pre-registered hypothesis: B crosses to net-positive at a ZT
+  multiplier s* ~ 4 (first-order ZT/4 accounting). RESULT: REFUTED by
+  the full coupled model. Gains improve monotonically with s but
+  saturate at -81..-88 W; no crossing at s <= 10 in any cooling
+  scenario (water -88, air mild -85, air hot -81 W at s = 10).
+  Mechanism: scaling ZT via alpha up / k down cuts the bank's thermal
+  conductance, so absorbing the full rejected stream forces a larger
+  junction delta-T and a larger cold-end rise; the residual deficit at
+  s = 10 is the size of the fixed 6 K interface penalty alone
+  (~6 K x 16.9 W/K ~ 100 W). The series-insertion bottleneck is
+  ARCHITECTURAL, not material: no material advance within this
+  architecture rescues cold-end insertion. A partial-bypass (parallel)
+  architecture is identified as future work, not modelled here.
+- Property treatments on the traceable tables: slice study 5-40 K
+  spans 5.52-5.61 kW delivered (+-1.5 %); PbTe-stage k_f 1.05/1.15/1.30
+  -> stack 5,608/5,324/4,966 W (-5 %/-11 %); n-leg specimen swap
+  (Ghosh ref 104 for ref 105) -> stack 5,822 W (+3.8 %). Property-data
+  uncertainty on A's stack: roughly +-4..-11 %, no verdict changes.

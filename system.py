@@ -19,14 +19,17 @@ BI2TE3 = TEGModule()                                            # 127 cpl, 1.4x1
 PBTE = TEGModule(leg_area=2e-3 * 2e-3, leg_len=2e-3, material="pbte")
 
 
-def engine_point(Th, Tk, p_mean=4.13e6, f=F_HZ, fast=False, eps_regen=None, dp_factor=1.0):
+def engine_point(Th, Tk, p_mean=4.13e6, f=F_HZ, fast=False, eps_regen=None,
+                 dp_factor=1.0, **ladder_kw):
     """Returns dict: W_net, Q_h, Q_k (all W), plus per-cycle values.
     Delegates to losses.ladder_point (rhombic kinematics, free-flow Ergun
-    convention, shuttle loss included) -- upgraded 2026-12-04."""
+    convention, shuttle loss included) -- upgraded 2026-12-04.
+    ladder_kw forwards regen_area / kinematics / shuttle for the
+    model-form sensitivity runs."""
     from losses import ladder_point
     out = ladder_point(Th, Tk, p_mean=p_mean, f=f,
                        eps_regen=(EPS_R if eps_regen is None else eps_regen),
-                       dp_factor=dp_factor, fast=fast)
+                       dp_factor=dp_factor, fast=fast, **ladder_kw)
     return out
 
 
