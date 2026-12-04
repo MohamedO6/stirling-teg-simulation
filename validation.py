@@ -27,14 +27,22 @@ from adiabatic import HE, H2
 OUT = {}
 
 # ---- (0) Urieli headline point -------------------------------------------
+# Primary correlation: standard Ergun on superficial (gross-area) velocity
+# (Correction Round 2). The pre-correction free-flow variant is a DIFFERENT
+# resistance model and is reported only as a labelled sensitivity.
 b = ladder_point(977.0, 288.0)
-b_gross = ladder_point(977.0, 288.0, regen_area="gross")
+b_alt = ladder_point(977.0, 288.0, regen_area="freeflow")
 OUT["urieli_point"] = dict(
     model_indicated_W=b["W_net"], model_eta=b["eta_eng"], Q_h_model_W=b["Q_h"],
     measured_indicated_W=3958.0, measured_eta=0.35,
     Q_h_implied_W=3958.0 / 0.35,
     power_error_pct=100 * (b["W_net"] / 3958.0 - 1),
-    gross_convention_W=b_gross["W_net"], gross_convention_eta=b_gross["eta_eng"],
+    alternative_resistance_model_W=b_alt["W_net"],
+    alternative_resistance_model_eta=b_alt["eta_eng"],
+    alternative_model_note=("'freeflow' variant: interstitial velocity in the "
+                            "unchanged standard Ergun coefficients -- a "
+                            "different empirical resistance model, NOT a "
+                            "re-expression of the primary law."),
     components_J_per_cycle=dict(
         # expansion work = heater-cell heat of the ideal core by construction
         We=b["Qh_cyc"] - b["Q_reg_cyc"] - b["Q_cond_cyc"] - b["Q_sh_cyc"],
