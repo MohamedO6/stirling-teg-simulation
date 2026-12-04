@@ -15,3 +15,52 @@ commit `76d3d75` (main). One dated entry per completed step.
   fanned out to three parallel subagents (GPU-3 data + rhombic geometry;
   TEG material data + cold-end evidence; closest-papers comparison +
   hypothesis). Code work proceeds in parallel.
+
+## 2026-12-04 — Step 4: multi-condition validation (validation.py)
+- Urieli point (primary, free-flow Ergun): 4,060 W indicated / 23.7 %
+  vs 3,958 W / 35 %: power +2.6 %, efficiency -11.3 pp. Gross convention:
+  5,627 W / 32.9 %. Heater duty 17.12 vs 11.31 kW implied; expansion
+  work alone (300.8 J/cycle = 12.55 kW) exceeds the implied duty, so no
+  regenerator effectiveness can reconcile it -- the duty gap is a
+  core-model (isothermal-cell) effect, not a loss-ladder effect.
+- H2 speed series (Martini Table 3-4, indicated, 2.76 MPa, Tk = 330 K
+  estimate +-15 K): model errors +4/+12/+9/0/-5/-13 % over
+  1000-3500 rpm -- trend captured. Table 3-5 heater series
+  (977/922/866 K, brake): brake/model-indicated ratios 0.79-1.14,
+  exceeding 1 at the highest speeds (model underpredicts there; no
+  indicated<->brake conversion performed).
+- Table 3-3 He brake points: listed without model runs -- the scan's
+  gas-temperature rows are not reliably extractable (two independent
+  extractions disagree); publishing model runs on them would be
+  fabricated precision. GPU-3 subagent file integrated
+  (research_gpu3.md): Thieme TM-79103/TM-82646 text extrema are context
+  only; NO controlled coolant-temperature sweep exists in any NASA
+  source (independent confirmation of the cold-end evidence gap);
+  compression-space gas temperature rose 91->119 degC with pressure at
+  fixed coolant inlet (TM-79103) -- the effective cold end moves with
+  operating point. Also: Urieli's text calls 3,958 W only "measured
+  power output"; the "indicated" label follows the case-study context
+  (cold-end-balance basis) and is flagged in the manuscript. Urieli's
+  own adiabatic result (199 J/cycle, 62.5 %) cross-checks our core
+  (189 J rhombic / 186 J sine).
+
+## 2026-12-04 — Step 5: traceable TEG property data (teg.py rebuilt)
+- Bi2Te3: per-leg alpha(T), rho(T) from Heliyon 8 (2022) e10025 Table 2
+  polynomials, cross-checked against Ghosh et al. J. Phys. Energy 4
+  (2022) 022002 Table 1 measured rows (alpha_couple(300 K) = 375 vs
+  376 uV/K derived from the compilation); total k from the compilation's
+  measured total-k rows (p 1.03@323 K -> 1.09@500 K; n 1.14@398 K).
+  Heliyon's own k polynomials rejected (n-type conflicts with measured
+  totals; p-type as printed is a misprint). ZT 0.97-1.29 (300-500 K).
+- PbTe: measured anchors at 300 K and 750/723 K (Ghosh Table 1,
+  PbTe:Na / PbTe:I); rho = 1/sigma; total k = kappa_L + L sigma T,
+  L = 2.0e-8 declared; interpolation between measured endpoints
+  (400-500 K has no printed measured point anywhere found -- disclosed);
+  linear extrapolation above 723-750 K declared. Sub-500 K PbTe RESOLVED
+  with measured anchors. ZT 0.13@300 K, 0.65@600 K, 1.03@700 K.
+- r_f = 1.15 retained with its basis (rho_c ~ 9-15 uOhm cm2 at the leg
+  lengths used; measured range 1e-7..1e-5 Ohm cm2; device-level 1.095).
+  k_f = 1.05: Bi2Te3 only; PbTe-stage sensitivity 1.05/1.15/1.30 added
+  to the work plan. BVP checks rerun on the new data (balances < 2e-4,
+  mesh-converged; BVP vs mean-T: Bi2Te3 500/300 -4.3 %, PbTe 800/500
+  +0.8 %).

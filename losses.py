@@ -31,7 +31,10 @@ REGEN = dict(n_can=8, D=22.6e-3, L=22.6e-3, eps=0.697, dw=40e-6)
 REGEN["A_gross"] = REGEN["n_can"] * np.pi / 4 * REGEN["D"] ** 2     # 32.08 cm2
 REGEN["A_free"] = REGEN["eps"] * REGEN["A_gross"]                    # 22.36 cm2
 REGEN_AREAS = {"gross": REGEN["A_gross"], "freeflow": REGEN["A_free"],
-               "legacy": 24.06e-4}
+               "legacy": 24.06e-4}   # Prieto & Garcia free-flow area, from
+# their different regenerator description (eps = 0.741, L = 24.6 mm);
+# inconsistent with the Martini geometry above -- retained only to
+# reproduce the audited baseline.
 
 # Gas transport properties (standard tabulated values, power-law in T).
 _GASPROP = {  # mu0 at 273 K [Pa s], mu exponent, k0 at 273 K [W/mK], k exponent
