@@ -6,8 +6,13 @@ reference points and reports four output bases with explicit boundaries:
   1. indicated          engine indicated output (model basis)
   2. + conditioned TEG  basis 1 + TEG electricity after the stated 0.95
                         conditioning/matching factor
-  3. delivered          0.92 * engine indicated (stated generator
-                        efficiency) + conditioned TEG electricity
+  3. delivered          ETA_CONV * engine indicated + conditioned TEG
+                        electricity, where ETA_CONV = 0.9215 is the
+                        COMBINED drive x generator conversion factor
+                        (0.97 mechanical drive x 0.95 generator, both
+                        stated assumptions -- Correction Round 2: the
+                        earlier text called the combined factor a
+                        generator efficiency alone)
   4. net                basis 3 - auxiliaries (coolant pump/fan on every
                         rejection path, exhaust draft fan for config A)
 
@@ -20,7 +25,9 @@ see MODEL_INPUTS.md s.5):
   exhaust    : source stream mdot = C_SRC/1100 = 0.136 kg/s; bottoming
                HX dp 300 Pa (sensitivity 150/600), draft eta 0.55,
                rho at the stream mean temperature, R = 287 J/kgK
-  generator  : eta 0.92 (sensitivity 0.88/0.95 reported for water BASE)
+  conversion : combined drive x generator factor 0.97 x 0.95 = 0.9215
+               applied to engine indicated output (sensitivity
+               0.88/0.95 on the combined factor reported for water BASE)
   interfaces : TIM resistance 1e-4 m2K/W per TEG interface on a
                40x40 mm footprint -- reported as a diagnostic against
                the model's DT_IF / dT_int allowances (not double-counted)
@@ -35,7 +42,9 @@ from system2 import (base_point, config_B2, ua_required, C_SRC, T_SRC,
                      ETA_ELEC, COOLING)
 
 TH_REF = 975.0
-ETA_GEN = 0.92
+ETA_DRIVE = 0.97     # mechanical drive efficiency (stated assumption)
+ETA_GEN = 0.95       # generator efficiency (stated assumption)
+ETA_CONV = ETA_DRIVE * ETA_GEN   # 0.9215 combined conversion factor
 DP_EXH = 300.0
 
 
@@ -66,13 +75,14 @@ def draft_power(T_out, T_stack, dp=DP_EXH):
 
 
 def bases(W_ind, P_teg_cond, aux):
-    delivered = ETA_GEN * W_ind + P_teg_cond
+    delivered = ETA_CONV * W_ind + P_teg_cond
     return dict(indicated_W=W_ind, plus_conditioned_teg_W=W_ind + P_teg_cond,
                 delivered_W=delivered, net_W=delivered - aux, aux_W=aux)
 
 
 def compute():
-    out = dict(Th_K=TH_REF, eta_gen=ETA_GEN, dp_exh_Pa=DP_EXH, scenarios={})
+    out = dict(Th_K=TH_REF, eta_gen=ETA_GEN, eta_drive=ETA_DRIVE,
+               eta_conv=ETA_CONV, dp_exh_Pa=DP_EXH, scenarios={})
     scen = {"water": COOLING["water (300 K)"], "airmild": COOLING["air, mild (305 K)"],
             "airhot": COOLING["air, hot climate (315 K)"]}
     for name, (amb, ua_c) in scen.items():
