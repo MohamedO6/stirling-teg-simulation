@@ -1,6 +1,6 @@
-# Comprehensive manuscript and repository review — 2026-12-04
+# Comprehensive manuscript and repository review — 2026-12-04 (updated for the scientific upgrade and Correction Round 2)
 
-**Recommendation: technically reviewable as a conditional numerical study; major scientific strengthening remains advisable before an ambitious Q1 submission.** The package now has an explicit, reproducible evidence chain. That improvement does not establish physical accuracy or sufficient novelty for a particular journal. Q1 is a journal ranking, not a certification achieved by passing a test count.
+**Recommendation: technically reviewable as a conditional numerical study; the two critical defects identified in independent review of the upgrade (pressure-drop velocity basis; ZT-experiment parameterisation) are corrected and all dependent results regenerated.** The package has an explicit, reproducible evidence chain. That does not establish physical accuracy or sufficient novelty for a particular journal. Q1 is a journal ranking, not a certification achieved by passing a test count.
 
 ## What was reviewed
 
@@ -8,15 +8,15 @@ The active engine/loss/device/coupling implementations; source and sink accounti
 
 ## What the evidence establishes
 
-- **13/13** physical/regression assertion groups passed.
-- **24/24** headline and independently recomputed candidate comparisons passed.
+- **16/16** physical/regression assertion groups passed.
+- **32/32** headline and independently recomputed candidate comparisons passed.
 - **4/4** cross-file evidence groups passed (seeded input design, analysis counts/front, raw UQ records/statistics, manuscript assets/declarations).
 - Device analytical/energy tests and the audit driver completed with failure propagation.
-- Ideal-core refinement: 720 steps/30 cycles versus 2,880 steps/60 cycles differs by 0.0002 W at the comparison point. This does not certify all operating points.
-- Dataset rebuilt: 300 inputs; 186 BASE-feasible and 201 B-feasible rows. All valid BASE/A states are retained when B fails.
-- Candidate union: 48 full-model evaluations and 3 evaluated non-dominated equipped designs.
+- Ideal-core refinement: 720 steps/30 cycles versus 2,880 steps/60 cycles differs by 0.0001 W at the comparison point. This does not certify all operating points.
+- Dataset rebuilt: 300 inputs; 176 BASE-feasible and 185 B-feasible rows. All valid BASE/A states are retained when B fails.
+- Candidate union: 56 full-model evaluations and 7 evaluated non-dominated equipped designs.
 
-The reported engine comparison is 5.233 kW indicated versus 3.958 kW indicated: **+32.2%**, not agreement obtained by applying a drive factor. The numerical periodic-integration error has been corrected. The remaining discrepancy is scientific/model-form error, not a rounding issue.
+The reported engine comparison is 5.627 kW indicated versus 3.958 kW indicated: **+42.2%**, not agreement obtained by applying a drive factor. The numerical periodic-integration error has been corrected. The remaining discrepancy is scientific/model-form error, not a rounding issue.
 
 The reported exhaust benefit is conditional on a large specified heat source and a separate cold-junction-controlled loop. Continuous module equivalents are not a buildable design. Integer bank counts are now thermally re-solved. Gross accounting gains are distinguished from delivered electrical power and illustrative auxiliary-adjusted gains.
 
@@ -24,11 +24,11 @@ The corrected paired UQ contains no positive jointly feasible gains in these sam
 
 ## Remaining reviewer vulnerabilities, in priority order
 
-1. **Engine physical validation and kinematics.** Reconcile the sinusoidal approximation with actual rhombic motion; establish the regenerator velocity/area convention; compare on the correct indicated basis at several extractable conditions. Calibrating a drive factor to bracket the measurement is not a solution. The model's heater duty also differs from the value inferred from the cited efficiency if the same heat-input basis applies.
-2. **Material data traceability and coupled response.** Identify exact measured property datasets, specimen/composition and temperature coverage. Validate the cold-end response using a measured curve or an independently validated higher-fidelity model. Internal BVP agreement shares the same assumed property data and cannot replace these checks.
-3. **Novelty.** The algorithms are standard and the screening relation is largely an accounting identity. A Q1 argument should rest on a demonstrably new, physically supported comparison or generalisable design result. A focused comparison with the closest full papers is still needed; checking abstracts and metadata is not an exhaustive novelty review.
-4. **Installed-system accounting.** Model or measure exhaust backpressure, coolant/HX sizing, contact interfaces and auxiliary power. Re-optimise using one consistently delivered/net objective if claiming plant electrical superiority. A fixed-temperature second coolant loop is a substantial assumption.
-5. **Robustness and search scope.** Current UQ is conditional and fixed-point; model-form error is unsampled. Sobol rankings shift strongly when classifier-infeasible predictions are perturbed. Selected candidate verification establishes those designs, not a globally optimal or robust Pareto frontier. Journal-specific length, formatting, reference style and submission declarations also require a chosen target journal.
+1. **Engine physical agreement.** Kinematics (rhombic) and the pressure-drop basis (standard Ergun, superficial velocity, with a velocity-basis invariance test) are now resolved as implementation questions; the remaining gap is physical: the model still does not reproduce the GPU-3 power and efficiency together, and its heater duty differs structurally from the value inferred from the cited efficiency. A different empirical resistance model moves the benchmark substantially and is reported as a model-form sensitivity, not hidden.
+2. **Cold-end response.** Still without independent validation: our search found no suitable published coolant-sweep curve for this engine. The insertion verdict is a model result and is stated as such. Internal BVP agreement shares the same property data and cannot replace this check.
+3. **Novelty.** The algorithms are standard and the screening relation is an accounting identity. The corrected ZT study supports a delimited numerical result (pathways and the pre-registered high-rejection-temperature protocol), not a universal impossibility claim; the paper's Q1 argument must rest on the placement comparison and its uncertainty treatment, stated at that scope.
+4. **Installed-system accounting.** The BOP layer is an assumed-design scenario (stated allowances for pumps, fans, draft and interfaces), not a sized installation; exhaust backpressure is an allowance, and optimised designs are reported on the accounting basis, not as net-optimal plant designs.
+5. **Robustness and search scope.** UQ remains conditional and fixed-point; model-form classes are reported as discrete scenarios. Sobol rankings shift when classifier-infeasible predictions are perturbed. Selected candidate verification establishes those designs, not a globally optimal or robust Pareto frontier. Journal-specific formatting and declarations require a chosen target journal.
 
 ## Readiness decision
 
@@ -44,6 +44,11 @@ No further cosmetic version is needed to make the current scope legible. The cor
 6. Rebuild dataset/search/UQ/Sobol/property/reference evidence and figures. Use each configuration's own classifier and true feasibility. Stored headline candidates are recomputed, not checked against their own rounded cache.
 7. Correct the published 3,958 W quantity to indicated power. Withdraw mechanical-efficiency bracketing as validation. Remove unsupported exact property-table attribution and distinguish numerical checks from physical validation.
 8. Replace stale active results documentation; preserve old notes as explicitly historical. Synchronise both manuscript copies and the authors' confirmed joint CRediT roles.
+9. (Upgrade) Replace sinusoidal kinematics with the documented GPU-3 rhombic drive; reconcile the regenerator geometry; rebuild TEG tables from traceable measured data; add multi-condition validation and a balance-of-plant layer; regenerate all downstream results.
+10. (Correction Round 2) Pressure drop: the standard Ergun equation on the superficial (gross-area) velocity is the primary correlation everywhere; the interstitial-velocity re-expression uses the transformed coefficients (A*eps, B*eps^2) and is asserted identical in the test suite; the previous free-flow variant is a different resistance model, retained only as a labelled sensitivity.
+11. (Correction Round 2) ZT experiment: the earlier scaling (alpha x sqrt(s), k / sqrt(s)) realised an actual ZT multiplier of s^1.5, not s, and its mechanism narrative was contradicted by its own states. The experiment is rewritten with the actual multiplier and separate alpha/rho/k/joint pathways, full state records, and conclusions scoped to the tested families; the universal "no material rescues the architecture" claim is withdrawn.
+12. (Correction Round 2) The pre-registered high-rejection-temperature protocol of research_literature.md s.4 is executed as specified (Tk 320-520 K, ZT 0.5-5, fair and 4x UA) alongside the near-ambient study; every reported gain names its basis (accounting / protocol-net / BOP-net), and "net" is no longer applied to the mixed accounting total.
+13. (Correction Round 2) Property compilation correctly attributed to Freer et al. (2022); Bi2Te3 coherent-specimen alternatives propagated to config B; the delivered factor is defined as the combined drive x generator conversion factor (0.97 x 0.95 = 0.9215); the probability bound is named correctly (one-sided Clopper-Pearson exact); the evidence manifest and audit documents are regenerated for the final state.
 
 ## Author contributions
 
