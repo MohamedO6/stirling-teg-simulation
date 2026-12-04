@@ -14,6 +14,14 @@ numerical_review_results.json, de_reevaluation.json). Percentages are
 checked together with the basis named in the text (accounting /
 delivered-electrical / net). Stale superseded strings are checked
 absent. The verifier invents no data and rewrites nothing.
+
+Round 4 (2026-12-04): the UA-contrast decomposition of Section 3.5 /
+Section 2.6(a) is recomputed from the stored protocol records (matched
+fair vs 4x UA states: coolant re-solve, cold-end and junction shifts,
+engine-power and delivered-harvest changes, auxiliary-term change,
+protocol-net gain change), and stale-string guards cover the removed
+auxiliary-only / fixed-junction-state UA claims and the removed
+threshold-as-fact ZT phrasings.
 """
 import json
 import math
@@ -221,10 +229,76 @@ def check_values(text, tag):
         S(uni(f"{uq[sk]['median_W']:.0f}"), f"UQ median {sk}")
 
 
+def check_round4(text, tag):
+    S = lambda s, lab: expect(text, s, f"{tag} {lab}")
+    A = lambda s, lab: expect_absent(text, s, f"{tag} {lab}")
+    uni = lambda s: s.replace("-", "\u2212")
+    # ---- UA contrast decomposition, recomputed from stored records ----
+    p2 = hyp["part2_preregistered_protocol"]
+    d = dict(amb=[], tk=[], tcj=[], eng=[], pteg=[], gain=[], aux=[])
+    for tk in (320, 380, 450, 520):
+        a, b = p2[f"Tk{tk}_UAx1"], p2[f"Tk{tk}_UAx4"]
+        d["amb"].append(b["T_amb_K"] - a["T_amb_K"])
+        for m in a["multipliers"]:
+            ra, rb = a["multipliers"][m], b["multipliers"][m]
+            d["tk"].append(rb["Tk_engine_K"] - ra["Tk_engine_K"])
+            d["tcj"].append(rb["Tc_j_K"] - ra["Tc_j_K"])
+            d["eng"].append(rb["engine_W"] - ra["engine_W"])
+            d["pteg"].append(rb["P_teg_delivered_W"]
+                             - ra["P_teg_delivered_W"])
+            d["gain"].append(rb["gain_protocol_net_W"]
+                             - ra["gain_protocol_net_W"])
+            d["aux"].append((rb["aux_B_W"] - rb["aux_base_W"])
+                            - (ra["aux_B_W"] - ra["aux_base_W"]))
+    S(f"{min(d['amb']):.1f}\u2013{max(d['amb']):.1f} K warmer",
+      "UA coolant re-solve range")
+    S(uni(f"{max(d['gain']):.1f} to {min(d['gain']):.1f} W across the "
+          "24 matched states"), "UA gain-change range")
+    S(f"{min(d['tcj']):.2f}\u2013{max(d['tcj']):.2f} K higher",
+      "UA junction shift range")
+    S(f"{abs(max(d['eng'])):.1f}\u2013{abs(min(d['eng'])):.1f} W lower "
+      "(largest at Tk 320 K, multiplier 2)", "UA engine-power range")
+    S(f"at most {max(abs(v) for v in d['pteg']):.2f} W",
+      "UA delivered-harvest bound")
+    count[0] += 1
+    if not max(abs(v) for v in d["aux"]) < 0.01:
+        fails.append(f"{tag} UA aux-term change exceeds the stated "
+                     "0.01 W bound")
+    S("less than 0.01 W", "UA aux-term statement")
+    S("up to \u22480.3 K", "UA shift summary 2.6")
+    S("up to \u22485 W", "UA engine summary 2.6")
+    # ---- stale guards: removed UA claims (Fix 1) ----
+    A("acts only through the auxiliary term", "stale UA aux-only 2.6")
+    A("acts only through the small auxiliary term",
+      "stale UA aux-only 3.5")
+    A("UA lever is weak in this implementation", "stale UA lever claim")
+    A("does not change the junction state", "stale UA junction claim")
+    A("at most \u22486 W in every condition", "stale UA bound")
+    # ---- stale guards: threshold-as-fact ZT phrasings (Fix 2) ----
+    A("no crossing occurs at an absolute ZT", "stale abs-ZT fact")
+    A("no crossing in any of the eight conditions",
+      "stale protocol fact")
+    A("no crossing exists at multiplier", "stale protocol existence")
+    A("ZT* is above the swept range", "stale ZT-star placement")
+    A("No pathway crosses zero", "stale pathway fact")
+    A("finds no crossing anywhere", "stale abstract anywhere")
+    A("of 5 at any protocol temperature", "stale conclusions scope")
+    A("remains negative in all eight conditions",
+      "stale abs-ZT sweep scope")
+    # ---- required point-wise phrasings (Fix 2) ----
+    S("no crossing was observed at an absolute ZT of 5 at any tested "
+      "protocol temperature", "abs-ZT point-wise claim")
+    S("no crossing at any of the 48 tested points",
+      "protocol point-wise claim")
+    S("no crossing observed at any tested point with absolute ZT "
+      "\u2264 5", "abs-ZT sweep point-wise claim")
+
+
 for fn in ("manuscript_submission.md", "manuscript.md"):
     text = open(fn, encoding="utf-8").read()
     check_tables(text, fn)
     check_values(text, fn)
+    check_round4(text, fn)
 
 print(f"SYNC: {count[0]} checks, {len(fails)} failures")
 for f in fails:
