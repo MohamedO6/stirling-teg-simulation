@@ -1,0 +1,5 @@
+Saltelli samples: 8192, predicted-infeasible share 5.8 %
+as-modelled {'Th': 'S1 0.00 ST 0.00', 'p': 'S1 0.56 ST 0.61', 'f': 'S1 0.08 ST 0.09', 'NB': 'S1 0.22 ST 0.27', 'dT': 'S1 0.00 ST 0.00', 'Ts': 'S1 0.07 ST 0.08'}
+infeasible x0.5 {'Th': 'S1 0.00 ST 0.03', 'p': 'S1 0.18 ST 0.26', 'f': 'S1 0.06 ST 0.11', 'NB': 'S1 0.65 ST 0.69', 'dT': 'S1 -0.00 ST 0.01', 'Ts': 'S1 0.02 ST 0.03'}
+infeasible x1.5 {'Th': 'S1 -0.00 ST 0.06', 'p': 'S1 0.39 ST 0.51', 'f': 'S1 0.03 ST 0.13', 'NB': 'S1 0.37 ST 0.44', 'dT': 'S1 0.01 ST 0.01', 'Ts': 'S1 0.05 ST 0.06'}
+SOBOL3 DONE

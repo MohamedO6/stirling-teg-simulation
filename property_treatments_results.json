@@ -28,9 +28,9 @@
   "property_cases": {
     "clamp": {
       "stack_delivered_W": 5689.270834750728,
-      "module_P_W": 32.08146100218837,
-      "module_eta": 0.056347262218522175,
-      "module_balance_W": 1.455500514976599,
+      "module_P_W": 32.08146186511866,
+      "module_eta": 0.05628850182957988,
+      "module_balance_W": -0.0007585959677172127,
       "module_equivalents": 229.5646555793379,
       "properties_at_350K": [
         0.00033999999999999997,
@@ -40,9 +40,9 @@
     },
     "linear": {
       "stack_delivered_W": 5670.053180553837,
-      "module_P_W": 32.43906412519435,
-      "module_eta": 0.05509370086034547,
-      "module_balance_W": -0.10599570937220903,
+      "module_P_W": 32.439064802915915,
+      "module_eta": 0.05509448693658247,
+      "module_balance_W": 0.00633468546336502,
       "module_equivalents": 228.44474160936312,
       "properties_at_350K": [
         0.00028,
@@ -52,9 +52,9 @@
     },
     "stress": {
       "stack_delivered_W": 5303.030274218838,
-      "module_P_W": 24.865492598331002,
-      "module_eta": 0.04261561979632989,
-      "module_balance_W": 0.016346658538395786,
+      "module_P_W": 24.865492918527284,
+      "module_eta": 0.04265058528926725,
+      "module_balance_W": 0.00644031991381766,
       "module_equivalents": 227.47034124173732,
       "properties_at_350K": [
         0.000272,

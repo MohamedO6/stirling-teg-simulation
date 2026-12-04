@@ -1,0 +1,4 @@
+water: 22/60 jointly feasible, median -314.3 W, positives 0, upper95 0.127
+airmild: 28/60 jointly feasible, median -297.6 W, positives 0, upper95 0.101
+airhot: 44/60 jointly feasible, median -277.0 W, positives 0, upper95 0.066
+UQ2 DONE

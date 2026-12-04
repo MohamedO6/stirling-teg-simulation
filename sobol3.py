@@ -20,10 +20,10 @@ infeas = pf < 0.5
 print(f"Saltelli samples: {len(Xs)}, predicted-infeasible share {infeas.mean()*100:.1f} %")
 out = {}
 for label, Yv in [("as-modelled", Y)] + [(f"infeasible x{f}", np.where(infeas, Y * f, Y)) for f in (0.5, 1.5)]:
-    S = sobol.analyze(BOX, Yv, calc_second_order=False, seed=2026)
+    S = sobol.analyze(BOX, Yv, calc_second_order=False, seed=2026, num_resamples=100, conf_level=.95)
     out[label] = {n: (float(S["S1"][i]), float(S["ST"][i])) for i, n in enumerate(BOX["names"])}
     print(label, {n: f"S1 {v[0]:.2f} ST {v[1]:.2f}" for n, v in out[label].items()})
-S = sobol.analyze(BOX, Y, calc_second_order=False, seed=2026)
+S = sobol.analyze(BOX, Y, calc_second_order=False, seed=2026, num_resamples=100, conf_level=.95)
 out["S1_conf"] = {n: float(S["S1_conf"][i]) for i, n in enumerate(BOX["names"])}
 out["ST_conf"] = {n: float(S["ST_conf"][i]) for i, n in enumerate(BOX["names"])}
 out["infeasible_share"] = float(infeas.mean())

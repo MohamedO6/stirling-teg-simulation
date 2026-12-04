@@ -1,12 +1,11 @@
-# Reproduction report — independent computational revision
+# Current reproduction report
 
-Run `python reproduce_check.py` from the repository root after installation.
+Executed headline/candidate result: **24/24 PASS**.
+Detailed values and tolerances: reproduction_results.json; full output: reproduction_test_log.txt.
+The script independently reevaluates all reported best designs and every reported front point, checks true feasibility and exits nonzero on failure.
 
-Latest executed result: **34/34 PASS**.
-The detailed values, tolerances and statuses are in `reproduction_results.json`.
-Every stored best design and front point is recomputed using `verification.py`;
-the script exits nonzero on a failed comparison or infeasible stored design.
-This checks numerical consistency, not independent physical accuracy.
+Physical/regression assertions: **13/13** groups; cross-file integrity: **4/4** groups.
+The detailed logs and numerical_review_results.json are part of the evidence package.
 
-`python tests_physics.py` separately checks ten physical/regression groups.
-See `README.md` for the full regeneration order and `AUDIT.md` for scope.
+Install from README.md, then run `python tests_physics.py`, `python teg_checks.py`, `python audit.py`, `python reproduce_check.py` and `python evidence_check.py`.
+These are numerical and bookkeeping checks, not independent physical validation.

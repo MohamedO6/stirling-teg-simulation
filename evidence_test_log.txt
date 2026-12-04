@@ -1,0 +1,5 @@
+PASS dataset seed, shape, retained states and feasibility records
+PASS analysis sample counts and stored-front non-dominance
+PASS all attempted UQ records, exclusions, arrays and conditional statistics
+PASS manuscript images, corrected benchmark basis and author contributions
+EVIDENCE CHECK DONE: 4 groups passed

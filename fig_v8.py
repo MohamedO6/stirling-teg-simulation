@@ -12,16 +12,15 @@ def main():
     reference=json.loads(Path('reference_results.json').read_text(encoding="utf-8"))
     analysis=json.loads(Path('ai_layer3_results.json').read_text(encoding="utf-8"))
     sensitivity=json.loads(Path('sobol3_results.json').read_text(encoding="utf-8"))
-    engine=engine_point(977.,288.,4.13e6,41.72)
+    review=json.loads(Path('numerical_review_results.json').read_text(encoding='utf-8'))
+    engine=review['loss_benchmark']
     fig,ax=plt.subplots(figsize=(6.4,3.4))
-    values=[7.677,engine['W_net']/1000,3.958]
-    ax.bar(['Adiabatic\ncore','Loss model','Experiment\n(brake)'],values,
+    values=[review['core'][1]['power_W']/1000,engine['W_net']/1000,3.958]
+    ax.bar(['Adiabatic\ncore','Loss model','Experiment\n(indicated)'],values,
            color=['#7aa6c2','#2e6f9e','#c25e7a'],width=.55)
-    ax.axhspan(engine['W_net']*.69/1000,engine['W_net']*.84/1000,
-               alpha=.15,color='#2e6f9e',label='Brake-equivalent band (0.69-0.84)')
     for i,v in enumerate(values): ax.text(i,v+.12,f'{v:.2f}',ha='center')
-    ax.set(ylabel='Power (kW)',ylim=(0,8.6),title='GPU-3 benchmark')
-    ax.legend(fontsize=8);fig.tight_layout();fig.savefig('step2_ladder.png',dpi=200);plt.close(fig)
+    ax.set(ylabel='Indicated power (kW)',ylim=(0,8.6),title='GPU-3 operating-point comparison')
+    fig.tight_layout();fig.savefig('step2_ladder.png',dpi=200);plt.close(fig)
 
     water=reference['scenarios']['water']
     fig,axes=plt.subplots(1,2,figsize=(9.2,3.4))

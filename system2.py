@@ -4,17 +4,17 @@ Fixes vs v1:
   * Heater is a finite heat exchanger: source 1100 K at C = 150 W/K, heater
     conductance UA_H = 300 W/K. A design point (Th, p, f) is FEASIBLE only if
     the exchanger can deliver the engine's heat duty at that Th
-    (UA_required <= UA_H, stream outlet stays above Th). Reference and
-    verification points use solve_coupled(): Th is SOLVED from the
-    source/exchanger, not imposed.
+    (UA_required <= UA_H, stream outlet stays above Th). Active paper
+    references fix Th=981 K and check this constraint; the search varies
+    Th within it. solve_coupled is a separate optional diagnostic.
   * Fair cooling: BASE and config B reject through the SAME cold-side
     exchanger (conductance UA_C) and the same interface allowance DT_IF.
     B's extra engine-side interface dT_int is its own design variable.
-    A passive control (engine at B's cold-end temperature, no generation)
-    separates the cooling penalty from the TEG harvest.
+    Engine output at B's cold-end temperature without adding generation
+    gives an algebraic penalty decomposition, not a passive-circuit solve.
   * TEG electrical output carries a stated 0.95 conversion/matching factor.
-  * Efficiency metric: eta_ref uses a FIXED reference stack temperature
-    (430 K) for every design, so the denominator cannot be gamed.
+  * eta_ref is retained for historical compatibility. The active search
+    uses eta_ext based on each design's extracted source heat.
 """
 import numpy as np
 from system import engine_point, teg_array_from_Q, exhaust_bottoming, BI2TE3
@@ -129,6 +129,7 @@ def eta_ref(W_tot):
 
 
 def run_reference():
+    """Optional coupled-temperature diagnostic, not the fixed-Th paper driver."""
     p, f = 4.13e6, 41.72
     T_amb, UA_c = COOLING["water (300 K)"]
     print("=" * 80)

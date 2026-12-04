@@ -51,6 +51,9 @@ def main():
             verified.append((x,state))
             if n % 25 == 0:
                 print(f'union verification {n}/{len(futures)}',flush=True)
+    # Stable tie-breaking when BASE/A ignore array/interface coordinates.
+    # Completion order of worker processes must not choose the reported point.
+    verified.sort(key=lambda item:tuple(item[0]))
     best = {}
     for cfg,field,flag in [('BASE','W_BASE','feas_base'),('A','W_A','feas_base'),
                            ('B','W_B','feas_B'),('A+B','W_AB','feas_B')]:

@@ -3,9 +3,12 @@
 3. TEG BVP balance/Carnot/mesh: PASS (P80=15.546, P160=15.546)
 4. zero-dT / zero-flow edges: PASS
 5. unbracketed load rejected: PASS
-6. config_B2 coupling + delivered/gross split: PASS (TEG delivered +63 W)
+6. config_B2 coupling + delivered/gross split: PASS (TEG delivered +61 W)
 7. paired BASE parameter propagation: PASS
 8. exact zero-module bypass: PASS
 9. cold-exchanger energy closure: PASS
 10. sliced-bank source balance and integer sizing: PASS
+11. closed-cycle quadrature: PASS
+12. BVP contact/bypass analytic heat balance: PASS
+13. complete finite-stream heat extraction: PASS
 ALL TESTS PASSED

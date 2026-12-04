@@ -1,3 +1,5 @@
+> HISTORICAL LOG — earlier numbers and readiness claims below are superseded. Use README.md, RESULTS.md, AUDIT.md and FULL_REVIEW.md for the current state.
+
 # Stirling-TEG simulation study - working notes (local only, NO repo yet per Mohamed 2026-12-03)
 
 ## Step 1 (2026-12-03): Schmidt ideal model - DONE, verified
@@ -204,3 +206,17 @@ REMAINING (per the 00:08 UTC estimate of 4–5 h, none of it landed yet): code u
 9. The dependency file is installable; the exact audited environment is recorded.
 
 The earlier 12–17% positive-gain estimate is withdrawn because BASE dropped the paired engine parameters. The current conditional statistics and all attempted draws are stored in uq2_results.json. Both authors confirmed joint participation in the core research and writing activities; CRediT was updated accordingly.
+
+
+## Comprehensive follow-up: source basis, periodic quadrature and device fluxes
+
+1. Propagate paired engine parameters into BASE; evaluate source feasibility separately for both branches and retain all attempted uncertainty draws.
+2. Recover exact BASE for zero inserted modules; require actual B convergence.
+3. Enforce material-specific hot-junction caps, conserve source heat when rounding bank counts, and retain the final short stream slice.
+4. Integrate the complete periodic cycle. The old endpoint-excluding trapezoid omitted the closing interval in work and loss integrals. Reset the donor-direction seed on each engine call and report periodic-state residuals.
+5. Account for contact Joule heat and passive thermal bypass separately in the BVP. Remove overwritten boundary terms and use second-order boundary fluxes. A constant-property test now checks both power and hot-side heat with these factors enabled.
+6. Rebuild dataset/search/UQ/Sobol/property/reference evidence and figures. Use each configuration's own classifier and true feasibility. Stored headline candidates are recomputed, not checked against their own rounded cache.
+7. Correct the published 3,958 W quantity to indicated power. Withdraw mechanical-efficiency bracketing as validation. Remove unsupported exact property-table attribution and distinguish numerical checks from physical validation.
+8. Replace stale active results documentation; preserve old notes as explicitly historical. Synchronise both manuscript copies and the authors' confirmed joint CRediT roles.
+
+See current generated evidence and the source audit.

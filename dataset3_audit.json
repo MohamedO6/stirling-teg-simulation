@@ -2,8 +2,8 @@
   "seed": 123,
   "rows": 300,
   "base_evaluated": 300,
-  "B_evaluated": 283,
-  "base_feasible": 188,
+  "B_evaluated": 284,
+  "base_feasible": 186,
   "B_feasible": 201,
   "failures": {
     "35": "B array/coupling infeasible",
@@ -19,7 +19,6 @@
     "197": "B array/coupling infeasible",
     "212": "B array/coupling infeasible",
     "217": "B array/coupling infeasible",
-    "219": "B array/coupling infeasible",
     "234": "B array/coupling infeasible",
     "250": "B array/coupling infeasible",
     "283": "B array/coupling infeasible"

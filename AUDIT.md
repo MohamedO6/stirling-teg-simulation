@@ -1,47 +1,41 @@
-# Independent computational audit — 2026-12-04
+# Computational audit — final comprehensive review, 2026-12-04
 
-Base reviewed: `0e8101a5fcdaf7a2e281f38a365a2e1247f835ef`.
-Scope: implementation consistency and reproducibility, not experimental validation.
+Reviewed baseline: `2b772502bba75549873bc4e1ac6ed8a1c8b67a13` (earlier correction branch); original main baseline `0e8101a5fcdaf7a2e281f38a365a2e1247f835ef`.
+Scope: implementation consistency, source/claim checks and numerical reproducibility.
 
-## Corrections made
+## Corrections
 
-1. BASE now passes `eps_regen` and `dp_factor` to every engine evaluation.
-   The new paired-parameter regression test failed before this fix and passes after it.
-2. The zero-module B call exactly recovers BASE, including perturbed parameters.
-3. UQ applies identical engine/cooling draws to both branches and reports source
-   feasibility separately; gains are conditional on both states being feasible.
-4. Both material hot-junction caps are enforced in bottoming. Integer bank counts
-   are re-solved against the fixed stream heat, preventing extra heat/power creation.
-5. The dataset retains valid BASE/A results when B is infeasible.
-6. Stored optimisation points are independently recomputed by `reproduce_check.py`;
-   comparing cached values with their own rounding has been removed. Failures return
-   a nonzero exit code. The audit propagates child-test failures and uses the active interpreter.
-7. PbTe treatment tables genuinely extend below 500 K before perturbation. The old
-   below-500 mask selected no entries, so its alternative treatments were identical.
-8. The candidate union includes sampled winners, stack-bound variants, larger arrays
-   and bypass controls. Figures and manuscript tables read the generated results.
-9. The dependency file is installable; the exact audited environment is recorded.
+1. Propagate paired engine parameters into BASE; evaluate source feasibility separately for both branches and retain all attempted uncertainty draws.
+2. Recover exact BASE for zero inserted modules; require actual B convergence.
+3. Enforce material-specific hot-junction caps, conserve source heat when rounding bank counts, and retain the final short stream slice.
+4. Integrate the complete periodic cycle. The old endpoint-excluding trapezoid omitted the closing interval in work and loss integrals. Reset the donor-direction seed on each engine call and report periodic-state residuals.
+5. Account for contact Joule heat and passive thermal bypass separately in the BVP. Remove overwritten boundary terms and use second-order boundary fluxes. A constant-property test now checks both power and hot-side heat with these factors enabled.
+6. Rebuild dataset/search/UQ/Sobol/property/reference evidence and figures. Use each configuration's own classifier and true feasibility. Stored headline candidates are recomputed, not checked against their own rounded cache.
+7. Correct the published 3,958 W quantity to indicated power. Withdraw mechanical-efficiency bracketing as validation. Remove unsupported exact property-table attribution and distinguish numerical checks from physical validation.
+8. Replace stale active results documentation; preserve old notes as explicitly historical. Synchronise both manuscript copies and the authors' confirmed joint CRediT roles.
 
 ## Executed evidence
 
-- Physical assertion suite: 10 groups passed (`physics_test_log.txt`).
-- Headline/candidate reproduction: **34/34**
-  comparisons passed (`reproduction_results.json`). Nominal comparisons use printed
-  rounding tolerances; stored designs are reevaluated at full fidelity.
-- Dataset regenerated: 300 seeded rows; 300 BASE states and
-  283 B states evaluated; 188 source-feasible BASE
-  designs and 201 source-feasible B designs.
-- Full-fidelity candidate union: 56 evaluations;
-  7 evaluated non-dominated equipped A+B designs.
-- UQ water: 22/60 jointly feasible; 0 positive gains; median -315.3 W; one-sided 95% upper probability 12.7%.
-- UQ airmild: 28/60 jointly feasible; 0 positive gains; median -298.5 W; one-sided 95% upper probability 10.1%.
-- UQ airhot: 44/60 jointly feasible; 0 positive gains; median -277.6 W; one-sided 95% upper probability 6.6%.
+- **13/13** physical/regression assertion groups passed.
+- **24/24** headline and independently recomputed candidate comparisons passed.
+- **4/4** cross-file evidence groups passed (seeded input design, analysis counts/front, raw UQ records/statistics, manuscript assets/declarations).
+- Device analytical/energy tests and the audit driver completed with failure propagation.
+- Ideal-core refinement: 720 steps/30 cycles versus 2,880 steps/60 cycles differs by 0.0002 W at the comparison point. This does not certify all operating points.
+- Dataset rebuilt: 300 inputs; 186 BASE-feasible and 201 B-feasible rows. All valid BASE/A states are retained when B fails.
+- Candidate union: 48 full-model evaluations and 3 evaluated non-dominated equipped designs.
 
-## Limits
+## Correctly paired uncertainty
 
-The tests do not independently validate cold-end sensitivity, thermoelectric
-property provenance, low-temperature extrapolation, or net installed-system
-performance. Source-infeasible draws are not assigned a gain sign. Probability
-bounds are conditional on the assumed distributions and joint feasibility.
-The evaluated front is not proof of global optimality. No journal acceptance
-or physical prototype performance is certified by this audit.
+| Cooling | Jointly feasible | Positive gains | Median gain (W) | One-sided 95% upper probability |
+|---|---|---|---|---|
+| water | 22/60 | 0 | -314.3 | 12.7% |
+| airmild | 28/60 | 0 | -297.6 | 10.1% |
+| airhot | 44/60 | 0 | -277.0 | 6.6% |
+
+The confidence bounds are conditional on joint feasibility under the assumed distributions.
+
+## Scientific limits
+
+The model does not independently validate cold-end response, exact material data or installed-system performance. The engine uses sinusoidal rather than actual rhombic motion, retains an unresolved regenerator area/velocity convention, and overpredicts the indicated-power comparison. Property arrays are illustrative. Parameter distributions, source/cooling conditions and drive efficiencies are assumptions. Conditional probabilities exclude source-infeasible draws; a zero observed count is not a zero physical probability. The evaluated candidate front does not prove global optimality. No journal acceptance or experimental performance is certified.
+
+See FULL_REVIEW.md for readiness and SOURCE_AUDIT.md for source-specific decisions.

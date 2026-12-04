@@ -4,9 +4,9 @@ from adiabatic import adiabatic
 from system import BI2TE3, PBTE
 from system2 import base_point, config_B2, ua_required, T_SRC, C_SRC
 
-print("A1 adiabatic energy balance (benchmark): Qh ?= W + Qk")
+print("A1 ideal-core numerical comparison (not an experimental heat-balance test)")
 r = adiabatic(Th=977.0, Tk=288.0, p_mean=4.13e6, f=41.72, nsteps=720, ncycles=20)
-print(f"   W {r['W']*41.72:.0f} W (published adiabatic spread 7.4-8.3 kW), eta {r['eta']*100:.2f} % (Urieli 62.5 %), charge {r['M_kg']*1000:.3f} g (published 1.136 g)")
+print(f"   sinusoidal core W {r['W']*41.72:.0f} W, eta {r['eta']*100:.2f} %, charge {r['M_kg']*1000:.3f} g, periodic residual {r['periodic_residual']:.2e}")
 
 print("A2 TEG module balance: Qh - Qc - P")
 import subprocess, sys

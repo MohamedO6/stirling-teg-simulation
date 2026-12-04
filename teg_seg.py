@@ -56,14 +56,10 @@ def seg_solve(module, Th, Tc, load_ratio=1.0, M=80, tol=1e-10, max_iter=500):
         rho = np.array([props(t, mat)[1] for t in Tm])
         k_s = np.array([props(t, mat)[2] for t in Tm])
         tau = np.array([t * _dalphadT(t, mat) / 2.0 for t in Tm])   # per leg
-        # face conductivities (harmonic-style at nodes from slice values)
-        kf = np.empty(M + 1); kf[1:M] = 0.5 * (k_s[:-1] + k_s[1:])
-        kf[0], kf[M] = k_s[0], k_s[-1]
         # assemble for interior nodes 1..M-1 (slice index j = i-1/2 left, i+1/2 right)
         n = M - 1
         aa = np.zeros(n); bb = np.zeros(n); cc = np.zeros(n); dd = np.zeros(n)
         for i in range(1, M):
-            kl, kr = kf[i - 1], kf[i]           # ~k at faces i-1/2, i+1/2 via node faces
             kl, kr = k_s[i - 1], k_s[i]
             Ti = T[i]
             rho_i = 0.5 * (rho[i - 1] + rho[i])
@@ -74,10 +70,8 @@ def seg_solve(module, Th, Tc, load_ratio=1.0, M=80, tol=1e-10, max_iter=500):
             cc[i - 1] = -(kr / h ** 2 - tau_i * J / (2 * h))
             bb[i - 1] = (kl + kr) / h ** 2
             dd[i - 1] = rho_i * J ** 2
-        dd[0] += (k_s[0] / h ** 2 + tau[0] * J / (2 * h)) * Th * 0 + (k_s[0] / h ** 2) * Th + (tau[0] * J / (2 * h)) * Th
-        # NOTE: boundary contributions: node 1 sees T_0 = Th through aa term:
-        dd[0] = rho[0] * J ** 2 - aa[0] * Th
-        dd[-1] = rho[-1] * J ** 2 - cc[-1] * Tc
+        dd[0] -= aa[0] * Th
+        dd[-1] -= cc[-1] * Tc
         Tn = np.empty(M + 1); Tn[0], Tn[M] = Th, Tc
         Tn[1:M] = _thomas(aa, bb, cc, dd)
         # electrical state from the new profile
@@ -103,8 +97,16 @@ def seg_solve(module, Th, Tc, load_ratio=1.0, M=80, tol=1e-10, max_iter=500):
     a_h = props(Th, mat)[0]; a_cl = props(Tc, mat)[0]
     k_h = props(Th, mat)[2]; k_cl = props(Tc, mat)[2]
     # independent face fluxes, per couple (Peltier + conduction into leg pair)
-    Qh_c = a_h * I * Th + 2 * k_h * A * (T[0] - T[1]) / h * module.k_factor
-    Qc_c = a_cl * I * Tc + 2 * k_cl * A * (T[M - 1] - T[M]) / h * module.k_factor
+    # Contact resistance is lumped at the boundaries with equal Joule-heat
+    # partition. Thermal bypass is a parallel passive path, carrying the
+    # same heat at both ends; it must not multiply the bulk Joule source.
+    R_contact = R_c * (module.r_factor - 1.0)
+    k_mean = props(0.5 * (Th + Tc), mat)[2]
+    Q_bypass_c = 2 * k_mean * A / L * (module.k_factor - 1.0) * (Th - Tc)
+    grad_h = (3*T[0] - 4*T[1] + T[2]) / (2*h)
+    grad_c = (-3*T[-1] + 4*T[-2] - T[-3]) / (2*h)
+    Qh_c = a_h * I * Th + 2 * k_h * A * grad_h + Q_bypass_c - 0.5*I**2*R_contact
+    Qc_c = a_cl * I * Tc + 2 * k_cl * A * grad_c + Q_bypass_c + 0.5*I**2*R_contact
     Qh, Qc = N * Qh_c, N * Qc_c
     bal = Qh - Qc - P
     eta = P / Qh

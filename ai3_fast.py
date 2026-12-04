@@ -1,15 +1,12 @@
-"""AI layer v3 (review round 8, sections 11-13) on dataset3 + corrected models.
+"""Active surrogate-assisted selection on dataset3 and corrected models.
 - Feasibility classifiers with FULL metrics (precision/recall/FPR/confusion),
   incl. accuracy inside the uncertain boundary band.
 - Regressors with CV R2/RMSE/MAE/max-error per configuration.
-- Optimisation: (i) surrogate-assisted search with a conservative classifier
-  threshold; (ii) a DIRECT differential-evolution baseline on the true
-  reduced model for A+B max power (the s.11 comparison); (iii) NSGA-II with
-  GENUINE competing objectives (W_AB, eta_ext_AB), 3 seeds.
-- Every reported candidate is re-verified at FULL fidelity with true
-  feasibility; the Pareto front is filtered at full fidelity only.
-- Sobol on the SAME box the manuscript states (SOBOL_BOX below), with the
-  infeasible-sample perturbation test.
+- A 120,000-point seeded surrogate search and three NSGA-II seeds select
+  candidates. Verification runs the true full model before reporting.
+- refine_candidates adds sampled winners, bounds and bypass controls.
+- de_baseline.py is an optional separate baseline, not executed here.
+- sobol3.py is the separate sensitivity entry point.
 """
 
 
@@ -89,8 +86,7 @@ def main():
         def _evaluate(self, XX, out, *a, **k):
             W = regs["A+B"].predict(XX)
             eta = W / (C_SRC * (T_SRC - XX[:, 5]))
-            feas = np.minimum(clfs["feas_base"].predict_proba(XX)[:, 1],
-                              clfs["feas_B"].predict_proba(XX)[:, 1])
+            feas = clfs['feas_B'].predict_proba(XX)[:, 1]
             pen = np.where(feas >= 0.9, 0.0, 1e5)
             out["F"] = np.column_stack([-W + pen, -eta + pen / 1e5])
     fronts = []
@@ -100,7 +96,7 @@ def main():
         print(f"  seed {seed}: front {len(r.X)} candidates")
     np.save("front3_raw.npy", np.vstack(fronts))
 
-    print("=== full-fidelity verification of all candidates ===")
+    print("=== full-fidelity verification of selected candidates ===")
     allf = np.vstack(fronts)
     Wf = regs["A+B"].predict(allf); Ef = Wf / (C_SRC * (T_SRC - allf[:, 5]))
     nd = np.ones(len(Wf), bool)
