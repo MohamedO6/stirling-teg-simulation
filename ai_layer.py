@@ -1,3 +1,4 @@
+"""LEGACY -- v1 AI layer (system v1). Superseded in review round 8; kept for the record, not used by the v8 pipeline."""
 """
 Step 5 - AI layer: surrogate model of the coupled A+B system, NSGA-II
 multi-objective optimisation (max power vs max system efficiency), Sobol

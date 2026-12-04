@@ -6,6 +6,18 @@ project into a feasibility-coupled, uncertainty-quantified model study.
 
 **Authors:** Mohamed Tamer Mohamed (Zewail City) and Mohamed Awad Nabieh (E-JUST).
 
+## Version 8 (2026-12-04) — major revision after code-level review
+
+Physics corrections (signed Ergun regenerator friction, rate-form conduction,
+BVP-verified TEG solver, per-configuration feasibility, unified sliced
+bottoming) moved the benchmark to 5.16 kW / 32.1 % (brake-equivalent band
+3.56-4.34 kW brackets the 3,958 W experiment) and the reference point to
+BASE 4.56 kW, A +5.69 kW -> 10.26 kW (+125 %), B negative at the median
+under expanded UQ (P(gain>0) = 0.12-0.17). Verified optima: A 12.18 kW,
+A+B 11.87 kW; six-design Pareto front. Reproduction: 18/18 PASS
+(reproduce_check.py); assertion suite tests_physics.py all-pass.
+Details: NOTES.md (v8 record), manuscript.md (v8 draft).
+
 ## Headline results (all conditional on the stated model and assumptions)
 
 - Engine: Schmidt + five-cell non-ideal adiabatic model of the GPU-3, with an unfitted

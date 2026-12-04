@@ -1,9 +1,23 @@
-# Computational audit — Stirling–TEG study (2026-12-04, review round 3, point 7)
-Script: audit.py (rerunnable). Results:
-- A1 Benchmark reproduction: adiabatic W 7,677 W (published spread 7.4–8.3 kW), eta 62.38 % (Urieli 62.5 %), charge mass 1.138 g (published 1.136 g). PASS
-- A2 TEG device suite (teg_checks.py): energy balance residual ~1e-14 W; constant-property device matches analytic Voc^2/4R exactly (16.4308 W both). PASS
-- A3 System balance at reference: stream heat to heater 15,330 W = engine Q_h 15,330 W (exact). PASS
-- A4 Dataset integrity: 220 rows, 145 feasible, 0 NaNs, design ranges as specified. PASS
-- A5 Property coverage: Bi2Te3 table 300–550 K covers its junctions; PbTe table 500–850 K — bottoming legs span to 310 K (cold portion below table; treatments quantified in manuscript S3.5/S5.2) and hot junctions are capped at the 850 K table maximum. DISCLOSED, sensitivity quantified.
-- A6 Fidelity: Table 8 A-design engine at full fidelity vs reduced-fidelity bias statement (−1.24 % in power) — see audit.py output log.
-- Front union (round 3, point 2): all three front designs re-verified at FULL fidelity with bottoming v3: 12.88 kW/12.26 %, 12.25/13.3 %, 12.16/13.9 % — mutually non-dominated.
+# Computational audit — v8 (2026-12-04)
+
+- A1 Adiabatic benchmark: 7,677 W / 62.38 %, charge 1.138 g (published
+  8,300 W / 62.5 %, 1.136 g) — verification vs an independent implementation.
+- A2 TEG device: analytic checks exact; BVP balance ≈ 9e-4 relative at
+  M=80, mesh-independent P; all efficiencies below Carnot.
+- A3 System balance at reference: stream-to-heater 15,293 W = engine Q_h
+  15,293 W (exact).
+- A4 Dataset3: 300 rows, 283 valid, feas_base 179, feas_B 201, 17 recorded
+  config-B-infeasible, NaN pattern consistent (17 × 12).
+- A5 Property coverage: Bi2Te3 300–550 K in range; PbTe 500–850 K with
+  sub-500 K leg portions extrapolated (treatments in manuscript S5.2);
+  hot junctions capped at table maxima.
+- A6 Fidelity: fast (360-step) vs full (720-step) engine power at the
+  reference point: −1.48 %.
+- A7 Assertion suite tests_physics.py: ALL TESTS PASSED (Ergun symmetry,
+  energy identity, TEG balance/Carnot/mesh, zero edges, bracket rejection,
+  B coupling split).
+
+The audit establishes computational reproducibility and internal
+consistency. It does not establish physical accuracy; the manuscript's
+validation section and limitations state what the model has and has not
+been checked against.

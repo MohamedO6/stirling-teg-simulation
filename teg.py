@@ -61,11 +61,15 @@ class TEGModule:
         I = Voc / (R * (1 + load_ratio))
         P = I ** 2 * R * load_ratio
         Qh = self.N * a * I * Th + K * (Th - Tc) - 0.5 * I ** 2 * R
-        return dict(I=I, V=I * R * load_ratio, P=P, Qh=Qh, eta=P / Qh,
+        return dict(I=I, V=I * R * load_ratio, P=P, Qh=Qh, eta=P / Qh if Qh > 0 else 0.0,
                     Voc=Voc, R=R, K=K)
 
     def max_power(self, Th, Tc):
         return self.operate(Th, Tc, 1.0)
+
+
+# Hot-junction caps [K]: table maxima / practical material limits (round 8 s.5)
+HOT_JUNCTION_CAP = {"bi2te3": 550.0, "pbte": 850.0}
 
 
 def eta_max_formula(Th, Tc, ZTbar):

@@ -22,15 +22,20 @@ _, T_out0 = ua_required(bse["engine"]["Q_h"], 981.0)
 print(f"   stream to heater: {C_SRC*(T_SRC-T_out0):.0f} W vs engine Q_h {bse['engine']['Q_h']:.0f} W")
 
 print("A4 dataset integrity")
-df = pd.read_csv("dataset2.csv")
-print(f"   rows {len(df)}, feasible {(df.feasible==1).sum()}, NaNs {int(df.isna().sum().sum())}, "
+df = pd.read_csv("dataset3.csv")
+print(f"   rows {len(df)}, feas_base {(df.feas_base==1).sum()}, feas_B {(df.feas_B==1).sum()}, NaNs {int(df.isna().sum().sum())}, "
       f"Th range [{df.Th.min():.0f},{df.Th.max():.0f}], p [{df.p.min()/1e6:.2f},{df.p.max()/1e6:.2f}] MPa")
 
 print("A5 property-table coverage vs operating spans")
 import teg as _t
 print(f"   Bi2Te3: table {_t._T[0]:.0f}-{_t._T[-1]:.0f} K -> bottoming cold junctions 310 K IN RANGE")
 print(f"   PbTe:   table {_t._T2[0]:.0f}-{_t._T2[-1]:.0f} K -> legs span to 310 K: COLD PORTION BELOW TABLE (treatments in S3.5/S5.2); hot junctions capped at 850 K = table max")
-print("A6 fidelity check, Table 8 A design (910, 6.89 MPa, 34.4 Hz)")
-bf = base_point(910.0, 6.89e6, 34.4, 300.0, 950.0, fast=False)
-print(f"   engine W full fidelity {bf['engine']['W_net']:.0f} W (fast-fidelity table value uses the -1.24 % bias statement)")
+print("A6 fidelity check at the reference point (981 K, 4.13 MPa, 41.72 Hz)")
+from system import engine_point
+ef = engine_point(981.0, 315.0, 4.13e6, 41.72, fast=True)
+eu = engine_point(981.0, 315.0, 4.13e6, 41.72, fast=False)
+print(f"   engine W: fast {ef['W_net']:.0f} W vs full {eu['W_net']:.0f} W ({(ef['W_net']/eu['W_net']-1)*100:+.2f} %)")
+print("A7 assertion test suite")
+out = subprocess.run(["python3", "tests_physics.py"], capture_output=True, text=True).stdout
+print("   " + out.strip().splitlines()[-1])
 print("AUDIT DONE")

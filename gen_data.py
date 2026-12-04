@@ -1,3 +1,4 @@
+"""LEGACY -- v1 dataset generator (system v1). Superseded in review round 8; kept for the record, not used by the v8 pipeline."""
 """LHS dataset generation for the AI layer (Step 5). System python, numpy only.
 Variables: Th, p_mean, f, N_B (cold-end TEG modules), dT_int, T_stack.
 Outputs: W_tot, eta_sys, W_eng, P_A, P_B for the A+B architecture."""

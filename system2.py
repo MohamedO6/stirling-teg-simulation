@@ -62,7 +62,7 @@ def solve_coupled(p_mean, f, Tk, fast=True):
     return dict(Th=Th, engine=e, T_out=T_out)
 
 
-def base_point(Th, p_mean, f, T_amb, UA_c, fast=True):
+def base_point(Th, p_mean, f, T_amb, UA_c, fast=True, **ekw):
     """Engine alone; cold end set by the shared cold-side exchanger."""
     Tk = T_amb + DT_IF + 8.0
     for _ in range(4):
@@ -76,26 +76,37 @@ def base_point(Th, p_mean, f, T_amb, UA_c, fast=True):
     return dict(engine=e, Tk=Tk, W_tot=e["W_net"], P_teg=0.0)
 
 
-def config_B2(Th, p_mean, f, T_amb, UA_c, dT_int=6.0, N_mod=400, fast=True):
+def config_B2(Th, p_mean, f, T_amb, UA_c, dT_int=6.0, N_mod=400, fast=True, module=None, **ekw):
     """Cold-end TEG with the SAME cold-side exchanger as BASE.
     Path: engine -dT_int-> TEG hot junction ... TEG cold junction -DT_IF->
-    cold-side HX (UA_c) -> ambient."""
+    cold-side HX (UA_c) -> ambient.
+    Round-8 (s.4): the HX carries only the heat the TEG did NOT extract,
+    Q_k - P_gross; gross generation, delivered power (x ETA_ELEC) and the
+    conversion loss (dissipated in the power conditioner, outside the
+    thermal path) are reported separately. Fixed-point iteration runs to
+    |dTk| < 0.01 K (max 50) and reports its residual; an array that cannot
+    absorb Q_k below the material cap makes the design INFEASIBLE."""
     Tk = T_amb + DT_IF + 25.0
-    for _ in range(6):
-        e = engine_point(Th, Tk, p_mean, f, fast=fast)
-        Tc_j = T_amb + DT_IF + e["Q_k"] / UA_c
-        P_teg, Th_j = teg_array_from_Q(BI2TE3, N_mod, e["Q_k"], Tc_j)
-        Tk_new = Th_j + dT_int
-        if abs(Tk_new - Tk) < 0.05:
-            Tk = Tk_new
+    P_gross, Th_j, Tc_j = 0.0, Tk - dT_int, T_amb + DT_IF
+    converged, resid = False, float("inf")
+    for _ in range(50):
+        e = engine_point(Th, Tk, p_mean, f, fast=fast, **ekw)
+        Tc_j = T_amb + DT_IF + (e["Q_k"] - P_gross) / UA_c
+        try:
+            P_new, Th_j = teg_array_from_Q(module or BI2TE3, N_mod, e["Q_k"], Tc_j)
+        except (RuntimeError, ValueError):
+            return dict(feasible=False, N_mod=N_mod)
+        resid = abs(Th_j + dT_int - Tk)
+        Tk, P_gross = Th_j + dT_int, P_new
+        if resid < 0.01:
+            converged = True
             break
-        Tk = Tk_new
-    e = engine_point(Th, Tk, p_mean, f, fast=fast)
-    Tc_j = T_amb + DT_IF + e["Q_k"] / UA_c
-    P_teg, Th_j = teg_array_from_Q(BI2TE3, N_mod, e["Q_k"], Tc_j)
-    P_teg *= ETA_ELEC
-    return dict(engine=e, P_teg=P_teg, Tk=Tk, Th_j=Th_j, Tc_j=Tc_j,
-                W_tot=e["W_net"] + P_teg)
+    e = engine_point(Th, Tk, p_mean, f, fast=fast, **ekw)
+    Tc_j = T_amb + DT_IF + (e["Q_k"] - P_gross) / UA_c
+    P_del = P_gross * ETA_ELEC
+    return dict(engine=e, P_teg=P_del, P_teg_gross=P_gross, Tk=Tk, Th_j=Th_j,
+                Tc_j=Tc_j, W_tot=e["W_net"] + P_del, feasible=True,
+                converged=converged, resid_K=resid)
 
 
 def bottoming(T_out, T_stack, T_amb):

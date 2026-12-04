@@ -33,45 +33,16 @@ print(f"  ZTbar={ZT:.3f}; max-eff load m*={m_opt:.3f}: model eta={op2['eta']*100
       f"vs formula {eta_an*100:.3f} % (diff {abs(op2['eta']-eta_an)*100:.4f} pp)")
 teg.props = orig
 
-print("=== (c) segmented-leg vs mean-temperature model ===")
-def segmented_P_eta(module, Th, Tc, M=40):
-    """Discretise each leg into M slices; iterate the temperature profile with
-    local properties, Joule heating and Thomson term; matched load on the
-    segmented device's own total resistance."""
-    N, A, L = module.N, module.A, module.L
-    T = np.linspace(Th, Tc, M + 1)
-    for _ in range(200):
-        Tm_seg = 0.5 * (T[:-1] + T[1:])
-        a_s = np.array([props(t, module.material)[0] for t in Tm_seg])
-        r_s = np.array([props(t, module.material)[1] for t in Tm_seg])
-        k_s = np.array([props(t, module.material)[2] for t in Tm_seg])
-        R_seg = 2 * r_s * (L / M) / A * module.r_factor          # per couple
-        Voc = N * np.sum(a_s * (T[:-1] - T[1:]))
-        R_tot = N * np.sum(R_seg)
-        I = Voc / (2 * R_tot)                                    # matched load
-        # heat flux at hot face (per couple): a*T*I + k*dT/dx*A - 0.5 I^2 R_seg(first)
-        Qh_c = a_s[0] * Th * I + k_s[0] * (T[0] - T[1]) / (L / M) * A * module.k_factor \
-               - 0.5 * I ** 2 * R_seg[0]
-        # march the profile: q(x) evolves by Joule + Thomson; solve conduction
-        q = Qh_c
-        Tn = [Th]
-        for j in range(M):
-            # energy balance on slice: q_out = q_in - I^2 R_seg + I*(a_{j+1}-a_j)*T (Thomson lumped)
-            dT = q * (L / M) / (k_s[j] * A * module.k_factor)
-            Tn.append(Tn[-1] - dT)
-            q = q - I ** 2 * R_seg[j] + (I * a_s[j] * (Tn[-2] - Tn[-1]) if j == 0 else 0.0)
-        Tn = np.array(Tn)
-        # rescale profile so cold end matches Tc (linear correction)
-        err = Tn[-1] - Tc
-        if abs(err) < 1e-6:
-            T = Tn; break
-        T = Tn - np.linspace(0, err, M + 1)
-    P = I ** 2 * R_tot
-    return N * P, N * Qh_c, (N * P) / (N * Qh_c)
-
+print("=== (c) segmented-leg BVP vs mean-temperature model (round-8 rewrite) ===")
+print("    (replaces the old marching scheme, which double-counted N and")
+print("     printed eta > 1000 %; solver: teg_seg.seg_solve, mesh M=80)")
+from teg_seg import seg_solve
 for mat, Th, Tc in [("bi2te3", 500., 300.), ("bi2te3", 450., 310.), ("pbte", 800., 500.)]:
     mod = TEGModule(material=mat, leg_area=2e-3 * 2e-3, leg_len=2e-3) if mat == "pbte" else TEGModule()
     op = mod.operate(Th, Tc, 1.0)
-    Ps, Qs, es = segmented_P_eta(mod, Th, Tc)
-    print(f"  {mat} {Th:.0f}/{Tc:.0f} K: mean-T model P={op['P']:.3f} W eta={op['eta']*100:.2f} % | "
-          f"segmented P={Ps:.3f} W eta={es*100:.2f} % | dP {(Ps/op['P']-1)*100:+.1f} %, deta {(es-op['eta'])*100:+.2f} pp")
+    r = seg_solve(mod, Th, Tc, 1.0, M=80)
+    assert r["eta_below_carnot"], "efficiency above Carnot!"
+    assert r["converged"], "segmented solver did not converge"
+    print(f"  {mat} {Th:.0f}/{Tc:.0f} K: mean-T P={op['P']:.3f} W eta={op['eta']*100:.2f} % | "
+          f"BVP P={r['P']:.3f} W eta={r['eta']*100:.2f} % | dP {(r['P']/op['P']-1)*100:+.2f} %, "
+          f"balance {r['rel_balance']:+.1e}, conv={r['converged']}")

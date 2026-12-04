@@ -32,7 +32,12 @@ def regen_dp(mdot, p, Tr, R=2077.0):
     rho = p / (R * Tr)
     u = mdot / (rho * A_free)                    # interstitial velocity
     mu = mu_he(Tr)
-    dp = L * (150 * mu * (1 - eps) ** 2 / (eps ** 3 * dw ** 2) * np.abs(u)
+    # Signed Ergun form (review round 8, section 1): BOTH terms must be odd in
+    # u so the pressure gradient reverses with the flow; the previous form used
+    # |u| in the viscous term, which kept that term positive in reverse flow
+    # and understated |dp| (hence dissipation) over half the cycle. u here is
+    # the superficial velocity on the published flow area A_free.
+    dp = L * (150 * mu * (1 - eps) ** 2 / (eps ** 3 * dw ** 2) * u
               + 1.75 * (1 - eps) / (eps ** 3 * dw) * rho * u * np.abs(u))
     return dp, rho
 

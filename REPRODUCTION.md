@@ -1,17 +1,18 @@
-# Reproduction report — manuscript v6 (2026-12-04)
-Script: reproduce_check.py (in this package). Method: every headline value in
-Tables 3, 4, 6, 8 and the delivered-basis statement was recomputed from the
-model code in a fresh process and compared with the manuscript's stated value.
+# Reproduction — v8 (corrected models, review round 8)
 
-Result: 15/15 checks PASS.
-- Benchmark adiabatic: 7.677 kW / 62.378 % (stated 7.68 / 62.38)
-- Loss ladder: 6.460 kW / 40.148 % (stated 6.46 / 40.1)
-- Table 4: BASE 5.813, A 11.502 kW (229.1 modules), B800 5.432, A+B 11.189 kW
-- Table 6 B nets: -1034.2 / -610.3 / -380.6 W (stated -1034 / -610 / -381)
-- Delivered basis: BASE 4.418, A 10.107 kW (stated 4.42 / 10.11)
-- Table 8 A best: 13.173 kW (stated 13.17)
-Pareto front designs were re-verified at full fidelity during revision
-(12.88 / 12.25 / 12.16 kW); Figures 2-3 regenerate from fig_v2.py / fig5_v3.py.
-Device-level checks: teg_checks.py (balances exact, analytic match exact).
-This reproduction establishes implementation consistency and reproducibility.
-It does not establish physical accuracy (see manuscript limitations (i)).
+Run: `python3 reproduce_check.py` — recomputes the manuscript's headline
+values from the unified model code in a fresh process and compares them
+against the stated v8 values.
+
+**Result: 18/18 PASS** (2026-12-04), including: adiabatic benchmark
+7.68 kW / 62.38 %; corrected loss model 5.16 kW / 32.1 %; brake-equivalent
+band 3.56–4.34 kW; reference BASE 4.56 / A 10.26 kW (229 modules) /
+B800 4.24 / A+B 10.00 kW; B nets −886/−524/−327 W; delivered BASE 3.47 /
+A 9.16 kW; verified best A 12.18 kW; verified front maximum 11.87 kW.
+
+Supporting suites: `python3 tests_physics.py` (6 assertion groups, all
+pass), `python3 teg_checks.py` (device verification incl. the BVP solver),
+`python3 audit.py` (balances, dataset integrity, fidelity −1.48 % fast vs
+full at the reference point). Pipeline: gen_data3.py → ai3_fast.py /
+sobol3.py / uq2.py → fig_v8.py. Seeds: dataset 123, Sobol 1024-base,
+UQ rng 2026, NSGA-II seeds 1–3.

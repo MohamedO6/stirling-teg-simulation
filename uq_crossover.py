@@ -1,3 +1,4 @@
+"""LEGACY -- v1/v2 UQ script (superseded by uq2.py). Superseded in review round 8; kept for the record, not used by the v8 pipeline."""
 """Uncertainty on the config-B net gain (reviewer point 8).
 Paired Monte Carlo: each draw perturbs regenerator effectiveness, TEG
 Seebeck scale (with the -2..-5 % leg-integration bias found in teg_seg.py),
