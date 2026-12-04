@@ -31,6 +31,7 @@ def renderings(value_W=None, value_pct=None):
                 f"{value_W / 1000:.1f}", f"{value_W / 1000:.0f}"]
     if value_pct is not None:
         out += [f"{value_pct:.1f}", f"{value_pct:.2f}", f"{value_pct:.0f}"]
+    out += [x.replace("-", "\u2212") for x in list(out)]  # manuscript uses Unicode minus
     return out
 
 

@@ -48,14 +48,18 @@ Run from the repository root. Dataset and candidate evaluation use separate
 processes so the engine solver's flow-direction state is not shared by threads.
 
 ```sh
+python validation.py
+python reference_results.py
+python bop.py
+python hypothesis_test.py
+python uq_scenarios.py
 python gen_data3.py
 python ai3_fast.py
 python sobol3.py
 python uq2.py
 python treatments2.py
-python reference_results.py
 python numerical_review.py
-python sync_manuscript_results.py
+python sync_manuscript_results.py   # verifier: checks manuscript numbers against results files
 python fig_v8.py
 python tests_physics.py
 python reproduce_check.py
@@ -82,16 +86,19 @@ primitives; its command-line entry now uses the current reference generator.
 
 ## Interpretation
 
-The corrected engine comparison is about 5.23 kW indicated at 32.51%, versus
-3.958 kW **indicated** and 35% in the published case study. The earlier brake
-label and rescaling argument were wrong and are withdrawn. This remains a
-quantitative physical discrepancy, even after numerical refinement.
-The actual rhombic motion is approximated by sinusoids, the regenerator area
-convention needs reconciliation, and the exact TEG property arrays are illustrative.
-Reference bottoming power uses continuous module-equivalent sizing. A separately
-reported integer-bank design enforces the same finite-stream heat balance.
-Cooling, material extrapolation, unmodelled backpressure and finite candidate
-coverage remain explicit limitations; numerical tests do not establish physical accuracy.
+The primary engine comparison (standard Ergun correlation on the superficial
+velocity, rhombic-drive kinematics) is 5.63 kW indicated at 32.9%, versus
+3.958 kW **measured indicated power** at 35% in the published case study:
+power +42%, efficiency -2.1 points, with the heater-duty gap shown to be
+structural (the ideal core's isothermal-cell heat throughput). A genuinely
+different regenerator resistance model (interstitial velocity in unchanged
+Ergun coefficients) gives 4.06 kW at 23.7% and is reported as a model-form
+sensitivity, never as the headline. Reference bottoming power uses continuous
+module-equivalent sizing; a separately reported integer-bank design enforces
+the same finite-stream heat balance. Cooling, property-data interpolation
+(PbTe 400-500 K), unmodelled backpressure and finite candidate coverage
+remain explicit limitations; numerical tests do not establish physical
+accuracy.
 
 ## Upgrade (2026-12-04)
 

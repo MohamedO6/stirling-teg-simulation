@@ -1,4 +1,4 @@
-"""Recompute the corrected manuscript's headline tables and stored designs.
+"""Recompute the round-2 manuscript's headline tables and stored designs.
 Bottoming is imported from system.py (the authoritative implementation)."""
 import numpy as np, json
 from pathlib import Path
@@ -20,26 +20,26 @@ r = adiabatic(Th=977.0, Tk=288.0, p_mean=4.13e6, f=41.72, nsteps=720, ncycles=30
 chk("Benchmark adiabatic power (kW)", 7.88, r['W'] * 41.72 / 1000, 0.0051)
 chk("Benchmark adiabatic efficiency (%)", 62.84, r['eta'] * 100, 0.0051)
 ep = engine_point(Th=977.0, p_mean=4.13e6, f=41.72, Tk=288.0)
-chk("Loss-model indicated power (kW)", 4.06, ep['W_net'] / 1000, 0.0051)
-chk("Loss-model efficiency (%)", 23.72, ep['eta_eng'] * 100, 0.0051)
+chk("Loss-model indicated power (kW)", 5.63, ep['W_net'] / 1000, 0.0051)
+chk("Loss-model efficiency (%)", 32.87, ep['eta_eng'] * 100, 0.0051)
 
 bse = base_point(975.0, 4.13e6, 41.72, 300.0, 950.0, fast=True)
 _, T_out0 = ua_required(bse["engine"]["Q_h"], 975.0)
 PA, Nm, _ = exhaust_bottoming(T_out0, C_SRC, 430.0, Tc_j=310.0)
 PA *= 0.95
-chk("Reference BASE (kW)", 3.55, bse['engine']['W_net'] / 1000, 0.0051)
-chk("Reference A (kW)", 9.04, (bse['engine']['W_net'] + PA) / 1000, 0.0051)
+chk("Reference BASE (kW)", 5.03, bse['engine']['W_net'] / 1000, 0.0051)
+chk("Reference A (kW)", 10.51, (bse['engine']['W_net'] + PA) / 1000, 0.0051)
 chk("Reference continuous module-equivalents, rounded", 276, Nm, 0.51)
 bb8 = config_B2(975.0, 4.13e6, 41.72, 300.0, 950.0, dT_int=6.0, N_mod=800, fast=True)
-chk("Reference B800 total (kW)", 3.23, bb8['W_tot'] / 1000, 0.0051)
+chk("Reference B800 total (kW)", 4.62, bb8['W_tot'] / 1000, 0.0051)
 ToB = T_SRC - bb8["engine"]["Q_h"] / C_SRC
 PAB, _, _ = exhaust_bottoming(ToB, C_SRC, 430.0, Tc_j=310.0)
-chk("Reference A+B (kW)", 8.835, (bb8['W_tot'] + PAB * 0.95) / 1000, 0.0051)
-for N, stated in [(200, -880), (400, -525), (800, -322)]:
+chk("Reference A+B (kW)", 10.22, (bb8['W_tot'] + PAB * 0.95) / 1000, 0.0051)
+for N, stated in [(200, -1093), (400, -655), (800, -402)]:
     bb = config_B2(975.0, 4.13e6, 41.72, 300.0, 950.0, dT_int=6.0, N_mod=N, fast=True)
-    chk(f"Reference B net N={N} (W)", stated, bb['W_tot'] - bse['engine']['W_net'], 0.501)
-chk("Delivered BASE (kW)", 3.26, bse['engine']['W_net'] * 0.92 / 1000, 0.0051)
-chk("Delivered A (kW)", 8.76, (bse['engine']['W_net'] * 0.92 + PA) / 1000, 0.0051)
+    chk(f"Reference B accounting gain N={N} (W)", stated, bb['W_tot'] - bse['engine']['W_net'], 0.501)
+chk("Delivered BASE (kW)", 4.63, bse['engine']['W_net'] * 0.9215 / 1000, 0.0051)
+chk("Delivered A (kW)", 10.12, (bse['engine']['W_net'] * 0.9215 + PA) / 1000, 0.0051)
 R = json.loads(Path('ai_layer3_results.json').read_text(encoding="utf-8"))
 fields = {'BASE':'W_BASE','A':'W_A','B':'W_B','A+B':'W_AB'}
 for name,(point,stored) in R['best'].items():
