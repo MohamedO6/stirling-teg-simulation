@@ -2,9 +2,9 @@
   "seed": 123,
   "rows": 300,
   "base_evaluated": 300,
-  "B_evaluated": 269,
-  "base_feasible": 178,
-  "B_feasible": 186,
+  "B_evaluated": 273,
+  "base_feasible": 176,
+  "B_feasible": 185,
   "failures": {
     "35": "B array/coupling infeasible",
     "40": "B array/coupling infeasible",
@@ -21,9 +21,6 @@
     "134": "B array/coupling infeasible",
     "141": "B array/coupling infeasible",
     "146": "B array/coupling infeasible",
-    "157": "B array/coupling infeasible",
-    "158": "B array/coupling infeasible",
-    "188": "B array/coupling infeasible",
     "197": "B array/coupling infeasible",
     "210": "B array/coupling infeasible",
     "212": "B array/coupling infeasible",
@@ -34,7 +31,6 @@
     "257": "B array/coupling infeasible",
     "259": "B array/coupling infeasible",
     "260": "B array/coupling infeasible",
-    "278": "B array/coupling infeasible",
     "279": "B array/coupling infeasible",
     "283": "B array/coupling infeasible"
   }

@@ -1,0 +1,7 @@
+/home/hatch/workspace/stirling-teg-repo/sobol3.py:16: DeprecationWarning: `salib.sample.saltelli` will be removed in SALib 1.5.1 Please use `salib.sample.sobol`
+  Xs = saltelli.sample(BOX, 1024, calc_second_order=False)
+Saltelli samples: 8192, predicted-infeasible share 9.4 %
+as-modelled {'Th': 'S1 0.01 ST 0.01', 'p': 'S1 0.61 ST 0.65', 'f': 'S1 0.02 ST 0.02', 'NB': 'S1 0.23 ST 0.26', 'dT': 'S1 0.00 ST 0.00', 'Ts': 'S1 0.08 ST 0.08'}
+infeasible x0.5 {'Th': 'S1 0.01 ST 0.07', 'p': 'S1 0.08 ST 0.24', 'f': 'S1 0.01 ST 0.14', 'NB': 'S1 0.69 ST 0.74', 'dT': 'S1 -0.00 ST 0.01', 'Ts': 'S1 0.02 ST 0.03'}
+infeasible x1.5 {'Th': 'S1 0.02 ST 0.13', 'p': 'S1 0.33 ST 0.52', 'f': 'S1 0.00 ST 0.18', 'NB': 'S1 0.38 ST 0.45', 'dT': 'S1 0.00 ST 0.01', 'Ts': 'S1 0.04 ST 0.06'}
+SOBOL3 DONE
