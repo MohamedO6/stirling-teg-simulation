@@ -9,7 +9,7 @@ probed instead:
      1.05 figure has no measured support at 500-850 K (radiative bypass);
      the Bi2Te3 slices keep 1.05.
   3. Specimen spread: the PbTe n-leg anchors are swapped from
-     PbTe0.9988I0.0012 [Ghosh ref 105] to the independently measured
+     PbTe0.9988I0.0012 [Freer ref 105] to the independently measured
      PbTe-1%CdTe-0.055%PbI2 specimen [ref 104] (300 K: S -88 uV/K,
      sigma 2901 S/cm, kappa_L 0.89; 720 K: -225, 322, 0.50) -- a real
      measured alternative, not an invented perturbation.
@@ -56,7 +56,7 @@ def main():
     report["specimen_cases"]["baseline_105"] = dict(
         stack_delivered_W=base_stack, module_P_W=r["P"], module_eta=r["eta"],
         module_balance_W=r["balance_W"])
-    # specimen swap: n-leg anchors from Ghosh ref [104]
+    # specimen swap: n-leg anchors from Freer ref [104]
     orig = teg.MATERIALS_LEGS["pbte"]
     alt_n = [(300.0, -88.0, 2901.0, 0.89), (720.0, -225.0, 322.0, 0.50)]
     Tp = orig["T"]
@@ -72,6 +72,49 @@ def main():
         module_eta=r_alt["eta"], module_balance_W=r_alt["balance_W"])
     for v in report["specimen_cases"].values():
         assert abs(v["module_balance_W"]) < 0.05
+    # --- Bi2Te3 coherent specimen alternatives (Correction Round 2, Fix E).
+    # Config B uses Bi2Te3, so B's material sensitivity must be probed on
+    # Bi2Te3 itself (the PbTe swap above cannot speak for B). Alternatives
+    # are built from the compilation's OWN rows for the same nominal
+    # compositions (Freer et al. 2022, Table 1; see MODEL_INPUTS s.3):
+    #   n-leg: specimen [47] vs [73] at 300 K -- rho 16.9 vs 10.4 uOhm m,
+    #          alpha -167 vs -190 uV/K (ratios applied uniformly in T;
+    #          declared construction, single-temperature anchors).
+    #   p-leg: specimen [42] alpha 186 uV/K at 300 K vs the model's
+    #          polynomial value 215 uV/K (ratio 0.865).
+    # Each case is propagated to BOTH the bottoming stack and config B
+    # (water, N = 800, reference point). Scenario responses, not bounds.
+    from system2 import config_B2, base_point
+    orig_bi = teg.MATERIALS_LEGS["bi2te3"]
+
+    def b_gain():
+        base = base_point(975., 4.13e6, 41.72, 300., 950., fast=True)
+        b = config_B2(975., 4.13e6, 41.72, 300., 950., N_mod=800, fast=True)
+        return b["W_tot"] - base["W_tot"]
+
+    base_gain = b_gain()
+    report["bi2te3_specimen_cases"] = {
+        "baseline": dict(stack_delivered_W=base_stack, B_gain_W=base_gain),
+        "note": ("Selected coherent-specimen scenario responses, NOT "
+                 "property-error bounds.")}
+    cases = {
+        "n_specimen_47": dict(rn=16.9 / 10.4, an=167.0 / 190.0),
+        "p_specimen_42": dict(ap=186.0 / 215.0),
+        "combined_low": dict(rn=16.9 / 10.4, an=167.0 / 190.0,
+                             ap=186.0 / 215.0),
+    }
+    for name, scales in cases.items():
+        alt = dict(orig_bi)
+        for key, f in scales.items():
+            alt[key] = orig_bi[key] * f
+        teg.MATERIALS_LEGS["bi2te3"] = alt
+        try:
+            p_case, _ = stack_power()
+            g_case = b_gain()
+        finally:
+            teg.MATERIALS_LEGS["bi2te3"] = orig_bi
+        report["bi2te3_specimen_cases"][name] = dict(
+            stack_delivered_W=p_case, B_gain_W=g_case)
     Path("property_treatments_results.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=1))
