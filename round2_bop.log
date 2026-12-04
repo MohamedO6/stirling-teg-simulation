@@ -1,0 +1,17 @@
+--- water (Th 975 K, Tk_base 315.7 K, UA_req 297 W/K)
+  BASE : ind    5025 | +TEG    5025 | delivered    4631 | net    4614 W (aux 17)
+  A    : ind    5025 | +TEG   10512 | delivered   10118 | net    9834 W (aux 284)
+  B800 : ind    4526 | +TEG    4623 | delivered    4268 | net    4251 W (aux 16)
+  AB800: ind    4526 | +TEG   10218 | delivered    9862 | net    9577 W (aux 285)
+--- airmild (Th 975 K, Tk_base 332.1 K, UA_req 270 W/K)
+  BASE : ind    4700 | +TEG    4700 | delivered    4331 | net    3936 W (aux 394)
+  A    : ind    4700 | +TEG   10186 | delivered    9817 | net    5005 W (aux 4812)
+  B800 : ind    4239 | +TEG    4331 | delivered    3998 | net    3616 W (aux 382)
+  AB800: ind    4239 | +TEG    9914 | delivered    9581 | net    4749 W (aux 4832)
+--- airhot (Th 975 K, Tk_base 354.8 K, UA_req 242 W/K)
+  BASE : ind    4270 | +TEG    4270 | delivered    3935 | net    3549 W (aux 386)
+  A    : ind    4270 | +TEG    9700 | delivered    9365 | net    4522 W (aux 4843)
+  B800 : ind    3855 | +TEG    3939 | delivered    3636 | net    3261 W (aux 376)
+  AB800: ind    3855 | +TEG    9292 | delivered    8989 | net    4119 W (aux 4870)
+A decomposition (water): delivered 5487 W = accessed-heat 5407 + separate-cooling 81 W
+draft sensitivity: {'150.0': np.float64(74.90886851547103), '300.0': np.float64(149.81773703094206), '600.0': np.float64(299.6354740618841)}

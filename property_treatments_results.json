@@ -51,5 +51,24 @@
       "module_eta": 0.05486793198894316,
       "module_balance_W": 0.02483017279958588
     }
+  },
+  "bi2te3_specimen_cases": {
+    "baseline": {
+      "stack_delivered_W": 5607.964164533394,
+      "B_gain_W": -402.41734657479356
+    },
+    "note": "Selected coherent-specimen scenario responses, NOT property-error bounds.",
+    "n_specimen_47": {
+      "stack_delivered_W": 5282.607740311994,
+      "B_gain_W": -456.64442300537485
+    },
+    "p_specimen_42": {
+      "stack_delivered_W": 5451.124440114243,
+      "B_gain_W": -426.28972590745434
+    },
+    "combined_low": {
+      "stack_delivered_W": 5137.13275378038,
+      "B_gain_W": -479.43229989293195
+    }
   }
 }

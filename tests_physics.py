@@ -129,4 +129,22 @@ a_pb, r_pb, _ = teg.props(300., "pbte")
 assert abs(a_pb*1e6 - 145.) < 1., "PbTe alpha(300 K) must equal 62-(-83) uV/K"
 assert abs(r_pb*1e6 - 0.5*(3.52+2.91)) < 0.05, "PbTe rho(300 K) off anchors"
 print("15. TEG measured-anchor reproduction: PASS")
+# 16. Velocity-basis invariance (Correction Round 2): the standard Ergun law
+# re-expressed in interstitial velocity (coefficients A*eps, B*eps^2) must
+# return the primary superficial-velocity result to machine precision; the
+# primary must also reproduce the independently checked value at the
+# reference state (mdot 0.01 kg/s, 4.13 MPa, 550 K -> 18,001.62 Pa), and the
+# 'freeflow' variant (interstitial velocity, unchanged coefficients) must
+# differ -- it is a different resistance model, not a re-expression.
+mdv = np.linspace(-0.05, 0.05, 41)
+dp_g, _ = losses.regen_dp(mdv, 4.13e6, 550.0, area="gross")
+dp_t, _ = losses.regen_dp_transformed(mdv, 4.13e6, 550.0)
+assert np.allclose(dp_g, dp_t, rtol=0, atol=1e-6 * np.max(np.abs(dp_g))), \
+    "transformed interstitial form != superficial form"
+dp_chk, _ = losses.regen_dp(0.01, 4.13e6, 550.0, area="gross")
+assert abs(float(dp_chk) - 18001.62) < 0.05, f"check-point dp {float(dp_chk):.2f}"
+dp_alt, _ = losses.regen_dp(0.01, 4.13e6, 550.0, area="freeflow")
+assert float(dp_alt) > 1.4 * float(dp_chk), "freeflow variant should be more resistive"
+print("16. Ergun velocity-basis invariance + check-point value: PASS")
+
 print("ALL TESTS PASSED (extended)")

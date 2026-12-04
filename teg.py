@@ -8,7 +8,7 @@ Construction (all steps declared; nothing digitised from figures):
   alpha(T) and rho(T) per leg: the temperature-dependent polynomials of
   Heliyon 8 (2022) e10025 Table 2 (published fits to refs [33-35] of that
   paper), cross-checked at 300-500 K against the measured compilation of
-  Ghosh et al., J. Phys. Energy 4 (2022) 022002 Table 1 (agreement inside
+  Freer et al., J. Phys. Energy 4 (2022) 022002, Table 1 (Tellurides section, Ghosh & Biswas) (agreement inside
   the specimen spread; see MODEL_INPUTS). Total k per leg: measured
   total-k ("(kT)") rows of the same compilation -- p: 1.03 W/mK at
   323 K, 1.09 at 500 K; n: 1.14 at 398 K (held constant; single anchor).
@@ -16,7 +16,7 @@ Construction (all steps declared; nothing digitised from figures):
   conflicts with the measured total-k rows. The Heliyon p-type k
   polynomial as printed is a misprint and is not used either.
 - PbTe legs: p = PbTe:Na (n_H ~ 9e19), n = PbTe0.9988I0.0012; measured
-  anchors at 300 K and 750/723 K from Ghosh et al. Table 1 (S, sigma,
+  anchors at 300 K and 750/723 K from Freer et al. Table 1 (S, sigma,
   kappa_L). rho = 1/sigma [derived]. Total k = kappa_L + L*sigma*T with
   Lorenz number L = 2.0e-8 V^2/K^2 (declared assumption). Between the
   anchors: piecewise-linear interpolation (disclosed); above the top
@@ -59,7 +59,7 @@ BI2TE3 = dict(
     an=_bi_n_alpha(_TB), rn=_bi_n_rho(_TB),
     kn=np.full_like(_TB, 1.14))
 
-# ---- PbTe: measured anchors, Ghosh et al. 2022 Table 1 -------------------
+# ---- PbTe: measured anchors, Freer et al. 2022 Table 1 -------------------
 LORENZ = 2.0e-8                       # V^2/K^2, declared
 # p-PbTe:Na [95]:        T, S [uV/K], sigma [S/cm], kappa_L
 _PB_P = [(300.0, 62.0, 2840.0, 2.05), (750.0, 270.0, 338.0, 0.80)]

@@ -22,8 +22,9 @@ PBTE = TEGModule(leg_area=2e-3 * 2e-3, leg_len=2e-3, material="pbte")
 def engine_point(Th, Tk, p_mean=4.13e6, f=F_HZ, fast=False, eps_regen=None,
                  dp_factor=1.0, **ladder_kw):
     """Returns dict: W_net, Q_h, Q_k (all W), plus per-cycle values.
-    Delegates to losses.ladder_point (rhombic kinematics, free-flow Ergun
-    convention, shuttle loss included) -- upgraded 2026-12-04.
+    Delegates to losses.ladder_point (rhombic kinematics, standard Ergun
+    correlation on the superficial/gross-area velocity, shuttle loss
+    included) -- upgraded 2026-12-04, convention corrected in Round 2.
     ladder_kw forwards regen_area / kinematics / shuttle for the
     model-form sensitivity runs."""
     from losses import ladder_point

@@ -151,3 +151,64 @@ commit `76d3d75` (main). One dated entry per completed step.
   papers, expanded limitations. CRediT block preserved verbatim.
   MODEL_INPUTS.md rewritten as the full traceability record; AUDIT.md
   and README.md carry upgrade addenda.
+
+## Correction Round 2 (2026-12-04) — branch fix/review-round-2
+
+Independent review of the upgraded manuscript (ed02f3d) found two critical
+errors; both verified first-hand before fixing.
+
+- Fix A (pressure drop): the old `regen_dp(area='freeflow')` inserted the
+  interstitial velocity into the UNCHANGED standard Ergun coefficients
+  (27,309 Pa at the check point vs 18,002 Pa standard). The standard Ergun
+  equation on the superficial (gross-area) velocity is now the primary
+  correlation everywhere; `regen_dp_transformed()` is the same law in
+  interstitial form (coefficients A*eps, B*eps^2) and a new physics-test
+  group asserts machine-precision identity plus the 18,001.62 Pa anchor.
+  The free-flow variant survives only as a labelled alternative resistance
+  MODEL in sensitivity analyses. Benchmark under the primary: 5,627 W /
+  32.9% (+42.2% power, -2.1 pp efficiency); alternative model 4,060 W /
+  23.7%. ALL downstream results regenerated (dataset, AI layer, UQ, BOP,
+  hypothesis, Sobol, DE).
+- Fix B (ZT experiment): the old scaling (alpha x sqrt(s), k / sqrt(s),
+  rho fixed) actually multiplied ZT by s^1.5 and its mechanism narrative
+  contradicted its own states; the universal "no material rescues the
+  architecture" claim is withdrawn. hypothesis_test.py rewritten:
+  parameterised by the ACTUAL multiplier m (verified numerically at
+  300/350/400 K), four pathways (alpha-only, rho-only, k-only, normalised
+  joint), full state records, gains on accounting AND BOP-net bases.
+  Near ambient: no pathway crosses zero at m <= 10 (best -129 W).
+- Fix C (protocol + metric): the pre-registered protocol of
+  research_literature.md s4 (Tk 320-520 K, UA fair/4x, m up to 5, joint
+  path) run as specified: no crossing anywhere (ZT* > 5 in all eight
+  conditions); UA lever weak by construction, stated openly. "Net" purged
+  from accounting totals everywhere, including "net-optimal".
+- Fix D (validation framing): Urieli p.35 wording is "measured indicated
+  power output" — the upgrade's hedge removed, indicated label restored
+  with the page citation. H2 series framed as a conditional comparison
+  (Tk = 330 K estimated). Cold-end evidence: "our search found no
+  suitable published curve". Delivered factor defined: eta_conv = 0.9215
+  = 0.97 drive x 0.95 generator (code constant ETA_CONV in bop.py).
+  BOP labelled assumed-design scenarios.
+- Fix E (materials): the compilation is Freer et al. 2022 (J. Phys.
+  Energy 4, 022002; Ghosh is third author and Tellurides section
+  co-author — the misattribution source); citations corrected in text,
+  code comments and MODEL_INPUTS.md. Bi2Te3 coherent specimen
+  alternatives added and propagated to B (-402 -> -426/-457/-479 W).
+  +3.8%/-11.4% relabelled selected scenario responses, not bounds.
+  PbTe 400-500 K declared interpolated; above-anchor range extrapolated.
+- Fix F (package sync): sync_manuscript_results.py rewritten as a
+  verifier against current schemas (the old generator's KeyError:
+  'property_cases' came from baseline-era templates that would have
+  regressed the manuscript); finalize_review derives the assertion-group
+  count from tests_physics.py (no hardcoded 13) and no longer overwrites
+  the curated MODEL_INPUTS.md; references [19]/[21] resolved (compilation
+  is [10]; Thieme extrema [12,16]); s2.2 cross-reference fixed; the UQ
+  bound named correctly (one-sided Clopper-Pearson exact); figures
+  embedded with captions; baseline-era FULL_REVIEW/RESULTS regenerated.
+
+- Clean-checkout verification (2026-12-04): fresh clone of
+  fix/review-round-2 (7a4a33f) into /tmp/clean-r2; documented check path
+  run end-to-end: tests_physics ALL TESTS PASSED (16/16 groups),
+  teg_checks passed, audit AUDIT DONE, reproduce_check 32/32,
+  evidence_check 4/4 groups, sync_manuscript_results 18 headline checks
+  x 2 manuscripts, verify_manifest 89 files verified. All pass.

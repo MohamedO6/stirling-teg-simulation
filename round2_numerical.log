@@ -1,0 +1,6 @@
+engine refinement {'steps': 360, 'cycles': 14, 'power_W': np.float64(7885.072884254706), 'eta': np.float64(0.6283673521055763), 'mass_g': np.float64(1.2506183210566315), 'periodic_residual': 9.185940961451677e-10, 'mean_pressure_Pa': np.float64(4129996.3187868567)}
+engine refinement {'steps': 720, 'cycles': 30, 'power_W': np.float64(7885.0839212943665), 'eta': np.float64(0.6283663043552226), 'mass_g': np.float64(1.2506221818959087), 'periodic_residual': 4.964522308967427e-15, 'mean_pressure_Pa': np.float64(4129999.99992693)}
+engine refinement {'steps': 720, 'cycles': 60, 'power_W': np.float64(7885.083921433871), 'eta': np.float64(0.6283663043552221), 'mass_g': np.float64(1.2506221819180487), 'periodic_residual': 4.137101924065923e-15, 'mean_pressure_Pa': np.float64(4129999.999999997)}
+engine refinement {'steps': 1440, 'cycles': 60, 'power_W': np.float64(7885.083945742962), 'eta': np.float64(0.6283663187267365), 'mass_g': np.float64(1.2506221837299398), 'periodic_residual': 3.723391709366637e-15, 'mean_pressure_Pa': np.float64(4129999.9999998505)}
+engine refinement {'steps': 2880, 'cycles': 60, 'power_W': np.float64(7885.083855675721), 'eta': np.float64(0.6283663160705076), 'mass_g': np.float64(1.250622187306606), 'periodic_residual': 8.506821246832169e-15, 'mean_pressure_Pa': np.float64(4130000.00000002)}
+Numerical review saved

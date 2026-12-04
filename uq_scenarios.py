@@ -1,10 +1,13 @@
 """UQ scenario classes beyond the parameter draws of uq2.py (upgrade WS5).
 
 Same seed and the same 60 paired draws as uq2.py, water scenario only:
-  (a) MODEL-FORM: the Ergun velocity convention switched to the packed-bed
-      gross area (engine kwarg regen_area='gross' propagated to BASE and B).
+  (a) MODEL-FORM: the regenerator resistance model switched to the
+      alternative 'freeflow' variant (interstitial velocity in the
+      unchanged standard Ergun coefficients -- a different empirical
+      resistance model; the primary is standard Ergun on the superficial
+      gross-area velocity, Correction Round 2), propagated to BASE and B.
   (b) PROPERTY-DATA: the PbTe n-leg anchors swapped to the independently
-      measured specimen [Ghosh ref 104] (affects config A's device data;
+      measured specimen [Freer ref 104] (affects config A's device data;
       B uses Bi2Te3, so B gains are expected to be unchanged -- the run
       verifies that expectation rather than assuming it).
 Outputs uq_scenarios.json with the same summarisation as uq2.py.
@@ -49,7 +52,8 @@ def run(extra_engine_kw=None, tag=""):
 
 
 out = {}
-out["gross_convention"] = run(dict(regen_area="gross"), "gross Ergun convention")
+out["alt_resistance_model"] = run(dict(regen_area="freeflow"),
+                                  "alternative resistance model (freeflow)")
 orig = teg.MATERIALS_LEGS["pbte"]
 alt_n = [(300.0, -88.0, 2901.0, 0.89), (720.0, -225.0, 322.0, 0.50)]
 an, rn, kn = teg._pbte_leg(alt_n, orig["T"])

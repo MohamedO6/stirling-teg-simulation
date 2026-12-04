@@ -16,7 +16,12 @@ def main():
     physics=Path('physics_test_log.txt').read_text(encoding='utf-8-sig')
     if 'ALL TESTS PASSED' not in physics:raise RuntimeError('Physics tests have not passed')
     groups=len(re.findall(r'(?m)^\d+\..*PASS',physics))
-    if groups!=13:raise RuntimeError('Expected the complete 13-group assertion suite')
+    # Expected group count is DERIVED from the suite source (Correction
+    # Round 2: the count was previously hardcoded as 13 and went stale).
+    suite=Path('tests_physics.py').read_text(encoding='utf-8')
+    expected_groups=len(re.findall(r'(?m)^# \d+\.',suite))
+    if groups!=expected_groups:
+        raise RuntimeError(f'Assertion groups in log ({groups}) != suite source ({expected_groups})')
     evidence=Path('evidence_test_log.txt').read_text(encoding='utf-8-sig')
     if 'EVIDENCE CHECK DONE: 4 groups passed' not in evidence:raise RuntimeError('Cross-file checks have not passed')
     R=read('ai_layer3_results.json');D=read('dataset3_audit.json')
@@ -42,11 +47,18 @@ def main():
 6. Rebuild dataset/search/UQ/Sobol/property/reference evidence and figures. Use each configuration's own classifier and true feasibility. Stored headline candidates are recomputed, not checked against their own rounded cache.
 7. Correct the published 3,958 W quantity to indicated power. Withdraw mechanical-efficiency bracketing as validation. Remove unsupported exact property-table attribution and distinguish numerical checks from physical validation.
 8. Replace stale active results documentation; preserve old notes as explicitly historical. Synchronise both manuscript copies and the authors' confirmed joint CRediT roles.
+9. (Upgrade) Replace sinusoidal kinematics with the documented GPU-3 rhombic drive; reconcile the regenerator geometry; rebuild TEG tables from traceable measured data; add multi-condition validation and a balance-of-plant layer; regenerate all downstream results.
+10. (Correction Round 2) Pressure drop: the standard Ergun equation on the superficial (gross-area) velocity is the primary correlation everywhere; the interstitial-velocity re-expression uses the transformed coefficients (A*eps, B*eps^2) and is asserted identical in the test suite; the previous free-flow variant is a different resistance model, retained only as a labelled sensitivity.
+11. (Correction Round 2) ZT experiment: the earlier scaling (alpha x sqrt(s), k / sqrt(s)) realised an actual ZT multiplier of s^1.5, not s, and its mechanism narrative was contradicted by its own states. The experiment is rewritten with the actual multiplier and separate alpha/rho/k/joint pathways, full state records, and conclusions scoped to the tested families; the universal "no material rescues the architecture" claim is withdrawn.
+12. (Correction Round 2) The pre-registered high-rejection-temperature protocol of research_literature.md s.4 is executed as specified (Tk 320-520 K, ZT 0.5-5, fair and 4x UA) alongside the near-ambient study; every reported gain names its basis (accounting / protocol-net / BOP-net), and "net" is no longer applied to the mixed accounting total.
+13. (Correction Round 2) Property compilation correctly attributed to Freer et al. (2022); Bi2Te3 coherent-specimen alternatives propagated to config B; the delivered factor is defined as the combined drive x generator conversion factor (0.97 x 0.95 = 0.9215); the probability bound is named correctly (one-sided Clopper-Pearson exact); the evidence manifest and audit documents are regenerated for the final state.
 '''
-    limits='''The model does not independently validate cold-end response, exact material data or installed-system performance. The engine uses sinusoidal rather than actual rhombic motion, retains an unresolved regenerator area/velocity convention, and overpredicts the indicated-power comparison. Property arrays are illustrative. Parameter distributions, source/cooling conditions and drive efficiencies are assumptions. Conditional probabilities exclude source-infeasible draws; a zero observed count is not a zero physical probability. The evaluated candidate front does not prove global optimality. No journal acceptance or experimental performance is certified.'''
-    audit=f'''# Computational audit — final comprehensive review, 2026-12-04
+    limits='''The model does not independently validate the coupled cold-end response or installed-system performance; our search found no suitable published coolant-sweep curve for the GPU-3. The engine implements documented rhombic kinematics and the standard Ergun correlation on the superficial velocity; a genuinely different resistance model (interstitial velocity in unchanged coefficients) predicts materially different benchmark power and is carried as a model-form sensitivity. TEG property tables are traceable to measured compilation rows and published fits, with the PbTe 400-500 K interval interpolated between anchors and the range above the top anchor extrapolated; Bi2Te3 specimen spread is probed by coherent alternatives, not bounded exhaustively. Parameter distributions, source/cooling conditions, BOP allowances and the combined conversion factor are stated assumptions; the BOP is an assumed-design scenario, not a sized installation. Conditional probabilities exclude source-infeasible draws; a zero observed count is not a zero physical probability. The evaluated candidate front does not prove global optimality. No journal acceptance or experimental performance is certified.'''
+    import subprocess
+    head=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
+    audit=f'''# Computational audit — final comprehensive review, 2026-12-04 (incl. Correction Round 2)
 
-Reviewed baseline: `2b772502bba75549873bc4e1ac6ed8a1c8b67a13` (earlier correction branch); original main baseline `0e8101a5fcdaf7a2e281f38a365a2e1247f835ef`.
+Reviewed state: `{head}` (branch fix/review-round-2, merged to main); upgrade baseline `ed02f3d2e959731658bf29180ccbdbec13a63ac3`; audited baseline `76d3d75`.
 Scope: implementation consistency, source/claim checks and numerical reproducibility.
 
 ## Corrections
@@ -91,7 +103,7 @@ This file replaces all earlier Step 1–5 summaries. Historical statements in NO
 
 Engine comparison: {e['W_net']/1000:.3f} kW indicated, {100*e['eta_eng']:.2f}% efficiency; published comparison 3.958 kW indicated, 35%. The power discrepancy is +{100*(e['W_net']/3958-1):.1f}%. A brake-efficiency rescaling does not resolve it.
 
-## Fixed 981 K nominal reference
+## Coupled 975 K nominal reference
 
 Totals sum indicated engine power and conditioned TEG power before auxiliaries.
 
@@ -117,9 +129,9 @@ Full fidelity, finite candidate union; not certified global optima.
 
 See the manuscript and JSON records for assumptions, exclusions and limitations.
 ''',encoding='utf-8')
-    review=f'''# Comprehensive manuscript and repository review — 2026-12-04
+    review=f'''# Comprehensive manuscript and repository review — 2026-12-04 (updated for the scientific upgrade and Correction Round 2)
 
-**Recommendation: technically reviewable as a conditional numerical study; major scientific strengthening remains advisable before an ambitious Q1 submission.** The package now has an explicit, reproducible evidence chain. That improvement does not establish physical accuracy or sufficient novelty for a particular journal. Q1 is a journal ranking, not a certification achieved by passing a test count.
+**Recommendation: technically reviewable as a conditional numerical study; the two critical defects identified in independent review of the upgrade (pressure-drop velocity basis; ZT-experiment parameterisation) are corrected and all dependent results regenerated.** The package has an explicit, reproducible evidence chain. That does not establish physical accuracy or sufficient novelty for a particular journal. Q1 is a journal ranking, not a certification achieved by passing a test count.
 
 ## What was reviewed
 
@@ -136,11 +148,11 @@ The corrected paired UQ contains no positive jointly feasible gains in these sam
 
 ## Remaining reviewer vulnerabilities, in priority order
 
-1. **Engine physical validation and kinematics.** Reconcile the sinusoidal approximation with actual rhombic motion; establish the regenerator velocity/area convention; compare on the correct indicated basis at several extractable conditions. Calibrating a drive factor to bracket the measurement is not a solution. The model's heater duty also differs from the value inferred from the cited efficiency if the same heat-input basis applies.
-2. **Material data traceability and coupled response.** Identify exact measured property datasets, specimen/composition and temperature coverage. Validate the cold-end response using a measured curve or an independently validated higher-fidelity model. Internal BVP agreement shares the same assumed property data and cannot replace these checks.
-3. **Novelty.** The algorithms are standard and the screening relation is largely an accounting identity. A Q1 argument should rest on a demonstrably new, physically supported comparison or generalisable design result. A focused comparison with the closest full papers is still needed; checking abstracts and metadata is not an exhaustive novelty review.
-4. **Installed-system accounting.** Model or measure exhaust backpressure, coolant/HX sizing, contact interfaces and auxiliary power. Re-optimise using one consistently delivered/net objective if claiming plant electrical superiority. A fixed-temperature second coolant loop is a substantial assumption.
-5. **Robustness and search scope.** Current UQ is conditional and fixed-point; model-form error is unsampled. Sobol rankings shift strongly when classifier-infeasible predictions are perturbed. Selected candidate verification establishes those designs, not a globally optimal or robust Pareto frontier. Journal-specific length, formatting, reference style and submission declarations also require a chosen target journal.
+1. **Engine physical agreement.** Kinematics (rhombic) and the pressure-drop basis (standard Ergun, superficial velocity, with a velocity-basis invariance test) are now resolved as implementation questions; the remaining gap is physical: the model still does not reproduce the GPU-3 power and efficiency together, and its heater duty differs structurally from the value inferred from the cited efficiency. A different empirical resistance model moves the benchmark substantially and is reported as a model-form sensitivity, not hidden.
+2. **Cold-end response.** Still without independent validation: our search found no suitable published coolant-sweep curve for this engine. The insertion verdict is a model result and is stated as such. Internal BVP agreement shares the same property data and cannot replace this check.
+3. **Novelty.** The algorithms are standard and the screening relation is an accounting identity. The corrected ZT study supports a delimited numerical result (pathways and the pre-registered high-rejection-temperature protocol), not a universal impossibility claim; the paper's Q1 argument must rest on the placement comparison and its uncertainty treatment, stated at that scope.
+4. **Installed-system accounting.** The BOP layer is an assumed-design scenario (stated allowances for pumps, fans, draft and interfaces), not a sized installation; exhaust backpressure is an allowance, and optimised designs are reported on the accounting basis, not as net-optimal plant designs.
+5. **Robustness and search scope.** UQ remains conditional and fixed-point; model-form classes are reported as discrete scenarios. Sobol rankings shift when classifier-infeasible predictions are perturbed. Selected candidate verification establishes those designs, not a globally optimal or robust Pareto frontier. Journal-specific formatting and declarations require a chosen target journal.
 
 ## Readiness decision
 
@@ -165,22 +177,11 @@ Both authors confirmed joint work on conceptualisation, methodology, software, v
 - MODEL_INPUTS.md: complete numerical material arrays with units and provenance status.
 - audit_manifest.json: canonical text/raw binary SHA256 values; run python verify_manifest.py.
 ''',encoding='utf-8')
-    from teg import MATERIALS
-    inputs='''# Numerical material inputs
-
-These are **illustrative arrays**, not a traceable measured specimen dataset.
-General books [10,11] do not establish the provenance of these exact numbers.
-Alpha is per couple; resistivity and conductivity are per leg. Linear interpolation
-and endpoint clamping are used. Each module has 127 couples. Bi2Te3 leg area is
-1.96 mm² and length 1.2 mm; PbTe leg area is 4 mm² and length 2 mm.
-Contact resistance multiplier is 1.15 and thermal bypass multiplier is 1.05.
-
-'''
-    for material,arrays in MATERIALS.items():
-        inputs+=f'## {material}\n\n| T (K) | Couple alpha (microV/K) | Per-leg rho (microohm m) | Per-leg k (W/m K) |\n|---|---|---|---|\n'
-        inputs+='\n'.join(f'| {t:.0f} | {a*1e6:.1f} | {rho*1e6:.1f} | {k:.2f} |' for t,a,rho,k in zip(*arrays))+'\n\n'
-    inputs+='Sub-500 K PbTe alternatives are defined in treatments2.py and property_treatments_results.json. Source/sink and uncertainty assumptions are stated in manuscript_submission.md. The adopted regenerator superficial-velocity area of 24.06 cm² remains unreconciled to an identified geometric source.\n'
-    Path('MODEL_INPUTS.md').write_text(inputs,encoding='utf-8')
+    # MODEL_INPUTS.md is a curated, hand-maintained provenance document
+    # (rewritten in the upgrade with traceable sources). It is NOT
+    # regenerated here -- an earlier version of this generator overwrote
+    # it with superseded baseline text. It is hashed into the manifest
+    # like every other evidence file.
     notes=Path('NOTES.md').read_text(encoding='utf-8')
     if not notes.startswith('> HISTORICAL LOG'):
         notes='> HISTORICAL LOG — earlier numbers and readiness claims below are superseded. Use README.md, RESULTS.md, AUDIT.md and FULL_REVIEW.md for the current state.\n\n'+notes
@@ -197,7 +198,7 @@ Contact resistance multiplier is 1.15 and thermal bypass multiplier is 1.05.
         content=p.read_bytes()
         if p.suffix in ('.py','.md','.txt','.json','.csv'):content=content.replace(b'\r\n',b'\n')
         hashes[str(p)]=hashlib.sha256(content).hexdigest()
-    manifest=dict(audit_date='2026-12-04',base_commit='2b772502bba75549873bc4e1ac6ed8a1c8b67a13',
+    manifest=dict(audit_date='2026-12-04',base_commit=head,
         python=sys.version,dependencies={name:importlib.metadata.version(name) for name in
             ['numpy','scipy','pandas','matplotlib','scikit-learn','pymoo','SALib']},
         hash_mode='text normalized to LF; binary bytes unchanged',physics_groups=groups,

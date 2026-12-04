@@ -13,14 +13,21 @@ diameter 22.6 mm, length 22.6 mm, wire 40 um, porosity 0.697
 (Martini Table 3-1/3-2; Cheng & Yu 2010 Table 1). Gross cross-section
 8 * pi/4 * D^2 = 32.08 cm2; free-flow area = porosity * gross = 22.36 cm2;
 void volume = gross * L * porosity = 50.5 cm3 (model Vr = 50.55 cm3).
-For a stacked-screen matrix the Stirling-engineering convention
-(Kays & London, as prescribed for this engine class in Martini
-CR-168088 s.5.3.3.1.1) defines the matrix mass velocity on the
-FREE-FLOW area, G = mdot/(porosity * frontal area); that is the primary
-convention here. The packed-bed Ergun superficial basis (gross area) is
-retained as a selectable bound, as is the pre-upgrade unprovenanced
-24.06 cm2 ("legacy"). The two conventions bracket the model's largest
-single uncertainty (see manuscript s.3.1).
+
+PRESSURE-DROP CONVENTION (Correction Round 2, 2026-12-04): the PRIMARY
+correlation is the standard Ergun equation on the SUPERFICIAL velocity
+(mass flow over the GROSS area), with the standard coefficients and
+porosity powers. Re-expressing the SAME law in the interstitial
+velocity u_i = u_s/eps requires the transformed coefficients
+A*eps and B*eps^2 (porosity denominators eps^2 and eps respectively);
+regen_dp_transformed() implements that form and the test suite asserts
+it returns identical Delta p to machine precision -- a notation change,
+not a new model. Inserting the interstitial velocity into the
+UNCHANGED standard coefficients (the pre-correction 'freeflow'
+option) is a DIFFERENT, more resistive empirical model; it is retained
+only as a clearly labelled alternative-resistance sensitivity, never
+in headline numbers. The pre-upgrade unprovenanced 24.06 cm2
+("legacy") is retained only to reproduce the audited baseline.
 """
 import numpy as np
 from adiabatic import adiabatic, GPU3, HE, H2, cycle_integral, RHOMBIC
@@ -72,20 +79,41 @@ def tube_dp(mdot, p, T, n_tubes, d, L, gas=HE):
     return f * (L / d) * rho * u * np.abs(u) / 2, rho, u
 
 
-def regen_dp(mdot, p, Tr, gas=HE, area="freeflow"):
+def regen_dp(mdot, p, Tr, gas=HE, area="gross"):
     """Signed Ergun pressure drop across the wire-mesh regenerator.
-    `area` selects the velocity convention: 'freeflow' (PRIMARY: the
-    Kays & London / Martini screen-matrix convention, mass velocity on
-    the free-flow area, Martini CR-168088 s.5.3.3.1.1), 'gross' (the
-    packed-bed Ergun superficial basis, reported as a bound), 'legacy'
-    (the pre-upgrade unprovenanced 24.06 cm2)."""
+    `area` selects the flow area used to form the velocity:
+    'gross' (PRIMARY: standard Ergun equation on the superficial
+    velocity over the gross/frontal area), 'freeflow' (ALTERNATIVE
+    resistance model: interstitial velocity inserted into the unchanged
+    standard coefficients -- a different empirical model, used only as
+    a labelled sensitivity), 'legacy' (the pre-upgrade unprovenanced
+    24.06 cm2, baseline reproduction only)."""
     eps, dw, L = REGEN["eps"], REGEN["dw"], REGEN["L"]
     A_flow = REGEN_AREAS[area] if isinstance(area, str) else float(area)
     rho = p / (gas["R"] * Tr)
-    u = mdot / (rho * A_flow)                    # superficial velocity (gross)
+    # 'gross': u is the superficial velocity. 'freeflow': u is the
+    # interstitial (pore) velocity. The label follows the area used.
+    u = mdot / (rho * A_flow)
     mu = mu_gas(Tr, gas)
     dp = L * (150 * mu * (1 - eps) ** 2 / (eps ** 3 * dw ** 2) * u
               + 1.75 * (1 - eps) / (eps ** 3 * dw) * rho * u * np.abs(u))
+    return dp, rho
+
+
+def regen_dp_transformed(mdot, p, Tr, gas=HE):
+    """The SAME standard Ergun law re-expressed in interstitial velocity.
+    With u_s = eps * u_i, A*u_s + B*rho*u_s*|u_s| becomes
+    (A*eps)*u_i + (B*eps^2)*rho*u_i*|u_i|; the porosity denominators
+    become eps^2 (viscous) and eps (inertial). Must return exactly the
+    regen_dp(..., area='gross') result -- asserted in tests_physics.py.
+    This is a change of variables, not a different correlation."""
+    eps, dw, L = REGEN["eps"], REGEN["dw"], REGEN["L"]
+    rho = p / (gas["R"] * Tr)
+    u_i = mdot / (rho * REGEN["A_free"])         # interstitial velocity
+    mu = mu_gas(Tr, gas)
+    A_c = 150 * mu * (1 - eps) ** 2 / (eps ** 2 * dw ** 2)
+    B_c = 1.75 * (1 - eps) / (eps * dw)
+    dp = L * (A_c * u_i + B_c * rho * u_i * np.abs(u_i))
     return dp, rho
 
 
@@ -107,7 +135,7 @@ C_COND = 0.4178     # W/K, housing conduction rate coefficient (see system.py)
 
 
 def ladder_point(Th, Tk, p_mean=4.13e6, f=41.72, gas=HE, kinematics="rhombic",
-                 eps_regen=0.95, dp_factor=1.0, regen_area="freeflow",
+                 eps_regen=0.95, dp_factor=1.0, regen_area="gross",
                  shuttle=True, fast=False):
     """Full second-order point: adiabatic core + loss ladder.
     Returns W_net, Q_h, Q_k [W], eta_eng and per-cycle diagnostics."""

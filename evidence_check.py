@@ -53,7 +53,7 @@ def main():
     text=Path('manuscript_submission.md').read_text(encoding='utf-8')
     for path in re.findall(r'!\[[^\]]*\]\(([^)]+)\)',text):assert Path(path).is_file(),path
     assert 'To be confirmed' not in text
-    assert '3,958 W indicated' in text
+    assert 'measured indicated power output' in text and '3,958 W' in text
     assert 'Mohamed Tamer Mohamed and Mohamed Awad Nabieh:' in text
     print('PASS manuscript images, corrected benchmark basis and author contributions')
     print('EVIDENCE CHECK DONE: 4 groups passed')

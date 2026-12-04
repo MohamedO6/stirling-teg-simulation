@@ -46,7 +46,7 @@ where the source tabulates σ; total k per Section 3 notes.
   Table 2 (fits to that paper's refs [33–35]). Evaluated: p α
   215/254/241 µV/K, ρ 9.7/15.3/20.5 µΩ·m at 300/400/500 K; n α
   −160/−185/−188, ρ 10.3/11.9/15.5.
-- Cross-check vs measured compilation (Ghosh et al., J. Phys. Energy 4
+- Cross-check vs measured compilation (Freer et al., J. Phys. Energy 4
   (2022) 022002, Table 1): p rows 186 µV/K @300 K [42], 241 @320 [45],
   237 @350 [71]; n rows −190 @300 [73], −167 @300 [47]. Couple α(300 K):
   model 375 vs 376 µV/K [derived from [42]+[73]].
@@ -61,7 +61,7 @@ where the source tabulates σ; total k per Section 3 notes.
   16.9 µΩ·m [47] for the same nominal composition.
 
 ### PbTe (p: PbTe:Na [95]; n: PbTe₀.₉₉₈₈I₀.₀₀₁₂ [105]), 300–850 K
-- Measured anchors (Ghosh Table 1): p — 300 K: S 62 µV/K, σ 2840 S/cm,
+- Measured anchors (Freer et al. [10] Table 1): p — 300 K: S 62 µV/K, σ 2840 S/cm,
   κ_L 2.05; 750 K: 270, 338, 0.80. n — 300 K: −83, 3436, 1.53; 723 K:
   −206, 571, 0.78.
 - ρ [derived] = 1/(100σ) Ω·m. Total k = κ_L + LσT, L = 2.0e-8 V²/K²
