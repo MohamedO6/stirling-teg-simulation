@@ -8,9 +8,9 @@ from system2 import base_point, config_B2, C_SRC, T_SRC
 def compute():
     # Th = 975 K is the COUPLED reference on the upgraded model: the
     # UA_H = 300 W/K heater constraint solves to Th = 974.7 K under water
-    # cooling; the audited 981 K point would need UA_H = 356 W/K on the
+    # cooling; the audited 981 K point would need UA_H = 360 W/K on the
     # upgraded model and is outside the search constraint. UA_required at
-    # 975 K: 294 (water) / 266 (air mild) / 237 (air hot) W/K -- feasible.
+    # 975 K: 297 (water) / 270 (air mild) / 242 (air hot) W/K -- feasible.
     results = dict(Th_K=975., pressure_Pa=4.13e6, frequency_Hz=41.72,
                    fidelity='reduced: 360 steps, 14 cycles', scenarios={})
     for name,(ambient,cooler) in {'water':(300.,950.),'airmild':(305.,475.),
