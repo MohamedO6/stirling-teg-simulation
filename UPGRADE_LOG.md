@@ -205,3 +205,10 @@ errors; both verified first-hand before fixing.
   is [10]; Thieme extrema [12,16]); s2.2 cross-reference fixed; the UQ
   bound named correctly (one-sided Clopper-Pearson exact); figures
   embedded with captions; baseline-era FULL_REVIEW/RESULTS regenerated.
+
+- Clean-checkout verification (2026-12-04): fresh clone of
+  fix/review-round-2 (7a4a33f) into /tmp/clean-r2; documented check path
+  run end-to-end: tests_physics ALL TESTS PASSED (16/16 groups),
+  teg_checks passed, audit AUDIT DONE, reproduce_check 32/32,
+  evidence_check 4/4 groups, sync_manuscript_results 18 headline checks
+  x 2 manuscripts, verify_manifest 89 files verified. All pass.
