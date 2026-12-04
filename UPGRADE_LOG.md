@@ -107,3 +107,47 @@ commit `76d3d75` (main). One dated entry per completed step.
   -> stack 5,608/5,324/4,966 W (-5 %/-11 %); n-leg specimen swap
   (Ghosh ref 104 for ref 105) -> stack 5,822 W (+3.8 %). Property-data
   uncertainty on A's stack: roughly +-4..-11 %, no verdict changes.
+
+## 2026-12-04 — Step 8: regeneration on the final model (WS5)
+- dataset3.csv rebuilt (seed 123, 300 rows): 178 base-feasible,
+  186 B-feasible of 269 B rows evaluated.
+- Surrogates: R2 0.980/0.962/0.947/0.936, RMSE 178/236/267/284 W;
+  classifiers 0.933 (base) / 0.903 (B), but B boundary-band accuracy
+  only 0.45 -- reported honestly; all optima are full-model verified.
+- Verified union (60 full-fidelity candidates): BASE 6.32, A 11.76,
+  B 5.81, A+B 11.36 kW; equipped A+B Pareto front 9 designs,
+  10.32-11.36 kW at eta_ext 10.8-11.9 %.
+- DE baseline RERUN on the final model: 11.20 kW (396 evals, seed 3),
+  at a point whose B bank is effectively empty (NB ~ 0.3) -- independent
+  corroboration. (The old-model 12.16 kW figure is superseded.)
+- UQ (60 paired draws/scenario, seed 2026, Th 975 K): jointly feasible
+  20/28/47 (water/air mild/air hot); positives 0/0/0; medians
+  -309/-287/-262 W; one-sided 95 % upper bounds 13.9/10.1/6.2 %.
+  Model-form scenario (gross Ergun, water): median -390 W, 0 positives.
+  Property scenario (alt PbTe specimen): median identical (-308.7 W),
+  verifying B's gains do not touch the PbTe data.
+- Sobol (surrogate, stated sub-box): f dominant (S1 0.63/ST 0.66),
+  p 0.22/0.24, NB 0.06/0.07; predicted-infeasible share 10.7 %;
+  perturbation test shows indices are NOT robust to the infeasible-
+  region treatment (NB becomes dominant) -- reported as conditional.
+
+## 2026-12-04 — Step 9: checks on the final state
+- tests_physics.py: 15/15 assertion groups PASS (13 updated + rhombic
+  kinematics + traceable-anchor groups added).
+- reproduce_check.py: 36/36 PASS (one stated value corrected for
+  rounding during the run: A+B reference 8.835 kW).
+- audit.py A1-A7 complete; numerical_review.py regenerated (core
+  refinement spread < 0.01 %; cold-end secant -16.88 W/K;
+  eps_r 0.90/0.95/0.97 -> 19.3/23.7/26.1 % at the benchmark).
+- Figures regenerated (fig_v8.py) from the new result files.
+
+## 2026-12-04 — Step 10: manuscript rewrite
+- manuscript.md / manuscript_submission.md rewritten on the upgraded
+  model (6,388 words): rhombic kinematics + verification, regenerator
+  reconciliation, multi-condition validation with indicated/brake kept
+  distinct, traceable TEG data, cold-end evidence statement, BOP with
+  four bases and the A decomposition (98 % accessed heat / 2 % separate
+  cooling), hypothesis test (refuted), comparison table vs the closest
+  papers, expanded limitations. CRediT block preserved verbatim.
+  MODEL_INPUTS.md rewritten as the full traceability record; AUDIT.md
+  and README.md carry upgrade addenda.

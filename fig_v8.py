@@ -35,7 +35,7 @@ def main():
         axes[1].bar(x+offset,gains,.22,label=f'N={count}')
     axes[1].axhline(0,color='k',lw=.8)
     axes[1].set_xticks(x,['Water\n300 K','Air mild\n305 K','Air hot\n315 K'])
-    axes[1].set(ylabel='B gain over BASE (W)',title='Same cooling, fixed heater at 981 K')
+    axes[1].set(ylabel='B gain over BASE (W)',title='Same cooling, fixed heater at 975 K')
     axes[1].legend(fontsize=8);fig.tight_layout();fig.savefig('step4_v2.png',dpi=200);plt.close(fig)
 
     front=analysis['front']
