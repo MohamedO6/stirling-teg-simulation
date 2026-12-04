@@ -1,0 +1,35 @@
+{
+ "stored_point": {
+  "Th_K": 910.0085382245661,
+  "p_Pa": 6804019.5305383075,
+  "f_Hz": 36.230074469481885,
+  "N_B_stored": 0.31637124488901236,
+  "N_B_integer": 0,
+  "dT_int_K": 4.1549668787282386,
+  "T_stack_K": 417.8459357015376
+ },
+ "stored_reduced_result": {
+  "W_AB_kW": 11.202101842563359,
+  "nfev": 396,
+  "fidelity": "reduced"
+ },
+ "classification": "A/bypass: the stored bank size rounds to zero modules, so the B array is absent (config_B2 returns the exact bypass state); the point is an exhaust-bottoming (A) design, NOT an A+B design",
+ "full_fidelity": {
+  "W_BASE_W": 7481.191272327942,
+  "W_A_W": 12612.023069979377,
+  "P_A_conditioned_W": 5130.831797651435,
+  "Q_h_W": 21692.2726220182,
+  "feas_base": true,
+  "UA_base_WK": 214.79834238524904,
+  "UA_H_WK": 300.0,
+  "T_out_K": 955.3848491865454,
+  "bank_modules_continuous": 294.3288765618707,
+  "W_A_integer_bank_W": 11977.793055247828,
+  "P_A_integer_bank_conditioned_W": 4496.601782919887,
+  "bank_modules_integer": 309.0
+ },
+ "comparison": {
+  "verified_A_best_W": 12618.422956556642,
+  "note": "the full-fidelity DE point sits within a few W of the surrogate pipeline's verified A best: the direct search independently finds the same A optimum"
+ }
+}

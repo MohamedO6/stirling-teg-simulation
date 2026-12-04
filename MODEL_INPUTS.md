@@ -97,7 +97,7 @@ where the source tabulates σ; total k per Section 3 notes.
 |---|---|
 | Source stream | 1100 K, C = 150 W/K |
 | Heater conductance UA_H | 300 W/K (feasibility constraint) |
-| Reference Th | 975 K (coupled solution; 981 K would need 356 W/K) |
+| Reference Th | 975 K (coupled solution; 981 K would need 360 W/K) |
 | Cooling scenarios | water (300 K, UA_C 950), air mild (305, 475), air hot (315, 300) W/K |
 | Interface allowances | DT_IF 4 K (both configs); dT_int 6 K nominal for B (design variable 2–12) |
 | TEG conditioning | 0.95 |
