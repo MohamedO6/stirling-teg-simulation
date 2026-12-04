@@ -64,3 +64,26 @@ commit `76d3d75` (main). One dated entry per completed step.
   to the work plan. BVP checks rerun on the new data (balances < 2e-4,
   mesh-converged; BVP vs mean-T: Bi2Te3 500/300 -4.3 %, PbTe 800/500
   +0.8 %).
+
+## 2026-12-04 — Step 6: balance of plant (bop.py) + coupled reference
+- The audited Th = 981 K reference is INFEASIBLE on the upgraded model
+  under UA_H = 300 W/K (needs 356 W/K; heater duty rose to ~16.1 kW).
+  Reference redefined as the coupled solution Th = 975 K (UA_required
+  294/266/237 W/K across scenarios -- all feasible). Matched reference
+  (water): BASE 3,547 W indicated at Tk 317.2 K; A +5,494 W conditioned
+  TEG (276 module-equivalents; integer bank 291 modules, +4,710 W);
+  B(800) net -323 W on the accounting basis (penalty -442 W, harvest
+  +121 W delivered); A+B below A alone. Cold-end secant on the upgraded
+  model: -16.9 W/K (288-330 K at 977 K), vs -20.2 audited.
+- Four bases with explicit boundaries (indicated / +conditioned TEG /
+  delivered at eta_gen 0.92 / net after auxiliaries). Water auxiliaries
+  are small (BASE 19 W; A 287 W incl. 150 W exhaust draft at 300 Pa).
+  Air scenarios: fan costing is decisive -- A's bottoming bank must
+  reject ~79 kW near ambient; with a pinch-consistent 8 K air rise the
+  A-loop fan draws ~4.4 kW, cutting A's net advantage in air from
+  +169 % (pre-auxiliary) to ~+43 % (net). No ranking changes on any
+  basis; B is negative on every basis in every scenario.
+- A-benefit decomposition (water): of A's 5,494 W delivered, 5,392 W is
+  conversion of source heat BASE discards below its heater outlet and
+  only 102 W (1.9 %) is a separate-cooling advantage (counterfactual:
+  A cold junctions raised to the BASE cold-end temperature).
