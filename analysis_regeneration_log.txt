@@ -1,0 +1,29 @@
+=== classifiers (full metrics) ===
+  feas_base: acc 0.903 P 0.929 R 0.914 FPR 0.114 cm [[101, 13], [16, 170]] band n=23 acc 0.6521739130434783
+  feas_B: acc 0.930 P 0.933 R 0.965 FPR 0.141 cm [[85, 14], [7, 194]] band n=18 acc 0.6111111111111112
+=== regressors (5-fold CV) ===
+  BASE : R2 0.977 RMSE 186 W MAE 148 W max 580 W (n=186)
+  A    : R2 0.964 RMSE 197 W MAE 154 W max 552 W (n=186)
+  B    : R2 0.939 RMSE 285 W MAE 213 W max 1159 W (n=201)
+  A+B  : R2 0.923 RMSE 282 W MAE 207 W max 1453 W (n=201)
+=== surrogate-assisted best per config (conservative clf >= 0.9) ===
+  BASE : surrogate best 7.08 kW at Th 909 p 6.52 f 42.9 NB 275 dT 5.8 Ts 491
+  A    : surrogate best 12.34 kW at Th 941 p 6.68 f 32.8 NB 75 dT 3.0 Ts 423
+  B    : surrogate best 6.68 kW at Th 949 p 6.67 f 35.0 NB 729 dT 2.5 Ts 470
+  A+B  : surrogate best 11.77 kW at Th 948 p 6.90 f 34.5 NB 777 dT 9.0 Ts 433
+=== NSGA-II (W_AB, eta_ext_AB), 3 seeds, surrogate ===
+  seed 1: front 16 candidates
+  seed 2: front 81 candidates
+  seed 3: front 11 candidates
+=== full-fidelity verification of selected candidates ===
+  surrogate-side front: 82 of 108 candidates kept for verification
+  29/86 unique candidates feasible at FULL fidelity
+  best BASE : 7.16 kW at Th 909 p 6.52 f 42.9 NB 275 dT 5.8 Ts 491
+  best A    : 12.35 kW at Th 941 p 6.68 f 32.8 NB 75 dT 3.0 Ts 423
+  best B    : 6.96 kW at Th 946 p 6.81 f 35.5 NB 777 dT 2.0 Ts 474
+  best A+B  : 12.07 kW at Th 948 p 6.90 f 34.5 NB 777 dT 9.0 Ts 433
+  FULL-FIDELITY Pareto front (W_AB, eta_ext): [(11.86, 12.63), (12.07, 12.06)]
+union verification 25/48
+verified best kW: {'BASE': 7.206, 'A': 12.473, 'B': 6.961, 'A+B': 12.363}
+verified Pareto designs: 3
+AI3 DONE

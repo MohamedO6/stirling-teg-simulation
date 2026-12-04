@@ -10,10 +10,11 @@ from teg import TEGModule, props, eta_max_formula
 
 print("=== (a) energy balance, standard module (r=1.15, k=1.05) ===")
 m = TEGModule()
-for Th, Tc in [(500., 300.), (450., 310.), (560., 320.)]:
+for Th, Tc in [(500., 300.), (450., 310.), (550., 320.)]:
     op = m.operate(Th, Tc, 1.0)
     a, R, K = m.rk(0.5 * (Th + Tc))
     Qc = m.N * a * op["I"] * Tc + K * (Th - Tc) + 0.5 * op["I"] ** 2 * R
+    assert abs(op['Qh']-Qc-op['P']) < 1e-9
     print(f"  {Th:.0f}/{Tc:.0f} K: P={op['P']:.3f} W, Qh-Qc-P = {op['Qh']-Qc-op['P']:.2e} W")
 
 print("=== (b) constant-property analytic check (ideal device) ===")
@@ -28,6 +29,8 @@ ZT = (mi.N * a0) ** 2 * 400.0 / (op["R"] * op["K"])
 m_opt = np.sqrt(1 + ZT)
 op2 = mi.operate(Th, Tc, m_opt)
 eta_an = eta_max_formula(Th, Tc, ZT)
+assert np.isclose(op['P'],P_an,rtol=1e-12)
+assert np.isclose(op2['eta'],eta_an,rtol=1e-12)
 print(f"  matched load: model P={op['P']:.4f} W vs analytic Voc^2/4R={P_an:.4f} W")
 print(f"  ZTbar={ZT:.3f}; max-eff load m*={m_opt:.3f}: model eta={op2['eta']*100:.3f} % "
       f"vs formula {eta_an*100:.3f} % (diff {abs(op2['eta']-eta_an)*100:.4f} pp)")
@@ -43,6 +46,7 @@ for mat, Th, Tc in [("bi2te3", 500., 300.), ("bi2te3", 450., 310.), ("pbte", 800
     r = seg_solve(mod, Th, Tc, 1.0, M=80)
     assert r["eta_below_carnot"], "efficiency above Carnot!"
     assert r["converged"], "segmented solver did not converge"
+    assert abs(r['rel_balance']) < 2e-3, 'segmented energy residual too large'
     print(f"  {mat} {Th:.0f}/{Tc:.0f} K: mean-T P={op['P']:.3f} W eta={op['eta']*100:.2f} % | "
           f"BVP P={r['P']:.3f} W eta={r['eta']*100:.2f} % | dP {(r['P']/op['P']-1)*100:+.2f} %, "
           f"balance {r['rel_balance']:+.1e}, conv={r['converged']}")

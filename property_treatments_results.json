@@ -1,0 +1,66 @@
+{
+  "source_K": 998.0,
+  "stack_K": 430.0,
+  "cold_junction_K": 310.0,
+  "stress_definition": "alpha x0.8, rho x1.3, k x1.2 through 475 K; linear return to original values at 500 K",
+  "segment_size": [
+    {
+      "slice_K": 40.0,
+      "delivered_W": 5563.5664609919495,
+      "module_equivalents": 223.27007214004794
+    },
+    {
+      "slice_K": 20.0,
+      "delivered_W": 5689.270834750728,
+      "module_equivalents": 229.5646555793379
+    },
+    {
+      "slice_K": 10.0,
+      "delivered_W": 5626.889461045157,
+      "module_equivalents": 226.6101349501744
+    },
+    {
+      "slice_K": 5.0,
+      "delivered_W": 5658.15216477598,
+      "module_equivalents": 228.15901193349887
+    }
+  ],
+  "property_cases": {
+    "clamp": {
+      "stack_delivered_W": 5689.270834750728,
+      "module_P_W": 32.08146186511866,
+      "module_eta": 0.05628850182957988,
+      "module_balance_W": -0.0007585959677172127,
+      "module_equivalents": 229.5646555793379,
+      "properties_at_350K": [
+        0.00033999999999999997,
+        1.2e-05,
+        2.6
+      ]
+    },
+    "linear": {
+      "stack_delivered_W": 5670.053180553837,
+      "module_P_W": 32.439064802915915,
+      "module_eta": 0.05509448693658247,
+      "module_balance_W": 0.00633468546336502,
+      "module_equivalents": 228.44474160936312,
+      "properties_at_350K": [
+        0.00028,
+        7.500000000000003e-06,
+        3.0500000000000007
+      ]
+    },
+    "stress": {
+      "stack_delivered_W": 5303.030274218838,
+      "module_P_W": 24.865492918527284,
+      "module_eta": 0.04265058528926725,
+      "module_balance_W": 0.00644031991381766,
+      "module_equivalents": 227.47034124173732,
+      "properties_at_350K": [
+        0.000272,
+        1.56e-05,
+        3.12
+      ]
+    }
+  }
+}

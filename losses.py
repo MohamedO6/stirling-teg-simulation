@@ -7,9 +7,9 @@ All computed FROM the ideal adiabatic solution (one-way coupling), which is
 the standard second-order approach and is labelled as such.
 """
 import numpy as np
-from adiabatic import adiabatic, GPU3, HE
+from adiabatic import adiabatic, GPU3, HE, cycle_integral
 
-trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+trapz = cycle_integral
 
 
 def mu_he(T):                       # helium viscosity, Pa.s (power-law approx)
@@ -28,15 +28,16 @@ def tube_dp(mdot, p, T, n_tubes, d, L, R=2077.0):
 def regen_dp(mdot, p, Tr, R=2077.0):
     # Ergun equation across the wire-mesh matrix
     eps, dw, L = 0.697, 40e-6, 22.6e-3          # porosity, wire dia, length
-    A_free = 24.06e-4                            # m^2, published free-flow area
+    A_flow = 24.06e-4                            # m^2, assumed superficial-flow reference
     rho = p / (R * Tr)
-    u = mdot / (rho * A_free)                    # interstitial velocity
+    u = mdot / (rho * A_flow)                    # superficial velocity under this convention
     mu = mu_he(Tr)
     # Signed Ergun form (review round 8, section 1): BOTH terms must be odd in
     # u so the pressure gradient reverses with the flow; the previous form used
     # |u| in the viscous term, which kept that term positive in reverse flow
     # and understated |dp| (hence dissipation) over half the cycle. u here is
-    # the superficial velocity on the published flow area A_free.
+    # interpreted as superficial velocity. Exact provenance and the area
+    # convention of the inherited 24.06 cm2 value remain unverified.
     dp = L * (150 * mu * (1 - eps) ** 2 / (eps ** 3 * dw ** 2) * u
               + 1.75 * (1 - eps) / (eps ** 3 * dw) * rho * u * np.abs(u))
     return dp, rho

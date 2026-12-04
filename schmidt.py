@@ -10,8 +10,9 @@ equal the Carnot efficiency between Th and Tc. If the numbers do not confirm
 that, the implementation is wrong - the theory itself is the test.
 """
 import numpy as np
+from adiabatic import cycle_integral
 
-trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+trapz = cycle_integral
 
 
 def schmidt(Vse, Vsc, Ve_cl, Vc_cl, Vh, Vr, Vk, Th, Tc, p_mean,

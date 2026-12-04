@@ -1,59 +1,94 @@
-# When does a thermoelectric cascade pay? — Stirling–TEG waste-heat recovery simulation study
+# Stirling–TEG placement: reproducible conditional simulation study
 
-Simulation study (no physical rebuild) of cascading a thermoelectric generator (TEG) with a
-Stirling engine for waste-heat recovery, rebuilt from the authors' earlier school prototype
-project into a feasibility-coupled, uncertainty-quantified model study.
+**Authors:** Mohamed Tamer Mohamed and Mohamed Awad Nabieh.
 
-**Authors:** Mohamed Tamer Mohamed (Zewail City) and Mohamed Awad Nabieh (E-JUST).
+The paper compares exhaust bottoming, cold-end insertion and their combination
+on a finite heat source. It is a simulation study with a single engine benchmark;
+independent experimental validation of the cold-end response remains unavailable.
 
-## Version 8 (2026-12-04) — major revision after code-level review
+## Current evidence
 
-Physics corrections (signed Ergun regenerator friction, rate-form conduction,
-BVP-verified TEG solver, per-configuration feasibility, unified sliced
-bottoming) moved the benchmark to 5.16 kW / 32.1 % (brake-equivalent band
-3.56-4.34 kW brackets the 3,958 W experiment) and the reference point to
-BASE 4.56 kW, A +5.69 kW -> 10.26 kW (+125 %), B negative at the median
-under expanded UQ (P(gain>0) = 0.12-0.17). Verified optima: A 12.18 kW,
-A+B 11.87 kW; six-design Pareto front. Reproduction: 18/18 PASS
-(reproduce_check.py); assertion suite tests_physics.py all-pass.
-Details: NOTES.md (v8 record), manuscript.md (v8 draft).
+- `manuscript_submission.md`: submission manuscript, linked to the three PNG figures.
+- `reference_results.json`: nominal totals and regime map, generated from the models.
+- `dataset3.csv`, `dataset3_audit.json`: all 300 seeded designs and per-configuration status.
+- `ai_layer3_results.json`, `verified_candidates.json`: full-fidelity evaluated candidates.
+- `uq2_results.json`: every attempted uncertainty draw, both feasibility flags and
+  conditional gain statistics. A rejected source-infeasible draw is not a gain/loss.
+- `property_treatments_results.json`, `sobol3_results.json`: executed sensitivity scenarios.
+- `numerical_review_results.json`: engine refinement, periodic closure and device mesh records.
+- `FULL_REVIEW.md`, `SOURCE_AUDIT.md`: scientific readiness and source/claim audit.
+- `AUDIT.md`, `REPRODUCTION.md`: scope, checks and remaining limitations.
 
-## Headline results (all conditional on the stated model and assumptions)
+Earlier 15/15 and 18/18 reports did not test paired parameter propagation or
+independently recompute the stored optimisation points. The current scripts do.
+The previous 12–17% positive-gain estimate is withdrawn: BASE silently dropped
+parameters passed by the paired uncertainty driver. See `NOTES.md` for history.
 
-- Engine: Schmidt + five-cell non-ideal adiabatic model of the GPU-3, with an unfitted
-  decoupled loss ladder. Adiabatic benchmark reproduced to 0.12 pp efficiency; the loss
-  model overpredicts benchmark power by 63% (indicated-vs-brake basis and named unmodelled
-  mechanisms — reported in full in the manuscript, Section 4).
-- On an 1100 K exhaust stream (Cs = 150 W/K, heater UA = 300 W/K): exhaust-bottoming TEG
-  adds +5.69 kW at the reference point; the in-system cold-end placement is a net liability
-  at every array size and cooling scenario tested (0/60 positive paired uncertainty draws
-  per scenario); bypass was preferable to every equipped design evaluated.
-- Screening criterion for rejection-path placement: a TEG pays only if
-  eta_TEG * K_array > |dW/dT_k| — missed by a factor of ~6 for Bi2Te3 at near-ambient
-  rejection temperatures, and in agreement with the coupled model's classifications at
-  every point evaluated.
-- Verified Pareto front (full fidelity, union of candidates): three non-dominated A+B
-  designs, max power 12.88 kW.
+## Install and reproduce
 
-## Rerun map
+Use Python 3.10+ in an isolated environment:
 
-- `python3 teg_checks.py` — TEG device verification (balances exact, analytic match)
-- `python3 audit.py` — computational audit (benchmark, balances, dataset, coverage); see AUDIT.md
-- `python3 reproduce_check.py` — recomputes Tables 3/4/6/8 + delivered basis: 15/15 PASS; see REPRODUCTION.md
-- `python3 system2.py`, `python3 uq_crossover.py` — system model, regime map, uncertainty propagation
-- `.venv` with scikit-learn/pymoo/SALib: `gen_data2.py` (dataset), `ai_layer2.py` (surrogates, search, front, Sobol)
-- Figures: `fig_v2.py` (Fig. 2), `fig5_v3.py` (Fig. 3)
+```sh
+python -m venv .venv
+# Activate the environment using the command for your operating system.
+python -m pip install -r requirements.txt
+python tests_physics.py
+python teg_checks.py
+python audit.py
+python reproduce_check.py
+```
 
-## Files
+`requirements.txt` gives supported ranges; `requirements-audit-lock.txt` records
+the exact Windows/Python 3.13 environment used for the independent audit.
+Reproduction checks return a nonzero exit status if a comparison fails.
 
-- `manuscript.md` — working draft (v7); `manuscript_submission.md` — submission copy with figures embedded
-- `NOTES.md` — full development and revision record; `RESULTS.md` — step-by-step results log
-- Model code: `schmidt.py`, `adiabatic.py`, `losses.py`, `teg.py`, `teg_seg.py`, `system.py`, `system2.py`
-- Data: `dataset2.csv` (220-design LHS set, 145 feasible), `dataset.csv`, `pareto.csv`
+## Regenerate the reported evidence
 
-## Known limitations (stated in the manuscript)
+Run from the repository root. Dataset and candidate evaluation use separate
+processes so the engine solver's flow-direction state is not shared by threads.
 
-Simulation only; engine validated at a single published benchmark point; the cold-end
-sensitivity dW/dT_k (~-23 W/K) has no independent experimental anchor yet; PbTe property
-data below 500 K are unavailable, so the bottoming harvest carries an unresolved
-property-extrapolation uncertainty (tested treatments: 5.47-5.51 kW vs 5.69 kW nominal).
+```sh
+python gen_data3.py
+python ai3_fast.py
+python sobol3.py
+python uq2.py
+python treatments2.py
+python reference_results.py
+python numerical_review.py
+python sync_manuscript_results.py
+python fig_v8.py
+python tests_physics.py
+python reproduce_check.py
+python evidence_check.py
+```
+
+To refresh audit documents/hashes, capture the physics and reproduction output
+in `physics_test_log.txt` and `reproduction_test_log.txt`, then run
+`python write_audit_report.py` and `python verify_manifest.py`.
+Existing hashes describe the committed evidence; regeneration intentionally changes them.
+
+The search reports best **found** equipped designs and an evaluated Pareto front,
+not global optima. Explicit bypass controls are checked separately. `ai_layer3.py`
+is a compatibility entry point; `de_baseline.py` is an optional separate baseline.
+Older numbered scripts and datasets are historical and are not the active pipeline.
+
+Historical files include `dataset.csv`, `dataset2.csv`, `pareto.csv`,
+`gen_data.py`, `gen_data2.py`, `ai_layer.py`, `ai_layer2.py`,
+`fig_step4.py`, `fig_v2.py`, `fig5_v3.py`, `uq_conv.py`, `uq_conv2.py`
+and `uq_crossover.py`. Their cached numbers/assumptions are superseded;
+they are retained for provenance and were not rerun as current evidence.
+`schmidt.py` is a separate ideal-cycle diagnostic. `system.py` supplies model
+primitives; its command-line entry now uses the current reference generator.
+
+## Interpretation
+
+The corrected engine comparison is about 5.23 kW indicated at 32.51%, versus
+3.958 kW **indicated** and 35% in the published case study. The earlier brake
+label and rescaling argument were wrong and are withdrawn. This remains a
+quantitative physical discrepancy, even after numerical refinement.
+The actual rhombic motion is approximated by sinusoids, the regenerator area
+convention needs reconciliation, and the exact TEG property arrays are illustrative.
+Reference bottoming power uses continuous module-equivalent sizing. A separately
+reported integer-bank design enforces the same finite-stream heat balance.
+Cooling, material extrapolation, unmodelled backpressure and finite candidate
+coverage remain explicit limitations; numerical tests do not establish physical accuracy.

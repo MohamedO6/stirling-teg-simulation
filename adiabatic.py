@@ -8,14 +8,25 @@ core model). Donor-cell interface temperatures. RK4 in crank angle,
 iterated to cyclic steady state; total mass calibrated so the cycle-mean
 pressure equals the target mean pressure.
 
-Verification target (published, same operating point):
-Urieli & Berchowitz adiabatic model: 8300 W indicated, ~62.5 % efficiency.
-Experiment (GPU-3): 3958 W, 35 % - the gap is closed by the loss ladder,
-not by this core model.
+Numerical verification: cyclic-state residual and mesh/cycle refinement are
+recorded by numerical_review.py. Historical ideal-core tabulations with
+different motion assumptions are not exact-solution targets for this code.
+GPU-3 comparison: 3958 W indicated, 35 % (Urieli's case study).
+Sinusoidal motion approximates the actual rhombic drive. The loss ladder
+reduces the discrepancy; it does not establish experimental validation.
 """
 import numpy as np
 
 trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
+
+def cycle_integral(values, theta):
+    """Periodic trapezoid on a uniform grid excluding the duplicate endpoint.
+
+    Summing one value per interval includes the closing interval. A plain
+    trapezoid on theta[:-endpoint] omits it and creates an O(1/n) work bias.
+    """
+    return np.sum(values) * (theta[1] - theta[0])
 
 # GPU-3 geometry (Babaelahi & Sayyaadi 2015; Martini 1983), m^3
 GPU3 = dict(Vse=120.82e-6, Vsc=114.13e-6, Ve_cl=30.52e-6, Vc_cl=28.68e-6,
@@ -62,6 +73,7 @@ dme_prev = [1.0]
 
 def adiabatic(geom=GPU3, gas=HE, Th=977.0, Tk=288.0, p_mean=4.13e6,
               f=41.72, nsteps=720, ncycles=30):
+    dmc_prev[0] = dme_prev[0] = 1.0
     g = dict(geom); g["alpha"] = np.deg2rad(g["phase_deg"])
     Tr = (Th - Tk) / np.log(Th / Tk)
     # initial masses from Schmidt-like distribution at theta = 0
@@ -73,6 +85,7 @@ def adiabatic(geom=GPU3, gas=HE, Th=977.0, Tk=288.0, p_mean=4.13e6,
     dth = 2 * np.pi / nsteps
     hist = None
     for cyc in range(ncycles):
+        cycle_start = y.copy()
         rec = []
         for i in range(nsteps):
             th = i * dth
@@ -84,6 +97,7 @@ def adiabatic(geom=GPU3, gas=HE, Th=977.0, Tk=288.0, p_mean=4.13e6,
             k4 = _derivs(th + dth, y + k3 * dth, g, gas, Th, Tk, Tr)[0]
             y = y + (dth / 6) * (k1 + 2 * k2 + 2 * k3 + k4)
         hist = np.array(rec)
+        periodic_residual = float(np.max(np.abs(y-cycle_start) / np.maximum(np.abs(cycle_start), 1e-12)))
         if cyc == ncycles // 2:  # mid-run calibration: linear system -> exact rescale
             scale = p_mean / hist[:, 1].mean()
             y = y * scale
@@ -93,10 +107,10 @@ def adiabatic(geom=GPU3, gas=HE, Th=977.0, Tk=288.0, p_mean=4.13e6,
     Ve = g["Ve_cl"] + 0.5 * g["Vse"] * (1 + np.cos(th))
     Vc = g["Vc_cl"] + 0.5 * g["Vsc"] * (1 + np.cos(th - g["alpha"]))
     dVe = -0.5 * g["Vse"] * np.sin(th); dVc = -0.5 * g["Vsc"] * np.sin(th - g["alpha"])
-    We = trapz(p * dVe, th); Wc = trapz(p * dVc, th); W = We + Wc
+    We = cycle_integral(p * dVe, th); Wc = cycle_integral(p * dVc, th); W = We + Wc
     return dict(theta=th, p=p, Tc=Tc_a, Te=Te_a, gkr=gkr, ghe=ghe, gck=gck,
                 We=We, Wc=Wc, W=W, eta=W / We, p_mean_actual=p.mean(),
-                power_kW=W * f / 1000, M_kg=y[1:].sum())
+                power_kW=W * f / 1000, M_kg=y[1:].sum(), periodic_residual=periodic_residual)
 
 
 if __name__ == "__main__":
@@ -104,7 +118,7 @@ if __name__ == "__main__":
     print(f"mean pressure (actual): {r['p_mean_actual']/1e6:.3f} MPa (target 4.130)")
     print(f"gas mass: {r['M_kg']*1000:.3f} g (published GPU-3 charge ~1.136 g)")
     print(f"We = {r['We']:7.2f} J, Wc = {r['Wc']:7.2f} J, W = {r['W']:7.2f} J/cycle")
-    print(f"Indicated power: {r['power_kW']*1000:7.0f} W   (Urieli adiabatic: 8300 W)")
-    print(f"Efficiency (W/We): {r['eta']*100:5.2f} %   (Urieli adiabatic: ~62.5 %)")
+    print(f"Sinusoidal-core indicated power: {r['power_kW']*1000:7.0f} W")
+    print(f"Efficiency (W/We): {r['eta']*100:5.2f} %")
     print(f"Te swing: {r['Te'].min():.0f}..{r['Te'].max():.0f} K | Tc swing: {r['Tc'].min():.0f}..{r['Tc'].max():.0f} K")
     print(f"Pressure swing: {r['p'].min()/1e6:.2f}..{r['p'].max()/1e6:.2f} MPa")

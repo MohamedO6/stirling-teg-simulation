@@ -4,17 +4,17 @@ Fixes vs v1:
   * Heater is a finite heat exchanger: source 1100 K at C = 150 W/K, heater
     conductance UA_H = 300 W/K. A design point (Th, p, f) is FEASIBLE only if
     the exchanger can deliver the engine's heat duty at that Th
-    (UA_required <= UA_H, stream outlet stays above Th). Reference and
-    verification points use solve_coupled(): Th is SOLVED from the
-    source/exchanger, not imposed.
+    (UA_required <= UA_H, stream outlet stays above Th). Active paper
+    references fix Th=981 K and check this constraint; the search varies
+    Th within it. solve_coupled is a separate optional diagnostic.
   * Fair cooling: BASE and config B reject through the SAME cold-side
     exchanger (conductance UA_C) and the same interface allowance DT_IF.
     B's extra engine-side interface dT_int is its own design variable.
-    A passive control (engine at B's cold-end temperature, no generation)
-    separates the cooling penalty from the TEG harvest.
+    Engine output at B's cold-end temperature without adding generation
+    gives an algebraic penalty decomposition, not a passive-circuit solve.
   * TEG electrical output carries a stated 0.95 conversion/matching factor.
-  * Efficiency metric: eta_ref uses a FIXED reference stack temperature
-    (430 K) for every design, so the denominator cannot be gamed.
+  * eta_ref is retained for historical compatibility. The active search
+    uses eta_ext based on each design's extracted source heat.
 """
 import numpy as np
 from system import engine_point, teg_array_from_Q, exhaust_bottoming, BI2TE3
@@ -66,13 +66,13 @@ def base_point(Th, p_mean, f, T_amb, UA_c, fast=True, **ekw):
     """Engine alone; cold end set by the shared cold-side exchanger."""
     Tk = T_amb + DT_IF + 8.0
     for _ in range(4):
-        e = engine_point(Th, Tk, p_mean, f, fast=fast)
+        e = engine_point(Th, Tk, p_mean, f, fast=fast, **ekw)
         Tk_new = T_amb + DT_IF + e["Q_k"] / UA_c
         if abs(Tk_new - Tk) < 0.05:
             Tk = Tk_new
             break
         Tk = Tk_new
-    e = engine_point(Th, Tk, p_mean, f, fast=fast)
+    e = engine_point(Th, Tk, p_mean, f, fast=fast, **ekw)
     return dict(engine=e, Tk=Tk, W_tot=e["W_net"], P_teg=0.0)
 
 
@@ -86,6 +86,14 @@ def config_B2(Th, p_mean, f, T_amb, UA_c, dT_int=6.0, N_mod=400, fast=True, modu
     thermal path) are reported separately. Fixed-point iteration runs to
     |dTk| < 0.01 K (max 50) and reports its residual; an array that cannot
     absorb Q_k below the material cap makes the design INFEASIBLE."""
+    if not np.isfinite(N_mod) or N_mod < 0:
+        raise ValueError('N_mod must be finite and non-negative')
+    if N_mod < 1:
+        base = base_point(Th, p_mean, f, T_amb, UA_c, fast=fast, **ekw)
+        residual = abs(base['Tk'] - (T_amb + DT_IF + base['engine']['Q_k'] / UA_c))
+        return dict(base, P_teg_gross=0.0, Th_j=base['Tk'], Tc_j=base['Tk'],
+                    feasible=residual < 0.05, converged=residual < 0.05,
+                    resid_K=residual, bypass=True, N_mod=0)
     Tk = T_amb + DT_IF + 25.0
     P_gross, Th_j, Tc_j = 0.0, Tk - dT_int, T_amb + DT_IF
     converged, resid = False, float("inf")
@@ -105,7 +113,7 @@ def config_B2(Th, p_mean, f, T_amb, UA_c, dT_int=6.0, N_mod=400, fast=True, modu
     Tc_j = T_amb + DT_IF + (e["Q_k"] - P_gross) / UA_c
     P_del = P_gross * ETA_ELEC
     return dict(engine=e, P_teg=P_del, P_teg_gross=P_gross, Tk=Tk, Th_j=Th_j,
-                Tc_j=Tc_j, W_tot=e["W_net"] + P_del, feasible=True,
+                Tc_j=Tc_j, W_tot=e["W_net"] + P_del, feasible=converged,
                 converged=converged, resid_K=resid)
 
 
@@ -121,6 +129,7 @@ def eta_ref(W_tot):
 
 
 def run_reference():
+    """Optional coupled-temperature diagnostic, not the fixed-Th paper driver."""
     p, f = 4.13e6, 41.72
     T_amb, UA_c = COOLING["water (300 K)"]
     print("=" * 80)

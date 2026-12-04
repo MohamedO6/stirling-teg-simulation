@@ -1,0 +1,7 @@
+50/300 evaluated (52s)
+100/300 evaluated (107s)
+150/300 evaluated (159s)
+200/300 evaluated (207s)
+250/300 evaluated (252s)
+300/300 evaluated (296s)
+{"seed": 123, "rows": 300, "base_evaluated": 300, "B_evaluated": 284, "base_feasible": 186, "B_feasible": 201}

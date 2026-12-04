@@ -1,23 +1,41 @@
-# Computational audit — v8 (2026-12-04)
+# Computational audit — final comprehensive review, 2026-12-04
 
-- A1 Adiabatic benchmark: 7,677 W / 62.38 %, charge 1.138 g (published
-  8,300 W / 62.5 %, 1.136 g) — verification vs an independent implementation.
-- A2 TEG device: analytic checks exact; BVP balance ≈ 9e-4 relative at
-  M=80, mesh-independent P; all efficiencies below Carnot.
-- A3 System balance at reference: stream-to-heater 15,293 W = engine Q_h
-  15,293 W (exact).
-- A4 Dataset3: 300 rows, 283 valid, feas_base 179, feas_B 201, 17 recorded
-  config-B-infeasible, NaN pattern consistent (17 × 12).
-- A5 Property coverage: Bi2Te3 300–550 K in range; PbTe 500–850 K with
-  sub-500 K leg portions extrapolated (treatments in manuscript S5.2);
-  hot junctions capped at table maxima.
-- A6 Fidelity: fast (360-step) vs full (720-step) engine power at the
-  reference point: −1.48 %.
-- A7 Assertion suite tests_physics.py: ALL TESTS PASSED (Ergun symmetry,
-  energy identity, TEG balance/Carnot/mesh, zero edges, bracket rejection,
-  B coupling split).
+Reviewed baseline: `2b772502bba75549873bc4e1ac6ed8a1c8b67a13` (earlier correction branch); original main baseline `0e8101a5fcdaf7a2e281f38a365a2e1247f835ef`.
+Scope: implementation consistency, source/claim checks and numerical reproducibility.
 
-The audit establishes computational reproducibility and internal
-consistency. It does not establish physical accuracy; the manuscript's
-validation section and limitations state what the model has and has not
-been checked against.
+## Corrections
+
+1. Propagate paired engine parameters into BASE; evaluate source feasibility separately for both branches and retain all attempted uncertainty draws.
+2. Recover exact BASE for zero inserted modules; require actual B convergence.
+3. Enforce material-specific hot-junction caps, conserve source heat when rounding bank counts, and retain the final short stream slice.
+4. Integrate the complete periodic cycle. The old endpoint-excluding trapezoid omitted the closing interval in work and loss integrals. Reset the donor-direction seed on each engine call and report periodic-state residuals.
+5. Account for contact Joule heat and passive thermal bypass separately in the BVP. Remove overwritten boundary terms and use second-order boundary fluxes. A constant-property test now checks both power and hot-side heat with these factors enabled.
+6. Rebuild dataset/search/UQ/Sobol/property/reference evidence and figures. Use each configuration's own classifier and true feasibility. Stored headline candidates are recomputed, not checked against their own rounded cache.
+7. Correct the published 3,958 W quantity to indicated power. Withdraw mechanical-efficiency bracketing as validation. Remove unsupported exact property-table attribution and distinguish numerical checks from physical validation.
+8. Replace stale active results documentation; preserve old notes as explicitly historical. Synchronise both manuscript copies and the authors' confirmed joint CRediT roles.
+
+## Executed evidence
+
+- **13/13** physical/regression assertion groups passed.
+- **24/24** headline and independently recomputed candidate comparisons passed.
+- **4/4** cross-file evidence groups passed (seeded input design, analysis counts/front, raw UQ records/statistics, manuscript assets/declarations).
+- Device analytical/energy tests and the audit driver completed with failure propagation.
+- Ideal-core refinement: 720 steps/30 cycles versus 2,880 steps/60 cycles differs by 0.0002 W at the comparison point. This does not certify all operating points.
+- Dataset rebuilt: 300 inputs; 186 BASE-feasible and 201 B-feasible rows. All valid BASE/A states are retained when B fails.
+- Candidate union: 48 full-model evaluations and 3 evaluated non-dominated equipped designs.
+
+## Correctly paired uncertainty
+
+| Cooling | Jointly feasible | Positive gains | Median gain (W) | One-sided 95% upper probability |
+|---|---|---|---|---|
+| water | 22/60 | 0 | -314.3 | 12.7% |
+| airmild | 28/60 | 0 | -297.6 | 10.1% |
+| airhot | 44/60 | 0 | -277.0 | 6.6% |
+
+The confidence bounds are conditional on joint feasibility under the assumed distributions.
+
+## Scientific limits
+
+The model does not independently validate cold-end response, exact material data or installed-system performance. The engine uses sinusoidal rather than actual rhombic motion, retains an unresolved regenerator area/velocity convention, and overpredicts the indicated-power comparison. Property arrays are illustrative. Parameter distributions, source/cooling conditions and drive efficiencies are assumptions. Conditional probabilities exclude source-infeasible draws; a zero observed count is not a zero physical probability. The evaluated candidate front does not prove global optimality. No journal acceptance or experimental performance is certified.
+
+See FULL_REVIEW.md for readiness and SOURCE_AUDIT.md for source-specific decisions.
