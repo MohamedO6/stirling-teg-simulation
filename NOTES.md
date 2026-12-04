@@ -182,3 +182,25 @@ REMAINING (per the 00:08 UTC estimate of 4–5 h, none of it landed yet): code u
 - Sobol on the manuscript-stated box: (p, NB) dominant pair (S1 0.53/0.23); order NOT robust under the x0.5 infeasible perturbation — claimed as a pair only.
 - Property treatments at stack level: 5.69 clamp / 5.67 linear / 5.39 pessimistic kW; slice study 5.56-5.69 kW; module-level crossing sensitivity +1.1/-17.3% (BVP).
 - Reproduction: 18/18 PASS on the unified code. DE direct baseline (de_baseline.py, 360-eval budget) still running at v8 freeze; the dataset-best baseline comparison is reported in S4.4 in its place.
+
+
+## Independent paired-UQ and reproduction correction (2026-12-04)
+
+1. BASE now passes `eps_regen` and `dp_factor` to every engine evaluation.
+   The new paired-parameter regression test failed before this fix and passes after it.
+2. The zero-module B call exactly recovers BASE, including perturbed parameters.
+3. UQ applies identical engine/cooling draws to both branches and reports source
+   feasibility separately; gains are conditional on both states being feasible.
+4. Both material hot-junction caps are enforced in bottoming. Integer bank counts
+   are re-solved against the fixed stream heat, preventing extra heat/power creation.
+5. The dataset retains valid BASE/A results when B is infeasible.
+6. Stored optimisation points are independently recomputed by `reproduce_check.py`;
+   comparing cached values with their own rounding has been removed. Failures return
+   a nonzero exit code. The audit propagates child-test failures and uses the active interpreter.
+7. PbTe treatment tables genuinely extend below 500 K before perturbation. The old
+   below-500 mask selected no entries, so its alternative treatments were identical.
+8. The candidate union includes sampled winners, stack-bound variants, larger arrays
+   and bypass controls. Figures and manuscript tables read the generated results.
+9. The dependency file is installable; the exact audited environment is recorded.
+
+The earlier 12–17% positive-gain estimate is withdrawn because BASE dropped the paired engine parameters. The current conditional statistics and all attempted draws are stored in uq2_results.json. Both authors confirmed joint participation in the core research and writing activities; CRediT was updated accordingly.

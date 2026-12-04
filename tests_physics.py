@@ -4,7 +4,7 @@ import losses, system, teg
 from teg import TEGModule
 from teg_seg import seg_solve
 from system import engine_point, teg_array_from_Q
-from system2 import config_B2
+from system2 import base_point, config_B2, DT_IF
 
 # 1. Ergun pressure gradient is odd in u and dissipation is non-negative
 md = np.linspace(-0.05, 0.05, 41)
@@ -15,9 +15,10 @@ print("1. Ergun odd-symmetry + sign: PASS")
 
 # 2. Conduction is a rate: per-cycle loss scales as 1/f at fixed temperatures
 e1 = engine_point(977., 288., f=30., fast=True); e2 = engine_point(977., 288., f=50., fast=True)
-c1 = (e1["Qh_cyc"] - 0)  # conduction enters Qh; check via Q_k - (Qh - W) identity instead below
+expected_conduction_change = 0.4178*(977.-288.)*(1/30.-1/50.)
+assert np.isclose(e1['Qh_cyc']-e2['Qh_cyc'], expected_conduction_change, rtol=1e-9)
 assert abs(e1["Q_h"] - e1["W_net"] - e1["Q_k"]) < 1e-6 * e1["Q_h"], "engine energy identity broken"
-print("2. engine energy identity Q_h = W + Q_k: PASS")
+print("2. engine energy identity and rate-form conduction: PASS")
 
 # 3. TEG BVP: balance, Carnot, mesh independence
 m = TEGModule(r_factor=1.0, k_factor=1.0)
@@ -43,5 +44,39 @@ except RuntimeError:
 b = config_B2(981., 4.13e6, 41.72, 300., 950., N_mod=800, fast=True)
 assert b["feasible"] and b["converged"] and b["resid_K"] < 0.05
 assert abs(b["P_teg"] - 0.95 * b["P_teg_gross"]) < 1e-9 * max(1, b["P_teg_gross"])
-print(f"6. config_B2 coupling + delivered/gross split: PASS (net {b['W_tot']-b['engine']['W_net']:+.0f} W)")
+print(f"6. config_B2 coupling + delivered/gross split: PASS (TEG delivered {b['P_teg']:+.0f} W)")
+# 7. A paired comparison must apply the same engine parameters to BASE and B.
+params = dict(eps_regen=0.91, dp_factor=1.20)
+baseline = base_point(981., 4.13e6, 41.72, 300., 950., fast=True, **params)
+direct = engine_point(981., baseline['Tk'], 4.13e6, 41.72, fast=True, **params)
+for key in ('W_net', 'Q_h', 'Q_k'):
+    assert np.isclose(baseline['engine'][key], direct[key], rtol=1e-10), (
+        f'BASE dropped paired uncertainty parameters for {key}')
+print('7. paired BASE parameter propagation: PASS')
+
+# 8. Removing the inserted array must recover the identical baseline state.
+bypass = config_B2(981., 4.13e6, 41.72, 300., 950., N_mod=0, fast=True, **params)
+assert bypass['feasible'] and bypass['converged']
+assert bypass['P_teg'] == bypass['P_teg_gross'] == 0.0
+assert bypass['Tk'] == baseline['Tk'] and bypass['W_tot'] == baseline['W_tot']
+print('8. exact zero-module bypass: PASS')
+
+# 9. The actual cold exchanger rejects hot-side heat less raw TEG generation.
+expected_heat = b['engine']['Q_k'] - b['P_teg_gross']
+actual_heat = 950. * (b['Tc_j'] - 300. - DT_IF)
+assert np.isclose(actual_heat, expected_heat, rtol=1e-10, atol=1e-7)
+print('9. cold-exchanger energy closure: PASS')
+# 10. Rounding the bank count must preserve the finite stream's heat duty.
+from system import exhaust_bottoming, BI2TE3, PBTE
+for practical in (False, True):
+    _, count, detail = exhaust_bottoming(998.,150.,430.,Tc_j=310.,integer_modules=practical)
+    for material, t1, t2, number, power in detail:
+        module = PBTE if material == 'pbte' else BI2TE3
+        _, hot = teg_array_from_Q(module, number, 150.*(t1-t2), 310.)
+        state = module.operate(hot,310.)
+        assert np.isclose(number*state['Qh'],150.*(t1-t2),rtol=1e-4)
+        assert np.isclose(number*state['P'],power,rtol=1e-4)
+    if practical:
+        assert count == round(count)
+print('10. sliced-bank source balance and integer sizing: PASS')
 print("ALL TESTS PASSED")

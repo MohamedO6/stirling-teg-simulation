@@ -66,13 +66,13 @@ def base_point(Th, p_mean, f, T_amb, UA_c, fast=True, **ekw):
     """Engine alone; cold end set by the shared cold-side exchanger."""
     Tk = T_amb + DT_IF + 8.0
     for _ in range(4):
-        e = engine_point(Th, Tk, p_mean, f, fast=fast)
+        e = engine_point(Th, Tk, p_mean, f, fast=fast, **ekw)
         Tk_new = T_amb + DT_IF + e["Q_k"] / UA_c
         if abs(Tk_new - Tk) < 0.05:
             Tk = Tk_new
             break
         Tk = Tk_new
-    e = engine_point(Th, Tk, p_mean, f, fast=fast)
+    e = engine_point(Th, Tk, p_mean, f, fast=fast, **ekw)
     return dict(engine=e, Tk=Tk, W_tot=e["W_net"], P_teg=0.0)
 
 
@@ -86,6 +86,14 @@ def config_B2(Th, p_mean, f, T_amb, UA_c, dT_int=6.0, N_mod=400, fast=True, modu
     thermal path) are reported separately. Fixed-point iteration runs to
     |dTk| < 0.01 K (max 50) and reports its residual; an array that cannot
     absorb Q_k below the material cap makes the design INFEASIBLE."""
+    if not np.isfinite(N_mod) or N_mod < 0:
+        raise ValueError('N_mod must be finite and non-negative')
+    if N_mod < 1:
+        base = base_point(Th, p_mean, f, T_amb, UA_c, fast=fast, **ekw)
+        residual = abs(base['Tk'] - (T_amb + DT_IF + base['engine']['Q_k'] / UA_c))
+        return dict(base, P_teg_gross=0.0, Th_j=base['Tk'], Tc_j=base['Tk'],
+                    feasible=residual < 0.05, converged=residual < 0.05,
+                    resid_K=residual, bypass=True, N_mod=0)
     Tk = T_amb + DT_IF + 25.0
     P_gross, Th_j, Tc_j = 0.0, Tk - dT_int, T_amb + DT_IF
     converged, resid = False, float("inf")
@@ -105,7 +113,7 @@ def config_B2(Th, p_mean, f, T_amb, UA_c, dT_int=6.0, N_mod=400, fast=True, modu
     Tc_j = T_amb + DT_IF + (e["Q_k"] - P_gross) / UA_c
     P_del = P_gross * ETA_ELEC
     return dict(engine=e, P_teg=P_del, P_teg_gross=P_gross, Tk=Tk, Th_j=Th_j,
-                Tc_j=Tc_j, W_tot=e["W_net"] + P_del, feasible=True,
+                Tc_j=Tc_j, W_tot=e["W_net"] + P_del, feasible=converged,
                 converged=converged, resid_K=resid)
 
 

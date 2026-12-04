@@ -1,33 +1,79 @@
-"""Round-8 (s.13) UQ: paired Monte Carlo for config B at the reference point
-on the CORRECTED model. Draws: regenerator effectiveness, pressure-drop
-correlation factor, TEG contact/bypass factors (module rebuilt per draw),
-cold-side UA. n = 60 paired draws per scenario; convergence at n = 30/60."""
-import numpy as np
-from teg import TEGModule
-from system2 import base_point, config_B2
+"""Paired parameter uncertainty at a fixed 981 K operating temperature.
 
-rng = np.random.default_rng(2026)
-TH, P, F = 981.0, 4.13e6, 41.72
-SCEN = {"water": (300., 950.), "airmild": (305., 475.), "airhot": (315., 300.)}
-N_D = 60
-draws = dict(eps=rng.uniform(0.90, 0.98, N_D), dpf=rng.uniform(0.80, 1.25, N_D),
-             rf=rng.uniform(1.05, 1.30, N_D), kf=rng.uniform(1.00, 1.15, N_D),
-             uaf=rng.uniform(0.90, 1.10, N_D))
-for name, (Tamb, UAc) in SCEN.items():
-    gains = []
-    for i in range(N_D):
-        ekw = dict(eps_regen=draws["eps"][i], dp_factor=draws["dpf"][i])
-        b0 = base_point(TH, P, F, Tamb, UAc * draws["uaf"][i], fast=True, **ekw)
-        mod = TEGModule(r_factor=draws["rf"][i], k_factor=draws["kf"][i])
-        bb = config_B2(TH, P, F, Tamb, UAc * draws["uaf"][i], N_mod=800, fast=True,
-                       module=mod, **ekw)
-        gains.append(bb["W_tot"] - b0["engine"]["W_net"] if bb.get("feasible") else np.nan)
-    g = np.array(gains, dtype=float)
-    ok = g[~np.isnan(g)]
-    for n in (30, 60):
-        s = ok[:n]
-        print(f"{name:9s} n={n}: median {np.median(s):+.0f} W, IQR "
-              f"[{np.percentile(s,25):+.0f}, {np.percentile(s,75):+.0f}], "
-              f"P(gain>0) = {np.mean(s > 0):.2f}, infeasible {N_D-len(ok)}", flush=True)
-    np.save(f"uq2_{name}.npy", g)
-print("UQ2 DONE")
+Identical engine/cooling parameters are applied to both configurations.
+Gain statistics require BOTH states to be source-feasible and B to converge.
+All attempted draws and feasibility counts are retained in uq2_results.json.
+"""
+import json
+from pathlib import Path
+import numpy as np
+from scipy.stats import beta
+from teg import TEGModule
+from system2 import base_point, config_B2, ua_required, UA_H
+
+
+def summarise(gains):
+    finite = np.asarray(gains)[np.isfinite(gains)]
+    n, positive = len(finite), int(np.sum(finite > 0))
+    if not n:
+        return dict(n=0, positive=0, median_W=None, probability_positive=None,
+                    upper_95_probability_positive=None, iqr_W=None, band90_W=None)
+    return dict(n=n, positive=positive, median_W=float(np.median(finite)),
+                probability_positive=positive/n,
+                upper_95_probability_positive=(1. if positive == n else
+                    float(beta.ppf(.95, positive+1, n-positive))),
+                iqr_W=np.percentile(finite, [25, 75]).tolist(),
+                band90_W=np.percentile(finite, [5, 95]).tolist())
+
+
+def main():
+    rng = np.random.default_rng(2026)
+    n_draws = 60
+    draws = dict(eps=rng.uniform(.90, .98, n_draws),
+                 dpf=rng.uniform(.80, 1.25, n_draws),
+                 rf=rng.uniform(1.05, 1.30, n_draws),
+                 kf=rng.uniform(1., 1.15, n_draws),
+                 uaf=rng.uniform(.90, 1.10, n_draws))
+    results = dict(seed=2026, attempted_per_scenario=n_draws,
+                   Th_K=981., pressure_Pa=4.13e6, frequency_Hz=41.72,
+                   scope='fixed operating point; gains conditional on joint true feasibility',
+                   draws={k:v.tolist() for k,v in draws.items()}, scenarios={})
+    for name, (ambient, cooler) in {'water':(300.,950.), 'airmild':(305.,475.),
+                                  'airhot':(315.,300.)}.items():
+        gains = np.full(n_draws, np.nan)
+        records = []
+        for i in range(n_draws):
+            params = dict(eps_regen=draws['eps'][i], dp_factor=draws['dpf'][i])
+            ua = cooler*draws['uaf'][i]
+            baseline = base_point(981.,4.13e6,41.72,ambient,ua,fast=True,**params)
+            b = config_B2(981.,4.13e6,41.72,ambient,ua,N_mod=800,fast=True,
+                module=TEGModule(r_factor=draws['rf'][i], k_factor=draws['kf'][i]),**params)
+            ua0 = float(ua_required(baseline['engine']['Q_h'],981.)[0])
+            base_feasible = bool(np.isfinite(ua0) and ua0 <= UA_H)
+            converged = bool(b.get('feasible') and b.get('converged'))
+            uab = float(ua_required(b['engine']['Q_h'],981.)[0]) if converged else None
+            b_feasible = bool(converged and np.isfinite(uab) and uab <= UA_H)
+            record = dict(index=i, base_feasible=base_feasible, B_feasible=b_feasible,
+                          UA_base_W_K=ua0 if np.isfinite(ua0) else None,
+                          UA_B_W_K=uab if uab is not None and np.isfinite(uab) else None,
+                          B_converged=converged)
+            if base_feasible and b_feasible:
+                gains[i] = b['W_tot']-baseline['W_tot']
+                record['gain_W'] = float(gains[i])
+            records.append(record)
+        summary = summarise(gains)
+        result = dict(summary, attempted=n_draws,
+                      base_feasible=sum(r['base_feasible'] for r in records),
+                      B_feasible=sum(r['B_feasible'] for r in records),
+                      first_30_attempts=summarise(gains[:30]), records=records)
+        results['scenarios'][name] = result
+        np.save(f'uq2_{name}.npy', gains)
+        Path('uq2_results.json').write_text(json.dumps(results,indent=2)+'\n', encoding="utf-8")
+        print(f"{name}: {summary['n']}/{n_draws} jointly feasible, "
+              f"median {summary['median_W']:.1f} W, positives {summary['positive']}, "
+              f"upper95 {summary['upper_95_probability_positive']:.3f}", flush=True)
+    print('UQ2 DONE',flush=True)
+
+
+if __name__ == '__main__':
+    main()

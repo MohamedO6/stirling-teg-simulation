@@ -9,11 +9,9 @@ r = adiabatic(Th=977.0, Tk=288.0, p_mean=4.13e6, f=41.72, nsteps=720, ncycles=20
 print(f"   W {r['W']*41.72:.0f} W (published adiabatic spread 7.4-8.3 kW), eta {r['eta']*100:.2f} % (Urieli 62.5 %), charge {r['M_kg']*1000:.3f} g (published 1.136 g)")
 
 print("A2 TEG module balance: Qh - Qc - P")
-import subprocess
-out = subprocess.run(["python3", "teg_checks.py"], capture_output=True, text=True).stdout
-for line in out.splitlines():
-    if "residual" in line or "analytic" in line or "PASS" in line or "balance" in line.lower():
-        print("   " + line.strip())
+import subprocess, sys
+out = subprocess.run([sys.executable, "teg_checks.py"], capture_output=True, text=True, check=True).stdout
+print(out)
 print("   (full device verification suite: teg_checks.py)")
 
 print("A3 system balances at reference")
@@ -36,6 +34,6 @@ ef = engine_point(981.0, 315.0, 4.13e6, 41.72, fast=True)
 eu = engine_point(981.0, 315.0, 4.13e6, 41.72, fast=False)
 print(f"   engine W: fast {ef['W_net']:.0f} W vs full {eu['W_net']:.0f} W ({(ef['W_net']/eu['W_net']-1)*100:+.2f} %)")
 print("A7 assertion test suite")
-out = subprocess.run(["python3", "tests_physics.py"], capture_output=True, text=True).stdout
+out = subprocess.run([sys.executable, "tests_physics.py"], capture_output=True, text=True, check=True).stdout
 print("   " + out.strip().splitlines()[-1])
 print("AUDIT DONE")

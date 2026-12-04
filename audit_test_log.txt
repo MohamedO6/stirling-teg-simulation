@@ -1,0 +1,30 @@
+A1 adiabatic energy balance (benchmark): Qh ?= W + Qk
+   W 7677 W (published adiabatic spread 7.4-8.3 kW), eta 62.38 % (Urieli 62.5 %), charge 1.138 g (published 1.136 g)
+A2 TEG module balance: Qh - Qc - P
+=== (a) energy balance, standard module (r=1.15, k=1.05) ===
+  500/300 K: P=14.288 W, Qh-Qc-P = -1.78e-14 W
+  450/310 K: P=7.222 W, Qh-Qc-P = -1.42e-14 W
+  560/320 K: P=18.569 W, Qh-Qc-P = -3.55e-15 W
+=== (b) constant-property analytic check (ideal device) ===
+  matched load: model P=16.4308 W vs analytic Voc^2/4R=16.4308 W
+  ZTbar=1.132; max-eff load m*=1.460: model eta=8.932 % vs formula 8.932 % (diff 0.0000 pp)
+=== (c) segmented-leg BVP vs mean-temperature model (round-8 rewrite) ===
+    (replaces the old marching scheme, which double-counted N and
+     printed eta > 1000 %; solver: teg_seg.seg_solve, mesh M=80)
+  bi2te3 500/300 K: mean-T P=14.288 W eta=7.67 % | BVP P=13.540 W eta=7.21 % | dP -5.24 %, balance +6.3e-03, conv=True
+  bi2te3 450/310 K: mean-T P=7.222 W eta=5.58 % | BVP P=7.081 W eta=5.45 % | dP -1.96 %, balance +4.1e-03, conv=True
+  pbte 800/500 K: mean-T P=22.805 W eta=4.93 % | BVP P=22.174 W eta=4.77 % | dP -2.77 %, balance +6.9e-04, conv=True
+
+   (full device verification suite: teg_checks.py)
+A3 system balances at reference
+   stream to heater: 15293 W vs engine Q_h 15293 W
+A4 dataset integrity
+   rows 300, feas_base 188, feas_B 201, NaNs 119, Th range [880,1020], p [2.81,6.90] MPa
+A5 property-table coverage vs operating spans
+   Bi2Te3: table 300-550 K -> bottoming cold junctions 310 K IN RANGE
+   PbTe:   table 500-850 K -> legs span to 310 K: COLD PORTION BELOW TABLE (treatments in S3.5/S5.2); hot junctions capped at 850 K = table max
+A6 fidelity check at the reference point (981 K, 4.13 MPa, 41.72 Hz)
+   engine W: fast 4567 W vs full 4636 W (-1.48 %)
+A7 assertion test suite
+   ALL TESTS PASSED
+AUDIT DONE

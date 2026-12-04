@@ -59,7 +59,7 @@ def teg_array_from_Q(module, N_mod, Q_target, Tc_j):
     if Q_target <= 0:
         raise ValueError(f"non-positive heat duty {Q_target}")
     cap = HOT_JUNCTION_CAP[module.material]
-    lo, hi = Tc_j + 0.05, min(Tc_j + 400.0, cap)
+    lo, hi = Tc_j + 0.05, cap
     if hi <= lo:
         raise RuntimeError(f"no junction window: Tc_j={Tc_j:.1f} K, cap={cap} K")
     q_lo = N_mod * module.operate(lo, Tc_j, 1.0)["Qh"]
@@ -179,16 +179,25 @@ def exhaust_bottoming(T_stream_in, C, T_stack, Tc_j=320.0, approach=12.0,
     Bi2Te3, hot junctions capped at cap_hot. Returns (P_raw W, N_modules,
     detail). Electrical delivery factor is applied by the caller.
     integer_modules=True ceils each slice's count (practical designs)."""
+    from teg import HOT_JUNCTION_CAP
     P, N, T, det = 0.0, 0.0, T_stream_in, []
     while T > T_stack + 0.5:
         t2 = max(T - dTs, T_stack)
         T_lm = (T - t2) / np.log(T / t2)
         Tj = T_lm - approach
         mod = PBTE if Tj >= 560.0 else BI2TE3
-        op = mod.operate(min(Tj, cap_hot), Tc_j, 1.0)
-        n = C * (T - t2) / op["Qh"]
+        hot_limit = min(Tj, cap_hot, HOT_JUNCTION_CAP[mod.material])
+        op = mod.operate(hot_limit, Tc_j, 1.0)
+        heat = C * (T - t2)
+        n = heat / op["Qh"]
         if integer_modules:
             n = float(np.ceil(n))
+            # Extra area lowers the required hot-junction temperature. Keeping
+            # the old temperature after rounding would create extra heat/power.
+            raw_power, hot_actual = teg_array_from_Q(mod, n, heat, Tc_j)
+            op = mod.operate(hot_actual, Tc_j, 1.0)
+            if hot_actual > hot_limit + 1e-5:
+                raise RuntimeError('integer bank exceeds available source temperature')
         P += n * op["P"]; N += n; det.append((mod.material, T, t2, n, n * op["P"]))
         T = t2
     return P, N, det

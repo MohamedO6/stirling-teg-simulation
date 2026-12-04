@@ -1,0 +1,244 @@
+{
+  "passed": 34,
+  "total": 34,
+  "checks": [
+    {
+      "name": "Benchmark adiabatic power (kW)",
+      "stated": 7.68,
+      "recomputed": 7.676696458935979,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Benchmark adiabatic efficiency (%)",
+      "stated": 62.38,
+      "recomputed": 62.377881438071256,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Loss-model power, corrected Ergun (kW)",
+      "stated": 5.16,
+      "recomputed": 5.164919015971382,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Loss-model efficiency (%)",
+      "stated": 32.1,
+      "recomputed": 32.09793760315049,
+      "tolerance": 0.051,
+      "passed": true
+    },
+    {
+      "name": "Brake-equivalent low (kW)",
+      "stated": 3.56,
+      "recomputed": 3.563794121020253,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Brake-equivalent high (kW)",
+      "stated": 4.34,
+      "recomputed": 4.33853197341596,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Reference BASE (kW)",
+      "stated": 4.56,
+      "recomputed": 4.5614419850562165,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Reference A (kW)",
+      "stated": 10.25,
+      "recomputed": 10.251618960442858,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Reference continuous module-equivalents, rounded",
+      "stated": 230.0,
+      "recomputed": 229.58906359007042,
+      "tolerance": 0.51,
+      "passed": true
+    },
+    {
+      "name": "Reference B800 total (kW)",
+      "stated": 4.23,
+      "recomputed": 4.2348038790805775,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Reference A+B (kW)",
+      "stated": 9.99,
+      "recomputed": 9.994318353019894,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Reference B net N=200 (W)",
+      "stated": -886.0,
+      "recomputed": -886.0034527626758,
+      "tolerance": 0.501,
+      "passed": true
+    },
+    {
+      "name": "Reference B net N=400 (W)",
+      "stated": -524.0,
+      "recomputed": -523.917371793596,
+      "tolerance": 0.501,
+      "passed": true
+    },
+    {
+      "name": "Reference B net N=800 (W)",
+      "stated": -327.0,
+      "recomputed": -326.6381059756386,
+      "tolerance": 0.501,
+      "passed": true
+    },
+    {
+      "name": "Delivered BASE (kW)",
+      "stated": 3.47,
+      "recomputed": 3.4666959086427247,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Delivered A (kW)",
+      "stated": 9.16,
+      "recomputed": 9.156872884029369,
+      "tolerance": 0.0051,
+      "passed": true
+    },
+    {
+      "name": "Full-model stored best BASE (kW)",
+      "stated": 7.170461162358546,
+      "recomputed": 7.170461162358546,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model stored best A (kW)",
+      "stated": 12.57753465462767,
+      "recomputed": 12.57753465462767,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model stored best B (kW)",
+      "stated": 6.774656321998245,
+      "recomputed": 6.774656321998245,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model stored best A+B (kW)",
+      "stated": 12.187402217295425,
+      "recomputed": 12.187402217295425,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 1 power (kW)",
+      "stated": 11.037917046749085,
+      "recomputed": 11.037917046749085,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 1 efficiency (%)",
+      "stated": 12.687259922543642,
+      "recomputed": 12.687259922543642,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 2 power (kW)",
+      "stated": 11.19059355286722,
+      "recomputed": 11.19059355286722,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 2 efficiency (%)",
+      "stated": 12.477917221022171,
+      "recomputed": 12.477917221022171,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 3 power (kW)",
+      "stated": 11.538897907702001,
+      "recomputed": 11.538897907702001,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 3 efficiency (%)",
+      "stated": 12.423727507260969,
+      "recomputed": 12.423727507260969,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 4 power (kW)",
+      "stated": 11.681705866215692,
+      "recomputed": 11.681705866215692,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 4 efficiency (%)",
+      "stated": 12.370604135074815,
+      "recomputed": 12.370604135074815,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 5 power (kW)",
+      "stated": 11.710605287329912,
+      "recomputed": 11.710605287329912,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 5 efficiency (%)",
+      "stated": 12.34895545429691,
+      "recomputed": 12.34895545429691,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 6 power (kW)",
+      "stated": 11.896663381970491,
+      "recomputed": 11.896663381970491,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 6 efficiency (%)",
+      "stated": 12.155475920285362,
+      "recomputed": 12.155475920285362,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 7 power (kW)",
+      "stated": 12.187402217295425,
+      "recomputed": 12.187402217295425,
+      "tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "name": "Full-model front 7 efficiency (%)",
+      "stated": 11.607049730757547,
+      "recomputed": 11.607049730757547,
+      "tolerance": 1e-05,
+      "passed": true
+    }
+  ]
+}
