@@ -323,3 +323,11 @@ stored data before fixing.
   run following the documented instructions literally are recorded
   with the merge. The manifest is regenerated as the absolutely last
   step, after this entry.
+- Addendum (clean-checkout proof): the first literal run of the
+  documented regeneration path caught one further stale item —
+  validation.py's console summary still referenced the pre-round-2
+  keys gross_convention_W/_eta (renamed in round 2 to
+  alternative_resistance_model_W/_eta), raising KeyError after the
+  results file was written. The print is fixed to the current keys;
+  validation.py exits 0 and its JSON output is unchanged. The
+  manifest was regenerated after this fix, again as the last step.

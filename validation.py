@@ -107,8 +107,8 @@ with open("validation_results.json", "w") as fh:
 
 u = OUT["urieli_point"]
 print(f"Urieli point : model {u['model_indicated_W']:.0f} W / {u['model_eta']*100:.1f} % "
-      f"vs 3958 W / 35 %  ({u['power_error_pct']:+.1f} %); gross convention "
-      f"{u['gross_convention_W']:.0f} W / {u['gross_convention_eta']*100:.1f} %")
+      f"vs 3958 W / 35 %  ({u['power_error_pct']:+.1f} %); alternative resistance model "
+      f"{u['alternative_resistance_model_W']:.0f} W / {u['alternative_resistance_model_eta']*100:.1f} %")
 print(f"               Q_h model {u['Q_h_model_W']/1000:.2f} kW vs implied "
       f"{u['Q_h_implied_W']/1000:.2f} kW; components {c}")
 print("Table 3-3 He: measured brake points listed in JSON (no model run; "
