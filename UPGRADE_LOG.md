@@ -331,3 +331,20 @@ stored data before fixing.
   results file was written. The print is fixed to the current keys;
   validation.py exits 0 and its JSON output is unchanged. The
   manifest was regenerated after this fix, again as the last step.
+- Addendum 2 (clean-checkout proof, DE provenance): re-running
+  de_baseline.py on the current code does not retrace the stored
+  point — the seeded DE converges to a different point (12.27 kW
+  reduced fidelity, N_B = 793) because de_result.json originates
+  from the pre-correction code. Objective values at fixed points
+  are bitwise identical across environments (same scipy/numpy), so
+  this is code evolution acting on a chaotic heuristic search, not
+  environment nondeterminism. Resolution: de_result.json is a
+  stored artifact and de_baseline.py is removed from the documented
+  regeneration path (README documents the provenance); the
+  manuscript's DE claim rests on the stored point and its
+  deterministic full-fidelity re-evaluation. de_reevaluation.py now
+  computes its comparison difference and refuses (RuntimeError) to
+  emit the A/bypass classification for a stored point whose bank
+  does not round to zero. On the current code the stored point's
+  reduced-model objective is 12,612 W — the old 11.20 kW label is
+  the pre-correction reduced-fidelity value, as s3.3 states.
