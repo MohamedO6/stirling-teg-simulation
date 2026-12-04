@@ -39,3 +39,29 @@ The confidence bounds are conditional on joint feasibility under the assumed dis
 The model does not independently validate cold-end response, exact material data or installed-system performance. The engine uses sinusoidal rather than actual rhombic motion, retains an unresolved regenerator area/velocity convention, and overpredicts the indicated-power comparison. Property arrays are illustrative. Parameter distributions, source/cooling conditions and drive efficiencies are assumptions. Conditional probabilities exclude source-infeasible draws; a zero observed count is not a zero physical probability. The evaluated candidate front does not prove global optimality. No journal acceptance or experimental performance is certified.
 
 See FULL_REVIEW.md for readiness and SOURCE_AUDIT.md for source-specific decisions.
+
+---
+
+## Upgrade addendum (2026-12-04, branch upgrade/scientific-upgrade)
+
+The audit above describes the audited baseline (commit 76d3d75). The
+scientific upgrade supersedes the following baseline statements:
+sinusoidal kinematics -> documented rhombic drive (kinematics_check.py);
+the unreconciled 24.06 cm2 regenerator area -> reconciled geometry with
+the free-flow Ergun convention primary and the gross convention as a
+bound (losses.py, MODEL_INPUTS.md s.1); illustrative TEG arrays ->
+traceable measured data (MODEL_INPUTS.md s.3; sub-500 K PbTe resolved
+with measured 300 K anchors); the single-point comparison -> a
+multi-condition validation (validation.py: Urieli point +2.6 % power /
+-11.3 pp efficiency; H2 speed series within +-13 %; heater-duty gap
+shown structural). A balance-of-plant layer (bop.py) reports indicated /
+conditioned / delivered / net bases. The dataset, surrogates, NSGA-II,
+UQ, Sobol and DE baseline were regenerated on the upgraded model
+(uq2.py, uq_scenarios.py, sobol3.py, de_baseline.py); a pre-registered
+ZT-threshold hypothesis for config B was tested and refuted
+(hypothesis_test.py). Checks on the final state: tests_physics.py 15/15
+assertion groups, reproduce_check.py 36/36, audit.py A1-A7 complete.
+Still unvalidated (unchanged in kind): the coupled cold-end response
+(no published coolant sweep or validated dW/dT_cooler exists — see
+MODEL_INPUTS.md s.5), installed-system performance, and any journal
+outcome. See UPGRADE_LOG.md for the step-by-step record.

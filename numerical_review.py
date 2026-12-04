@@ -35,9 +35,9 @@ def main():
                     power_difference_percent=float(100*(r['P']/mean['P']-1))))
     result=dict(core=core,loss_benchmark=e,eps_efficiencies=eps,
                 cold_secant_W_per_K=derivative,devices=devices,
-                experimental_reference=dict(power_W=3958.,eta=.35,basis='indicated',
+                experimental_reference=dict(power_W=3958.,eta=.35,basis='measured power output (case-study context: indicated)',
                     source='https://people.ohio.edu/urieli/stirling/engines/Rhombic-GPU-3.pdf'),
-                scope='Numerical diagnostics; illustrative material data and sinusoidal motion are not experimentally validated.')
+                scope='Numerical diagnostics on the upgraded model (rhombic kinematics, traceable TEG data); internal verification only, not experimental validation.')
     Path('numerical_review_results.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print('Numerical review saved',flush=True)
 

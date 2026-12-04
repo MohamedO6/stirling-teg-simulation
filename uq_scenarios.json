@@ -1,0 +1,38 @@
+{
+ "gross_convention": {
+  "summary": {
+   "n": 20,
+   "positive": 0,
+   "median_W": -389.87232485335926,
+   "probability_positive": 0.0,
+   "upper_95_probability_positive": 0.13910834066826516,
+   "iqr_W": [
+    -393.6734992813706,
+    -385.2207819601249
+   ],
+   "band90_W": [
+    -408.0329434324176,
+    -367.20831463080015
+   ]
+  },
+  "jointly_feasible": 20
+ },
+ "alt_specimen_n_leg": {
+  "summary": {
+   "n": 20,
+   "positive": 0,
+   "median_W": -308.66353014569745,
+   "probability_positive": 0.0,
+   "upper_95_probability_positive": 0.13910834066826516,
+   "iqr_W": [
+    -322.9271145350672,
+    -295.0946838775717
+   ],
+   "band90_W": [
+    -341.08149423954876,
+    -284.48448586013507
+   ]
+  },
+  "jointly_feasible": 20
+ }
+}

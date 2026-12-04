@@ -92,3 +92,17 @@ Reference bottoming power uses continuous module-equivalent sizing. A separately
 reported integer-bank design enforces the same finite-stream heat balance.
 Cooling, material extrapolation, unmodelled backpressure and finite candidate
 coverage remain explicit limitations; numerical tests do not establish physical accuracy.
+
+## Upgrade (2026-12-04)
+
+The scientific upgrade (branch `upgrade/scientific-upgrade`, see
+UPGRADE_LOG.md) replaces the sinusoidal kinematics with the documented
+GPU-3 rhombic drive, reconciles the regenerator geometry and Ergun
+velocity convention, rebuilds the TEG property tables from traceable
+measured data, adds a multi-condition GPU-3 validation and a
+balance-of-plant layer (indicated / conditioned / delivered / net), and
+regenerates every downstream result. Upgraded headline comparison:
+4.06 kW indicated at 23.7% versus the same 3.958 kW / 35% case-study
+point (+2.6% power, -11.3 points efficiency; the gross-area Ergun
+convention gives 5.63 kW / 32.9%). The interpretation paragraph above
+describes the superseded audited baseline.

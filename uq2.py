@@ -1,4 +1,4 @@
-"""Paired parameter uncertainty at a fixed 981 K operating temperature.
+"""Paired parameter uncertainty at the fixed 975 K reference temperature.
 
 Identical engine/cooling parameters are applied to both configurations.
 Gain statistics require BOTH states to be source-feasible and B to converge.
@@ -35,7 +35,7 @@ def main():
                  kf=rng.uniform(1., 1.15, n_draws),
                  uaf=rng.uniform(.90, 1.10, n_draws))
     results = dict(seed=2026, attempted_per_scenario=n_draws,
-                   Th_K=981., pressure_Pa=4.13e6, frequency_Hz=41.72,
+                   Th_K=975., pressure_Pa=4.13e6, frequency_Hz=41.72,
                    scope='fixed operating point; gains conditional on joint true feasibility',
                    draws={k:v.tolist() for k,v in draws.items()}, scenarios={})
     for name, (ambient, cooler) in {'water':(300.,950.), 'airmild':(305.,475.),
@@ -45,13 +45,13 @@ def main():
         for i in range(n_draws):
             params = dict(eps_regen=draws['eps'][i], dp_factor=draws['dpf'][i])
             ua = cooler*draws['uaf'][i]
-            baseline = base_point(981.,4.13e6,41.72,ambient,ua,fast=True,**params)
-            b = config_B2(981.,4.13e6,41.72,ambient,ua,N_mod=800,fast=True,
+            baseline = base_point(975.,4.13e6,41.72,ambient,ua,fast=True,**params)
+            b = config_B2(975.,4.13e6,41.72,ambient,ua,N_mod=800,fast=True,
                 module=TEGModule(r_factor=draws['rf'][i], k_factor=draws['kf'][i]),**params)
-            ua0 = float(ua_required(baseline['engine']['Q_h'],981.)[0])
+            ua0 = float(ua_required(baseline['engine']['Q_h'],975.)[0])
             base_feasible = bool(np.isfinite(ua0) and ua0 <= UA_H)
             converged = bool(b.get('feasible') and b.get('converged'))
-            uab = float(ua_required(b['engine']['Q_h'],981.)[0]) if converged else None
+            uab = float(ua_required(b['engine']['Q_h'],975.)[0]) if converged else None
             b_feasible = bool(converged and np.isfinite(uab) and uab <= UA_H)
             record = dict(index=i, base_feasible=base_feasible, B_feasible=b_feasible,
                           UA_base_W_K=ua0 if np.isfinite(ua0) else None,

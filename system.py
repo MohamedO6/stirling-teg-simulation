@@ -19,30 +19,18 @@ BI2TE3 = TEGModule()                                            # 127 cpl, 1.4x1
 PBTE = TEGModule(leg_area=2e-3 * 2e-3, leg_len=2e-3, material="pbte")
 
 
-def engine_point(Th, Tk, p_mean=4.13e6, f=F_HZ, fast=False, eps_regen=None, dp_factor=1.0):
-    """Returns dict: W_net, Q_h, Q_k (all W), plus per-cycle values."""
-    ns, nc = (360, 14) if fast else (720, 30)
-    r = adiabatic(Th=Th, Tk=Tk, p_mean=p_mean, f=f, nsteps=ns, ncycles=nc)
-    th, p = r["theta"], r["p"]
-    omega = 2 * np.pi * f
-    Tr = (Th - Tk) / np.log(Th / Tk)
-    dp_h, rho_h, _ = tube_dp(r["ghe"] * omega, p, Th, 40, 3.02e-3, 245.3e-3)
-    dp_k, rho_k, _ = tube_dp(r["gck"] * omega, p, Tk, 312, 1.08e-3, 46.1e-3)
-    dp_r, rho_r = regen_dp(r["gkr"] * omega, p, Tr)
-    E_diss = dp_factor * (trapz(np.abs(dp_h) * np.abs(r["ghe"]) / rho_h, th)
-              + trapz(np.abs(dp_k) * np.abs(r["gck"]) / rho_k, th)
-              + trapz(np.abs(dp_r) * np.abs(r["gkr"]) / rho_r, th))
-    m_thr = trapz(np.abs(r["gkr"]), th) / 2
-    Q_reg = (1 - (EPS_R if eps_regen is None else eps_regen)) * m_thr * HE["cp"] * (Th - Tk)
-    # Conduction is a RATE (review round 8, section 3): Qdot = C_cond*(Th-Tk)
-    # with C_cond = 0.4178 W/K, calibrated so the rate equals 6.9 J/cycle at
-    # the GPU-3 benchmark frequency 41.72 Hz and dT = 689 K; per-cycle energy
-    # is the rate divided by the operating frequency.
-    Q_cond = 0.4178 * (Th - Tk) / f
-    W_net_cyc = r["W"] - E_diss
-    Qh_cyc = r["We"] + Q_reg + Q_cond
-    return dict(W_net=W_net_cyc * f, Q_h=Qh_cyc * f, Q_k=(Qh_cyc - W_net_cyc) * f,
-                eta_eng=W_net_cyc / Qh_cyc, W_cyc=W_net_cyc, Qh_cyc=Qh_cyc)
+def engine_point(Th, Tk, p_mean=4.13e6, f=F_HZ, fast=False, eps_regen=None,
+                 dp_factor=1.0, **ladder_kw):
+    """Returns dict: W_net, Q_h, Q_k (all W), plus per-cycle values.
+    Delegates to losses.ladder_point (rhombic kinematics, free-flow Ergun
+    convention, shuttle loss included) -- upgraded 2026-12-04.
+    ladder_kw forwards regen_area / kinematics / shuttle for the
+    model-form sensitivity runs."""
+    from losses import ladder_point
+    out = ladder_point(Th, Tk, p_mean=p_mean, f=f,
+                       eps_regen=(EPS_R if eps_regen is None else eps_regen),
+                       dp_factor=dp_factor, fast=fast, **ladder_kw)
+    return out
 
 
 def teg_array_from_Q(module, N_mod, Q_target, Tc_j):

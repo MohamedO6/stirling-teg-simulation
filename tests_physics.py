@@ -13,12 +13,13 @@ assert np.allclose(dp, -losses.regen_dp(-md, 4.13e6, 550.0)[0]), "Ergun dp not o
 assert np.all(dp * md >= -1e-12), "signed dp inconsistent with flow direction"
 print("1. Ergun odd-symmetry + sign: PASS")
 
-# 2. Conduction is a rate: per-cycle loss scales as 1/f at fixed temperatures
+# 2. Conduction and shuttle loss are rates: per-cycle parts scale as 1/f
 e1 = engine_point(977., 288., f=30., fast=True); e2 = engine_point(977., 288., f=50., fast=True)
-expected_conduction_change = 0.4178*(977.-288.)*(1/30.-1/50.)
+expected_conduction_change = (0.4178*(977.-288.)
+    + losses.shuttle_rate(977., 288.))*(1/30.-1/50.)
 assert np.isclose(e1['Qh_cyc']-e2['Qh_cyc'], expected_conduction_change, rtol=1e-9)
 assert abs(e1["Q_h"] - e1["W_net"] - e1["Q_k"]) < 1e-6 * e1["Q_h"], "engine energy identity broken"
-print("2. engine energy identity and rate-form conduction: PASS")
+print("2. engine energy identity and rate-form conduction/shuttle: PASS")
 
 # 3. TEG BVP: balance, Carnot, mesh independence
 m = TEGModule(r_factor=1.0, k_factor=1.0)
@@ -41,7 +42,7 @@ except RuntimeError:
     print("5. unbracketed load rejected: PASS")
 
 # 6. config_B2 bookkeeping: HX heat excludes extracted power; flags present
-b = config_B2(981., 4.13e6, 41.72, 300., 950., N_mod=800, fast=True)
+b = config_B2(975., 4.13e6, 41.72, 300., 950., N_mod=800, fast=True)
 assert b["feasible"] and b["converged"] and b["resid_K"] < 0.05
 assert abs(b["P_teg"] - 0.95 * b["P_teg_gross"]) < 1e-9 * max(1, b["P_teg_gross"])
 absorbed = 800 * system.BI2TE3.operate(b['Th_j'],b['Tc_j'])['Qh']
@@ -49,16 +50,16 @@ assert abs(absorbed-b['engine']['Q_k'])/b['engine']['Q_k'] < 1e-4
 print(f"6. config_B2 coupling + delivered/gross split: PASS (TEG delivered {b['P_teg']:+.0f} W)")
 # 7. A paired comparison must apply the same engine parameters to BASE and B.
 params = dict(eps_regen=0.91, dp_factor=1.20)
-baseline = base_point(981., 4.13e6, 41.72, 300., 950., fast=True, **params)
+baseline = base_point(975., 4.13e6, 41.72, 300., 950., fast=True, **params)
 assert abs(baseline['Tk']-300.-DT_IF-baseline['engine']['Q_k']/950.) < 0.05
-direct = engine_point(981., baseline['Tk'], 4.13e6, 41.72, fast=True, **params)
+direct = engine_point(975., baseline['Tk'], 4.13e6, 41.72, fast=True, **params)
 for key in ('W_net', 'Q_h', 'Q_k'):
     assert np.isclose(baseline['engine'][key], direct[key], rtol=1e-10), (
         f'BASE dropped paired uncertainty parameters for {key}')
 print('7. paired BASE parameter propagation: PASS')
 
 # 8. Removing the inserted array must recover the identical baseline state.
-bypass = config_B2(981., 4.13e6, 41.72, 300., 950., N_mod=0, fast=True, **params)
+bypass = config_B2(975., 4.13e6, 41.72, 300., 950., N_mod=0, fast=True, **params)
 assert bypass['feasible'] and bypass['converged']
 assert bypass['P_teg'] == bypass['P_teg_gross'] == 0.0
 assert bypass['Tk'] == baseline['Tk'] and bypass['W_tot'] == baseline['W_tot']
@@ -112,4 +113,20 @@ _,_,slices=exhaust_bottoming(850.2,150.,430.,Tc_j=310.)
 assert abs(slices[-1][2]-430.) < 1e-10
 assert np.isclose(sum(150.*(v[1]-v[2]) for v in slices),150.*(850.2-430.))
 print('13. complete finite-stream heat extraction: PASS')
-print("ALL TESTS PASSED")
+# 14. Rhombic kinematics reproduce the published GPU-3 swept volumes/phase
+from adiabatic import rhombic_volumes, GPU3
+_th = np.linspace(0., 2*np.pi, 7201)[:-1]
+_Ve, _Vc, _, _ = rhombic_volumes(_th, GPU3)
+assert abs((_Ve.max()-_Ve.min())*1e6 - 120.82) < 0.1, "Ve swept volume off"
+_f = lambda v: np.angle(np.fft.rfft(v - v.mean())[1], deg=True)
+assert abs(((_f(_Ve)-_f(_Vc)) % 360) - 118.3) < 1.0, "volume phase off"
+print("14. rhombic swept volume + phase vs published: PASS")
+
+# 15. Traceable TEG anchors: couple Seebeck at 300 K from measured data
+a_bi, _, _ = teg.props(300., "bi2te3")
+assert abs(a_bi*1e6 - 376.) < 6., "Bi2Te3 alpha(300 K) off its measured anchors"
+a_pb, r_pb, _ = teg.props(300., "pbte")
+assert abs(a_pb*1e6 - 145.) < 1., "PbTe alpha(300 K) must equal 62-(-83) uV/K"
+assert abs(r_pb*1e6 - 0.5*(3.52+2.91)) < 0.05, "PbTe rho(300 K) off anchors"
+print("15. TEG measured-anchor reproduction: PASS")
+print("ALL TESTS PASSED (extended)")

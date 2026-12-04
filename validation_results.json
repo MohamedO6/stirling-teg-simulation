@@ -1,0 +1,238 @@
+{
+ "urieli_point": {
+  "model_indicated_W": 4060.247956550091,
+  "model_eta": 0.237206477783331,
+  "Q_h_model_W": 17116.935399457347,
+  "measured_indicated_W": 3958.0,
+  "measured_eta": 0.35,
+  "Q_h_implied_W": 11308.57142857143,
+  "power_error_pct": 2.583323813797156,
+  "gross_convention_W": 5627.138646101435,
+  "gross_convention_eta": 0.3287468530307026,
+  "components_J_per_cycle": {
+   "We": 300.7801224871421,
+   "Q_reg": 94.48129025256083,
+   "Q_cond": 6.899908916586769,
+   "Q_shuttle": 8.119967880080118,
+   "E_diss": 91.67871439943133
+  },
+  "heater_duty_note": "Expansion work alone is 12.55 kW, above the 11.31 kW implied by the measured efficiency; even a perfect regenerator (Q_reg = 0) leaves Q_h above the implied value, so no regenerator effectiveness reconciles the heater duty. The gap originates in the ideal core's isothermal-cell heat throughput."
+ },
+ "table3_3_helium": {
+  "note": "Measured brake points (Martini Table 3-3, source TM-79103); gas-temperature rows not reliably extractable -- no model run.",
+  "points": [
+   {
+    "f_Hz": 50.0,
+    "p_MPa": 4.274,
+    "brake_W": 2514.0,
+    "heater_tube_K": 1058.3,
+    "brake_eta": 0.138
+   },
+   {
+    "f_Hz": 25.5,
+    "p_MPa": 4.26,
+    "brake_W": 1853.0,
+    "heater_tube_K": 1023.9,
+    "brake_eta": 0.259
+   },
+   {
+    "f_Hz": 49.97,
+    "p_MPa": 2.82,
+    "brake_W": 1408.0,
+    "heater_tube_K": 1026.7,
+    "brake_eta": 0.183
+   },
+   {
+    "f_Hz": 24.95,
+    "p_MPa": 2.568,
+    "brake_W": 1208.0,
+    "heater_tube_K": 1007.8,
+    "brake_eta": 0.257
+   }
+  ]
+ },
+ "table3_4_3_5_hydrogen": [
+  {
+   "rpm": 1000,
+   "f_Hz": 16.666666666666668,
+   "indicated_meas_W": 1570.0,
+   "brake_meas_W": 1520.0,
+   "model_indicated_W": 1626.6201887975312,
+   "model_eta": 0.34026657211754047,
+   "model_Tk315_W": 1711.2489844062482,
+   "model_Tk345_W": 1545.6663155912627,
+   "error_vs_indicated_pct": 3.6063814520720605
+  },
+  {
+   "rpm": 1500,
+   "f_Hz": 25.0,
+   "indicated_meas_W": 2050.0,
+   "brake_meas_W": 2000.0,
+   "model_indicated_W": 2286.360129687147,
+   "model_eta": 0.3341963961741941,
+   "model_Tk315_W": 2409.210416746538,
+   "model_Tk345_W": 2168.727863465679,
+   "error_vs_indicated_pct": 11.529762423763268
+  },
+  {
+   "rpm": 2000,
+   "f_Hz": 33.333333333333336,
+   "indicated_meas_W": 2570.0,
+   "brake_meas_W": 2620.0,
+   "model_indicated_W": 2801.76123798468,
+   "model_eta": 0.3147231377934756,
+   "model_Tk315_W": 2958.1843172082076,
+   "model_Tk345_W": 2651.7437947058274,
+   "error_vs_indicated_pct": 9.017947003294946
+  },
+  {
+   "rpm": 2500,
+   "f_Hz": 41.666666666666664,
+   "indicated_meas_W": 3130.0,
+   "brake_meas_W": 3150.0,
+   "model_indicated_W": 3143.115746896244,
+   "model_eta": 0.28669581782195896,
+   "model_Tk315_W": 3326.904369532541,
+   "model_Tk345_W": 2966.4618192134785,
+   "error_vs_indicated_pct": 0.4190334471643631
+  },
+  {
+   "rpm": 3000,
+   "f_Hz": 50.0,
+   "indicated_meas_W": 3470.0,
+   "brake_meas_W": 3500.0,
+   "model_indicated_W": 3279.391416250371,
+   "model_eta": 0.25179254007506113,
+   "model_Tk315_W": 3482.863386863894,
+   "model_Tk345_W": 3083.192988207084,
+   "error_vs_indicated_pct": -5.493042759355305
+  },
+  {
+   "rpm": 3500,
+   "f_Hz": 58.333333333333336,
+   "indicated_meas_W": 3650.0,
+   "brake_meas_W": 3620.0,
+   "model_indicated_W": 3180.029351314964,
+   "model_eta": 0.2108057325049507,
+   "model_Tk315_W": 3394.0137394161347,
+   "model_Tk345_W": 2972.764854483654,
+   "error_vs_indicated_pct": -12.875908183151674
+  }
+ ],
+ "table3_5_heater_series": {
+  "977": [
+   {
+    "rpm": 1000,
+    "brake_meas_W": 1520.0,
+    "model_indicated_W": 1626.6201887975312,
+    "brake_over_model": 0.9344529291276352
+   },
+   {
+    "rpm": 1500,
+    "brake_meas_W": 2000.0,
+    "model_indicated_W": 2286.360129687147,
+    "brake_over_model": 0.874752832692927
+   },
+   {
+    "rpm": 2000,
+    "brake_meas_W": 2620.0,
+    "model_indicated_W": 2801.76123798468,
+    "brake_over_model": 0.9351260787248874
+   },
+   {
+    "rpm": 2500,
+    "brake_meas_W": 3150.0,
+    "model_indicated_W": 3143.115746896244,
+    "brake_over_model": 1.002190263947662
+   },
+   {
+    "rpm": 3000,
+    "brake_meas_W": 3500.0,
+    "model_indicated_W": 3279.391416250371,
+    "brake_over_model": 1.0672711963129644
+   },
+   {
+    "rpm": 3500,
+    "brake_meas_W": 3620.0,
+    "model_indicated_W": 3180.029351314964,
+    "brake_over_model": 1.1383542728947156
+   }
+  ],
+  "922": [
+   {
+    "rpm": 1000,
+    "brake_meas_W": 1200.0,
+    "model_indicated_W": 1522.7717603109377,
+    "brake_over_model": 0.7880366784284006
+   },
+   {
+    "rpm": 1500,
+    "brake_meas_W": 1800.0,
+    "model_indicated_W": 2133.6183752122297,
+    "brake_over_model": 0.8436372787710713
+   },
+   {
+    "rpm": 2000,
+    "brake_meas_W": 2480.0,
+    "model_indicated_W": 2603.461705031552,
+    "brake_over_model": 0.9525778678468959
+   },
+   {
+    "rpm": 2500,
+    "brake_meas_W": 3000.0,
+    "model_indicated_W": 2901.4598624266346,
+    "brake_over_model": 1.033962261153236
+   },
+   {
+    "rpm": 3000,
+    "brake_meas_W": 3250.0,
+    "model_indicated_W": 2997.0603031949436,
+    "brake_over_model": 1.0843959317519958
+   },
+   {
+    "rpm": 3500,
+    "brake_meas_W": 3270.0,
+    "model_indicated_W": 2859.8160433131266,
+    "brake_over_model": 1.1434301893808774
+   }
+  ],
+  "866": [
+   {
+    "rpm": 1000,
+    "brake_meas_W": 1150.0,
+    "model_indicated_W": 1410.345447177204,
+    "brake_over_model": 0.8154030647609892
+   },
+   {
+    "rpm": 1500,
+    "brake_meas_W": 1820.0,
+    "model_indicated_W": 1968.636246908676,
+    "brake_over_model": 0.9244978613280754
+   },
+   {
+    "rpm": 2000,
+    "brake_meas_W": 2300.0,
+    "model_indicated_W": 2388.69380578202,
+    "brake_over_model": 0.962869328179556
+   },
+   {
+    "rpm": 2500,
+    "brake_meas_W": 2770.0,
+    "model_indicated_W": 2639.7059314165867,
+    "brake_over_model": 1.0493593119721072
+   },
+   {
+    "rpm": 3000,
+    "brake_meas_W": 2850.0,
+    "model_indicated_W": 2691.2780162818317,
+    "brake_over_model": 1.058976435269015
+   },
+   {
+    "rpm": 3500,
+    "brake_meas_W": 2800.0,
+    "model_indicated_W": 2513.1003210186327,
+    "brake_over_model": 1.1141616498879274
+   }
+  ]
+ }
+}

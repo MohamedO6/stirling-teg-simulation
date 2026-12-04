@@ -1,0 +1,153 @@
+# Scientific upgrade log
+
+Upgrade branch `upgrade/scientific-upgrade`, starting from audited baseline
+commit `76d3d75` (main). One dated entry per completed step.
+
+## 2026-12-04
+
+- **Step 0 — Baseline read and branch created.** Read AUDIT.md, FULL_REVIEW.md,
+  SOURCE_AUDIT.md, MODEL_INPUTS.md, manuscript_submission.md and the active
+  code chain (adiabatic.py, losses.py, teg.py, teg_seg.py, system.py,
+  system2.py, verification.py, gen_data3.py, ai3_fast.py, refine_candidates.py,
+  uq2.py, sobol3.py, tests_physics.py, audit.py, reproduce_check.py,
+  reference_results.py, de_baseline.py, fig_v8.py). Branch
+  `upgrade/scientific-upgrade` created off 76d3d75. Literature/data hunting
+  fanned out to three parallel subagents (GPU-3 data + rhombic geometry;
+  TEG material data + cold-end evidence; closest-papers comparison +
+  hypothesis). Code work proceeds in parallel.
+
+## 2026-12-04 — Step 4: multi-condition validation (validation.py)
+- Urieli point (primary, free-flow Ergun): 4,060 W indicated / 23.7 %
+  vs 3,958 W / 35 %: power +2.6 %, efficiency -11.3 pp. Gross convention:
+  5,627 W / 32.9 %. Heater duty 17.12 vs 11.31 kW implied; expansion
+  work alone (300.8 J/cycle = 12.55 kW) exceeds the implied duty, so no
+  regenerator effectiveness can reconcile it -- the duty gap is a
+  core-model (isothermal-cell) effect, not a loss-ladder effect.
+- H2 speed series (Martini Table 3-4, indicated, 2.76 MPa, Tk = 330 K
+  estimate +-15 K): model errors +4/+12/+9/0/-5/-13 % over
+  1000-3500 rpm -- trend captured. Table 3-5 heater series
+  (977/922/866 K, brake): brake/model-indicated ratios 0.79-1.14,
+  exceeding 1 at the highest speeds (model underpredicts there; no
+  indicated<->brake conversion performed).
+- Table 3-3 He brake points: listed without model runs -- the scan's
+  gas-temperature rows are not reliably extractable (two independent
+  extractions disagree); publishing model runs on them would be
+  fabricated precision. GPU-3 subagent file integrated
+  (research_gpu3.md): Thieme TM-79103/TM-82646 text extrema are context
+  only; NO controlled coolant-temperature sweep exists in any NASA
+  source (independent confirmation of the cold-end evidence gap);
+  compression-space gas temperature rose 91->119 degC with pressure at
+  fixed coolant inlet (TM-79103) -- the effective cold end moves with
+  operating point. Also: Urieli's text calls 3,958 W only "measured
+  power output"; the "indicated" label follows the case-study context
+  (cold-end-balance basis) and is flagged in the manuscript. Urieli's
+  own adiabatic result (199 J/cycle, 62.5 %) cross-checks our core
+  (189 J rhombic / 186 J sine).
+
+## 2026-12-04 — Step 5: traceable TEG property data (teg.py rebuilt)
+- Bi2Te3: per-leg alpha(T), rho(T) from Heliyon 8 (2022) e10025 Table 2
+  polynomials, cross-checked against Ghosh et al. J. Phys. Energy 4
+  (2022) 022002 Table 1 measured rows (alpha_couple(300 K) = 375 vs
+  376 uV/K derived from the compilation); total k from the compilation's
+  measured total-k rows (p 1.03@323 K -> 1.09@500 K; n 1.14@398 K).
+  Heliyon's own k polynomials rejected (n-type conflicts with measured
+  totals; p-type as printed is a misprint). ZT 0.97-1.29 (300-500 K).
+- PbTe: measured anchors at 300 K and 750/723 K (Ghosh Table 1,
+  PbTe:Na / PbTe:I); rho = 1/sigma; total k = kappa_L + L sigma T,
+  L = 2.0e-8 declared; interpolation between measured endpoints
+  (400-500 K has no printed measured point anywhere found -- disclosed);
+  linear extrapolation above 723-750 K declared. Sub-500 K PbTe RESOLVED
+  with measured anchors. ZT 0.13@300 K, 0.65@600 K, 1.03@700 K.
+- r_f = 1.15 retained with its basis (rho_c ~ 9-15 uOhm cm2 at the leg
+  lengths used; measured range 1e-7..1e-5 Ohm cm2; device-level 1.095).
+  k_f = 1.05: Bi2Te3 only; PbTe-stage sensitivity 1.05/1.15/1.30 added
+  to the work plan. BVP checks rerun on the new data (balances < 2e-4,
+  mesh-converged; BVP vs mean-T: Bi2Te3 500/300 -4.3 %, PbTe 800/500
+  +0.8 %).
+
+## 2026-12-04 — Step 6: balance of plant (bop.py) + coupled reference
+- The audited Th = 981 K reference is INFEASIBLE on the upgraded model
+  under UA_H = 300 W/K (needs 356 W/K; heater duty rose to ~16.1 kW).
+  Reference redefined as the coupled solution Th = 975 K (UA_required
+  294/266/237 W/K across scenarios -- all feasible). Matched reference
+  (water): BASE 3,547 W indicated at Tk 317.2 K; A +5,494 W conditioned
+  TEG (276 module-equivalents; integer bank 291 modules, +4,710 W);
+  B(800) net -323 W on the accounting basis (penalty -442 W, harvest
+  +121 W delivered); A+B below A alone. Cold-end secant on the upgraded
+  model: -16.9 W/K (288-330 K at 977 K), vs -20.2 audited.
+- Four bases with explicit boundaries (indicated / +conditioned TEG /
+  delivered at eta_gen 0.92 / net after auxiliaries). Water auxiliaries
+  are small (BASE 19 W; A 287 W incl. 150 W exhaust draft at 300 Pa).
+  Air scenarios: fan costing is decisive -- A's bottoming bank must
+  reject ~79 kW near ambient; with a pinch-consistent 8 K air rise the
+  A-loop fan draws ~4.4 kW, cutting A's net advantage in air from
+  +169 % (pre-auxiliary) to ~+43 % (net). No ranking changes on any
+  basis; B is negative on every basis in every scenario.
+- A-benefit decomposition (water): of A's 5,494 W delivered, 5,392 W is
+  conversion of source heat BASE discards below its heater outlet and
+  only 102 W (1.9 %) is a separate-cooling advantage (counterfactual:
+  A cold junctions raised to the BASE cold-end temperature).
+
+## 2026-12-04 — Step 7: hypothesis test (WS6) + property treatments
+- Pre-registered hypothesis: B crosses to net-positive at a ZT
+  multiplier s* ~ 4 (first-order ZT/4 accounting). RESULT: REFUTED by
+  the full coupled model. Gains improve monotonically with s but
+  saturate at -81..-88 W; no crossing at s <= 10 in any cooling
+  scenario (water -88, air mild -85, air hot -81 W at s = 10).
+  Mechanism: scaling ZT via alpha up / k down cuts the bank's thermal
+  conductance, so absorbing the full rejected stream forces a larger
+  junction delta-T and a larger cold-end rise; the residual deficit at
+  s = 10 is the size of the fixed 6 K interface penalty alone
+  (~6 K x 16.9 W/K ~ 100 W). The series-insertion bottleneck is
+  ARCHITECTURAL, not material: no material advance within this
+  architecture rescues cold-end insertion. A partial-bypass (parallel)
+  architecture is identified as future work, not modelled here.
+- Property treatments on the traceable tables: slice study 5-40 K
+  spans 5.52-5.61 kW delivered (+-1.5 %); PbTe-stage k_f 1.05/1.15/1.30
+  -> stack 5,608/5,324/4,966 W (-5 %/-11 %); n-leg specimen swap
+  (Ghosh ref 104 for ref 105) -> stack 5,822 W (+3.8 %). Property-data
+  uncertainty on A's stack: roughly +-4..-11 %, no verdict changes.
+
+## 2026-12-04 — Step 8: regeneration on the final model (WS5)
+- dataset3.csv rebuilt (seed 123, 300 rows): 178 base-feasible,
+  186 B-feasible of 269 B rows evaluated.
+- Surrogates: R2 0.980/0.962/0.947/0.936, RMSE 178/236/267/284 W;
+  classifiers 0.933 (base) / 0.903 (B), but B boundary-band accuracy
+  only 0.45 -- reported honestly; all optima are full-model verified.
+- Verified union (60 full-fidelity candidates): BASE 6.32, A 11.76,
+  B 5.81, A+B 11.36 kW; equipped A+B Pareto front 9 designs,
+  10.32-11.36 kW at eta_ext 10.8-11.9 %.
+- DE baseline RERUN on the final model: 11.20 kW (396 evals, seed 3),
+  at a point whose B bank is effectively empty (NB ~ 0.3) -- independent
+  corroboration. (The old-model 12.16 kW figure is superseded.)
+- UQ (60 paired draws/scenario, seed 2026, Th 975 K): jointly feasible
+  20/28/47 (water/air mild/air hot); positives 0/0/0; medians
+  -309/-287/-262 W; one-sided 95 % upper bounds 13.9/10.1/6.2 %.
+  Model-form scenario (gross Ergun, water): median -390 W, 0 positives.
+  Property scenario (alt PbTe specimen): median identical (-308.7 W),
+  verifying B's gains do not touch the PbTe data.
+- Sobol (surrogate, stated sub-box): f dominant (S1 0.63/ST 0.66),
+  p 0.22/0.24, NB 0.06/0.07; predicted-infeasible share 10.7 %;
+  perturbation test shows indices are NOT robust to the infeasible-
+  region treatment (NB becomes dominant) -- reported as conditional.
+
+## 2026-12-04 — Step 9: checks on the final state
+- tests_physics.py: 15/15 assertion groups PASS (13 updated + rhombic
+  kinematics + traceable-anchor groups added).
+- reproduce_check.py: 36/36 PASS (one stated value corrected for
+  rounding during the run: A+B reference 8.835 kW).
+- audit.py A1-A7 complete; numerical_review.py regenerated (core
+  refinement spread < 0.01 %; cold-end secant -16.88 W/K;
+  eps_r 0.90/0.95/0.97 -> 19.3/23.7/26.1 % at the benchmark).
+- Figures regenerated (fig_v8.py) from the new result files.
+
+## 2026-12-04 — Step 10: manuscript rewrite
+- manuscript.md / manuscript_submission.md rewritten on the upgraded
+  model (6,388 words): rhombic kinematics + verification, regenerator
+  reconciliation, multi-condition validation with indicated/brake kept
+  distinct, traceable TEG data, cold-end evidence statement, BOP with
+  four bases and the A decomposition (98 % accessed heat / 2 % separate
+  cooling), hypothesis test (refuted), comparison table vs the closest
+  papers, expanded limitations. CRediT block preserved verbatim.
+  MODEL_INPUTS.md rewritten as the full traceability record; AUDIT.md
+  and README.md carry upgrade addenda.

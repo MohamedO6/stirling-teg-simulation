@@ -1,7 +1,7 @@
 {
   "seed": 2026,
   "attempted_per_scenario": 60,
-  "Th_K": 981.0,
+  "Th_K": 975.0,
   "pressure_Pa": 4130000.0,
   "frequency_Hz": 41.72,
   "scope": "fixed operating point; gains conditional on joint true feasibility",
@@ -319,35 +319,35 @@
   },
   "scenarios": {
     "water": {
-      "n": 22,
+      "n": 20,
       "positive": 0,
-      "median_W": -314.31884886637727,
+      "median_W": -308.66353014569745,
       "probability_positive": 0.0,
-      "upper_95_probability_positive": 0.1273054316548387,
+      "upper_95_probability_positive": 0.13910834066826516,
       "iqr_W": [
-        -319.67847037020056,
-        -311.5216829798594
+        -322.9271145350672,
+        -295.0946838775717
       ],
       "band90_W": [
-        -327.60166941063756,
-        -299.10111538871473
+        -341.08149423954876,
+        -284.48448586013507
       ],
       "attempted": 60,
-      "base_feasible": 22,
-      "B_feasible": 30,
+      "base_feasible": 20,
+      "B_feasible": 36,
       "first_30_attempts": {
-        "n": 11,
+        "n": 10,
         "positive": 0,
-        "median_W": -314.8130440111372,
+        "median_W": -309.0871236985977,
         "probability_positive": 0.0,
-        "upper_95_probability_positive": 0.23840419038085256,
+        "upper_95_probability_positive": 0.2588655508930522,
         "iqr_W": [
-          -319.4421968385093,
-          -313.63442945424595
+          -320.4288765033483,
+          -297.69361437748046
         ],
         "band90_W": [
-          -327.6339333871965,
-          -302.06112079284753
+          -342.2838613206228,
+          -275.15042132135306
         ]
       },
       "records": [
@@ -355,485 +355,483 @@
           "index": 0,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 603.5916427590369,
-          "UA_B_W_K": 417.22146187665584,
+          "UA_base_W_K": 694.8787119718266,
+          "UA_B_W_K": 394.3650789837831,
           "B_converged": true
         },
         {
           "index": 1,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 289.8665592877525,
-          "UA_B_W_K": 261.0784943432398,
+          "UA_base_W_K": 292.0616108548952,
+          "UA_B_W_K": 252.34540562449794,
           "B_converged": true,
-          "gain_W": -332.67789544564494
+          "gain_W": -343.3659916935894
         },
         {
           "index": 2,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 350.3771713659851,
-          "UA_B_W_K": 304.2376511408504,
+          "B_feasible": true,
+          "UA_base_W_K": 357.4048454587587,
+          "UA_B_W_K": 293.2849729500214,
           "B_converged": true
         },
         {
           "index": 3,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 396.4920873613875,
-          "UA_B_W_K": 334.82187424279755,
+          "UA_base_W_K": 409.1643788115602,
+          "UA_B_W_K": 323.09795538407076,
           "B_converged": true
         },
         {
           "index": 4,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 398.15094740368943,
-          "UA_B_W_K": 330.7957216413417,
+          "UA_base_W_K": 408.35884027152963,
+          "UA_B_W_K": 315.4711017803444,
           "B_converged": true
         },
         {
           "index": 5,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 248.28949663842883,
-          "UA_B_W_K": 228.51934573963138,
+          "UA_base_W_K": 247.24295981419255,
+          "UA_B_W_K": 220.26721524724252,
           "B_converged": true,
-          "gain_W": -293.5366454924756
+          "gain_W": -262.0568713343323
         },
         {
           "index": 6,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 227.07450965027715,
-          "UA_B_W_K": 212.15032625767148,
+          "UA_base_W_K": 225.84985960410037,
+          "UA_B_W_K": 205.63986232594726,
           "B_converged": true,
-          "gain_W": -314.8130440111372
+          "gain_W": -340.96125753144133
         },
         {
           "index": 7,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 579.3991550698363,
-          "UA_B_W_K": 406.3431412653693,
+          "UA_base_W_K": 645.8645013398784,
+          "UA_B_W_K": 383.28666496471095,
           "B_converged": true
         },
         {
           "index": 8,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 282.56503954170137,
-          "UA_B_W_K": 255.19049532922682,
+          "UA_base_W_K": 283.4271693120967,
+          "UA_B_W_K": 245.93718058089559,
           "B_converged": true,
-          "gain_W": -313.3057442198251
+          "gain_W": -296.13579993106623
         },
         {
           "index": 9,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 440.65890306215704,
-          "UA_B_W_K": 355.2374646826511,
+          "UA_base_W_K": 459.34565411489245,
+          "UA_B_W_K": 339.561023601929,
           "B_converged": true
         },
         {
           "index": 10,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 215.87221312002336,
-          "UA_B_W_K": 201.67223486898817,
+          "UA_base_W_K": 214.07561750694435,
+          "UA_B_W_K": 194.61094954997296,
           "B_converged": true,
-          "gain_W": -316.8124830581346
+          "gain_W": -320.8168139911759
         },
         {
           "index": 11,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 223.30929998682333,
-          "UA_B_W_K": 208.45090082132853,
+          "UA_base_W_K": 221.64668326768026,
+          "UA_B_W_K": 201.45658044583314,
           "B_converged": true,
-          "gain_W": -310.58559609321946
+          "gain_W": -319.2650640398656
         },
         {
           "index": 12,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 287.1337905874583,
-          "UA_B_W_K": 257.91140516149153,
+          "UA_base_W_K": 288.20187569579883,
+          "UA_B_W_K": 248.10702360523356,
           "B_converged": true,
-          "gain_W": -321.34795634367447
+          "gain_W": -302.36705771672314
         },
         {
           "index": 13,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 259.29834847233366,
-          "UA_B_W_K": 236.5763614892212,
+          "UA_base_W_K": 259.2280745061574,
+          "UA_B_W_K": 227.80355988645465,
           "B_converged": true,
-          "gain_W": -314.4497900834572
+          "gain_W": -291.1536490832673
         },
         {
           "index": 14,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 328.1955858472737,
-          "UA_B_W_K": 288.0806185309655,
+          "UA_base_W_K": 332.33657905092383,
+          "UA_B_W_K": 276.9681227216948,
           "B_converged": true
         },
         {
           "index": 15,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 242.9121422926461,
-          "UA_B_W_K": 224.1556650673995,
+          "UA_base_W_K": 242.18259921278798,
+          "UA_B_W_K": 216.44808995184357,
           "B_converged": true,
-          "gain_W": -313.9631146886668
+          "gain_W": -309.6809167774327
         },
         {
           "index": 16,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 355.7089243095394,
-          "UA_B_W_K": 308.200221322299,
+          "B_feasible": true,
+          "UA_base_W_K": 363.1127403456555,
+          "UA_B_W_K": 297.3985184016921,
           "B_converged": true
         },
         {
           "index": 17,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 416.73710327978137,
-          "UA_B_W_K": 339.15269810010886,
+          "UA_base_W_K": 431.12471805308587,
+          "UA_B_W_K": 322.40907170124285,
           "B_converged": true
         },
         {
           "index": 18,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 471.02370503491625,
-          "UA_B_W_K": 371.48520680670964,
+          "UA_base_W_K": 499.840174410308,
+          "UA_B_W_K": 356.34782783246754,
           "B_converged": true
         },
         {
           "index": 19,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 518.5917824476106,
-          "UA_B_W_K": 389.2553516672301,
+          "UA_base_W_K": 559.6535941789615,
+          "UA_B_W_K": 370.1157813505908,
           "B_converged": true
         },
         {
           "index": 20,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 327.4739273848117,
-          "UA_B_W_K": 288.6699129080853,
+          "UA_base_W_K": 332.6313263680807,
+          "UA_B_W_K": 278.886246896074,
           "B_converged": true
         },
         {
           "index": 21,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 363.0316185680924,
-          "UA_B_W_K": 311.3711162605063,
+          "B_feasible": true,
+          "UA_base_W_K": 370.49006773049,
+          "UA_B_W_K": 298.9660934685154,
           "B_converged": true
         },
         {
           "index": 22,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 281.3921648999416,
-          "UA_B_W_K": 254.34231521052342,
+          "UA_base_W_K": 282.62471249006757,
+          "UA_B_W_K": 245.63342764273406,
           "B_converged": true,
-          "gain_W": -317.5364373333441
+          "gain_W": -308.4933306197627
         },
         {
           "index": 23,
           "base_feasible": false,
           "B_feasible": false,
           "UA_base_W_K": null,
-          "UA_B_W_K": 595.3618174381944,
+          "UA_B_W_K": 540.2300014186904,
           "B_converged": true
         },
         {
           "index": 24,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 358.4452873616936,
-          "UA_B_W_K": 309.6617096202089,
+          "B_feasible": true,
+          "UA_base_W_K": 366.72498020001086,
+          "UA_B_W_K": 298.96882112027583,
           "B_converged": true
         },
         {
           "index": 25,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 394.35428567045875,
-          "UA_B_W_K": 331.52425177396054,
+          "UA_base_W_K": 404.9764076903233,
+          "UA_B_W_K": 317.9832978414697,
           "B_converged": true
         },
         {
           "index": 26,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 561.4374903502305,
-          "UA_B_W_K": 403.35974463994734,
+          "UA_base_W_K": 620.1471912833962,
+          "UA_B_W_K": 382.0879692527416,
           "B_converged": true
         },
         {
           "index": 27,
-          "base_feasible": true,
+          "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 299.0393460062932,
-          "UA_B_W_K": 266.88997028471107,
-          "B_converged": true,
-          "gain_W": -322.5899713287481
+          "UA_base_W_K": 300.9092944453001,
+          "UA_B_W_K": 256.96404785846784,
+          "B_converged": true
         },
         {
           "index": 28,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 363.8954303142531,
-          "UA_B_W_K": 313.4546536952952,
+          "UA_base_W_K": 372.10920997563517,
+          "UA_B_W_K": 302.0134330771106,
           "B_converged": true
         },
         {
           "index": 29,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 440.27985453905063,
-          "UA_B_W_K": 356.1110132847704,
+          "UA_base_W_K": 457.7786737824267,
+          "UA_B_W_K": 339.6247845094131,
           "B_converged": true
         },
         {
           "index": 30,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 519.656458479469,
-          "UA_B_W_K": 384.845179013032,
+          "UA_base_W_K": 553.537453426267,
+          "UA_B_W_K": 361.89544565750043,
           "B_converged": true
         },
         {
           "index": 31,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 233.6628407242952,
-          "UA_B_W_K": 217.4490867548702,
+          "UA_base_W_K": 232.79227556258692,
+          "UA_B_W_K": 210.74638691455635,
           "B_converged": true,
-          "gain_W": -312.58414098547746
+          "gain_W": -329.2580161667411
         },
         {
           "index": 32,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 249.24249528679363,
-          "UA_B_W_K": 228.5175957844448,
+          "UA_base_W_K": 248.72581188666783,
+          "UA_B_W_K": 220.12769491887346,
           "B_converged": true,
-          "gain_W": -311.3676376512394
+          "gain_W": -285.664886624651
         },
         {
           "index": 33,
-          "base_feasible": true,
+          "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 298.19013967254017,
-          "UA_B_W_K": 266.49418822697027,
-          "B_converged": true,
-          "gain_W": -314.18790764929736
+          "UA_base_W_K": 300.38798314031516,
+          "UA_B_W_K": 256.72240337360205,
+          "B_converged": true
         },
         {
           "index": 34,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 408.7756418022452,
-          "UA_B_W_K": 335.69208532722416,
+          "UA_base_W_K": 421.722938947836,
+          "UA_B_W_K": 320.1126752780302,
           "B_converged": true
         },
         {
           "index": 35,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 218.8531298468287,
-          "UA_B_W_K": 204.58536728021852,
+          "UA_base_W_K": 217.03315070162202,
+          "UA_B_W_K": 197.61223355405556,
           "B_converged": true,
-          "gain_W": -298.7496673012656
+          "gain_W": -289.6162385863013
         },
         {
           "index": 36,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 309.0149684825668,
-          "UA_B_W_K": 273.7727071315463,
+          "UA_base_W_K": 311.5830593584308,
+          "UA_B_W_K": 263.2808916922368,
           "B_converged": true
         },
         {
           "index": 37,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 358.14270102474126,
-          "UA_B_W_K": 308.35865277526716,
+          "B_feasible": true,
+          "UA_base_W_K": 364.0905612488226,
+          "UA_B_W_K": 295.5512704459313,
           "B_converged": true
         },
         {
           "index": 38,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 227.49674590541417,
-          "UA_B_W_K": 212.42620595869482,
+          "UA_base_W_K": 226.15390282074213,
+          "UA_B_W_K": 205.7750136650003,
           "B_converged": true,
-          "gain_W": -305.7786290502481
+          "gain_W": -318.6565281851945
         },
         {
           "index": 39,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 425.88724148529997,
-          "UA_B_W_K": 345.4215252640349,
+          "UA_base_W_K": 441.51514268423455,
+          "UA_B_W_K": 329.1406769276496,
           "B_converged": true
         },
         {
           "index": 40,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 273.1359954517148,
-          "UA_B_W_K": 247.4651459973875,
+          "UA_base_W_K": 273.8154357759133,
+          "UA_B_W_K": 238.43695387819838,
           "B_converged": true,
-          "gain_W": -316.1004883449923
+          "gain_W": -295.31093498816335
         },
         {
           "index": 41,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 429.2472744570451,
-          "UA_B_W_K": 351.08319671535685,
+          "UA_base_W_K": 446.3189744442797,
+          "UA_B_W_K": 336.93918400190614,
           "B_converged": true
         },
         {
           "index": 42,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 467.47274125431255,
-          "UA_B_W_K": 369.44017591762173,
+          "UA_base_W_K": 489.9169824719709,
+          "UA_B_W_K": 352.02899131075856,
           "B_converged": true
         },
         {
           "index": 43,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 272.3542774998836,
-          "UA_B_W_K": 247.48781147518224,
+          "UA_base_W_K": 273.27141639545306,
+          "UA_B_W_K": 239.0988672521444,
           "B_converged": true,
-          "gain_W": -327.77927700913006
+          "gain_W": -333.65990207124105
         },
         {
           "index": 44,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 519.3679500308024,
-          "UA_B_W_K": 388.73605153824593,
+          "UA_base_W_K": 559.3099734219742,
+          "UA_B_W_K": 368.3454138926829,
           "B_converged": true
         },
         {
           "index": 45,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 340.1777596686077,
-          "UA_B_W_K": 297.61370113638344,
+          "UA_base_W_K": 346.7033623932726,
+          "UA_B_W_K": 287.959293888199,
           "B_converged": true
         },
         {
           "index": 46,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 306.95001756111213,
-          "UA_B_W_K": 272.6630583461202,
+          "UA_base_W_K": 309.93059198344235,
+          "UA_B_W_K": 262.5103698692647,
           "B_converged": true
         },
         {
           "index": 47,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 584.1821569158856,
-          "UA_B_W_K": 414.50663983323835,
+          "UA_base_W_K": 657.2582249493128,
+          "UA_B_W_K": 392.4612372489618,
           "B_converged": true
         },
         {
           "index": 48,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 263.90392711797404,
-          "UA_B_W_K": 241.2169200554119,
+          "UA_base_W_K": 264.10386490172374,
+          "UA_B_W_K": 233.06618889998063,
           "B_converged": true,
-          "gain_W": -307.1044975330369
+          "gain_W": -294.4459305457967
         },
         {
           "index": 49,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 318.29986983660507,
-          "UA_B_W_K": 282.5450802703335,
+          "UA_base_W_K": 322.4773665024961,
+          "UA_B_W_K": 273.1316227726638,
           "B_converged": true
         },
         {
           "index": 50,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 292.77610531532673,
-          "UA_B_W_K": 262.0345093866178,
+          "UA_base_W_K": 294.52645408608345,
+          "UA_B_W_K": 252.38669363984192,
           "B_converged": true,
-          "gain_W": -320.39248138248604
+          "gain_W": -299.67024197536784
         },
         {
           "index": 51,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 393.1872590594428,
-          "UA_B_W_K": 329.3989580128969,
+          "UA_base_W_K": 404.59429868036807,
+          "UA_B_W_K": 316.11973001711993,
           "B_converged": true
         },
         {
           "index": 52,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 371.08233262375785,
-          "UA_B_W_K": 316.8019841428553,
+          "UA_base_W_K": 379.9598229484689,
+          "UA_B_W_K": 304.26760439194936,
           "B_converged": true
         },
         {
           "index": 53,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 336.9159196718424,
-          "UA_B_W_K": 294.5603359282332,
+          "UA_base_W_K": 342.6362840033176,
+          "UA_B_W_K": 284.15800648661485,
           "B_converged": true
         },
         {
           "index": 54,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 348.4631320298995,
-          "UA_B_W_K": 301.6846322435165,
+          "B_feasible": true,
+          "UA_base_W_K": 355.37624847896905,
+          "UA_B_W_K": 290.46681130482875,
           "B_converged": true
         },
         {
           "index": 55,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 278.99996850088354,
-          "UA_B_W_K": 253.56497034236833,
+          "UA_base_W_K": 280.5109519787304,
+          "UA_B_W_K": 245.87375898205448,
           "B_converged": true,
-          "gain_W": -324.2271250392796
+          "gain_W": -340.9418077617406
         },
         {
           "index": 56,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 306.213080014554,
-          "UA_B_W_K": 272.6971056042368,
+          "UA_base_W_K": 309.23043897706395,
+          "UA_B_W_K": 263.3400273455052,
           "B_converged": true
         },
         {
           "index": 57,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 367.2480797259626,
-          "UA_B_W_K": 314.8960465677828,
+          "UA_base_W_K": 374.7814096803103,
+          "UA_B_W_K": 302.69047444346154,
           "B_converged": true
         },
         {
@@ -841,50 +839,50 @@
           "base_feasible": false,
           "B_feasible": false,
           "UA_base_W_K": null,
-          "UA_B_W_K": 583.2614010811251,
+          "UA_B_W_K": 523.365172230589,
           "B_converged": true
         },
         {
           "index": 59,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 249.90794810077466,
-          "UA_B_W_K": 230.045856117727,
+          "UA_base_W_K": 249.56057424313826,
+          "UA_B_W_K": 222.39167455233593,
           "B_converged": true,
-          "gain_W": -311.98381896571937
+          "gain_W": -308.8337296716322
         }
       ]
     },
     "airmild": {
       "n": 28,
       "positive": 0,
-      "median_W": -297.5643511198225,
+      "median_W": -286.734589765784,
       "probability_positive": 0.0,
       "upper_95_probability_positive": 0.10146573557272467,
       "iqr_W": [
-        -305.27466112405546,
-        -294.57587325781344
+        -304.92668066312353,
+        -270.9920244555599
       ],
       "band90_W": [
-        -313.7721115806795,
-        -285.6664782097668
+        -317.2542556398474,
+        -257.6208824462907
       ],
       "attempted": 60,
       "base_feasible": 28,
-      "B_feasible": 42,
+      "B_feasible": 49,
       "first_30_attempts": {
         "n": 13,
         "positive": 0,
-        "median_W": -297.5421000166948,
+        "median_W": -282.4532271638441,
         "probability_positive": 0.0,
-        "upper_95_probability_positive": 0.2058166651865506,
+        "upper_95_probability_positive": 0.20581666518655062,
         "iqr_W": [
-          -300.0659928317905,
-          -294.7685128991807
+          -300.6247636354515,
+          -270.48257402773334
         ],
         "band90_W": [
-          -313.7524556273096,
-          -284.3745088180451
+          -317.0726462708528,
+          -248.62182620110417
         ]
       },
       "records": [
@@ -892,1068 +890,1071 @@
           "index": 0,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 442.5660440997189,
-          "UA_B_W_K": 356.78046979219494,
+          "UA_base_W_K": 450.38417694398885,
+          "UA_B_W_K": 338.41821526613137,
           "B_converged": true
         },
         {
           "index": 1,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 267.48615853510773,
-          "UA_B_W_K": 243.8164713235411,
+          "UA_base_W_K": 266.2244598736407,
+          "UA_B_W_K": 234.94336223946152,
           "B_converged": true,
-          "gain_W": -313.7996299153974
+          "gain_W": -316.7820712804614
         },
         {
           "index": 2,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 313.3727467448347,
-          "UA_B_W_K": 278.5262654537018,
+          "UA_base_W_K": 313.597234622475,
+          "UA_B_W_K": 267.71642195411624,
           "B_converged": true
         },
         {
           "index": 3,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 343.28299695900887,
-          "UA_B_W_K": 300.59854701624016,
+          "B_feasible": true,
+          "UA_base_W_K": 345.0316303477792,
+          "UA_B_W_K": 289.26357731157503,
           "B_converged": true
         },
         {
           "index": 4,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 339.7299226299363,
-          "UA_B_W_K": 294.6630286822576,
+          "UA_base_W_K": 338.4396204848462,
+          "UA_B_W_K": 280.4929021031036,
           "B_converged": true
         },
         {
           "index": 5,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 230.7640185296938,
-          "UA_B_W_K": 214.1952870790401,
+          "UA_base_W_K": 227.1685763948644,
+          "UA_B_W_K": 205.61224451839468,
           "B_converged": true,
-          "gain_W": -275.33956539157225
+          "gain_W": -240.93604857751916
         },
         {
           "index": 6,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 214.85036309325923,
-          "UA_B_W_K": 201.72474080580216,
+          "UA_base_W_K": 212.08986596600056,
+          "UA_B_W_K": 194.93174973700118,
           "B_converged": true,
-          "gain_W": -299.8186868622324
+          "gain_W": -317.5085087564398
         },
         {
           "index": 7,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 426.1812757572732,
-          "UA_B_W_K": 345.7408062765849,
+          "UA_base_W_K": 430.5027083370843,
+          "UA_B_W_K": 327.4037717176748,
           "B_converged": true
         },
         {
           "index": 8,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 258.79551722278,
-          "UA_B_W_K": 236.71135425049818,
+          "UA_base_W_K": 256.02870471577387,
+          "UA_B_W_K": 227.25469632886652,
           "B_converged": true,
-          "gain_W": -292.79516601795194
+          "gain_W": -270.48257402773334
         },
         {
           "index": 9,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 367.2951170696675,
-          "UA_B_W_K": 313.5657654003922,
+          "B_feasible": true,
+          "UA_base_W_K": 369.02643869254865,
+          "UA_B_W_K": 299.47690758591585,
           "B_converged": true
         },
         {
           "index": 10,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 205.40270115376495,
-          "UA_B_W_K": 192.7420366821632,
+          "UA_base_W_K": 202.2542872806676,
+          "UA_B_W_K": 185.48939654438135,
           "B_converged": true,
-          "gain_W": -302.6742139034559
+          "gain_W": -300.6247636354515
         },
         {
           "index": 11,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 210.7765337778974,
-          "UA_B_W_K": 197.7869612121469,
+          "UA_base_W_K": 207.47670862016628,
+          "UA_B_W_K": 190.50225864868077,
           "B_converged": true,
-          "gain_W": -294.7685128991807
+          "gain_W": -296.1971468662432
         },
         {
           "index": 12,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 262.2644931907123,
-          "UA_B_W_K": 238.84232125629632,
+          "UA_base_W_K": 259.4940767843081,
+          "UA_B_W_K": 228.94058757305015,
           "B_converged": true,
-          "gain_W": -300.0659928317905
+          "gain_W": -275.9480733558221
         },
         {
           "index": 13,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 241.82778863399852,
-          "UA_B_W_K": 222.60928125642212,
+          "UA_base_W_K": 239.13251048057094,
+          "UA_B_W_K": 213.66398426642954,
           "B_converged": true,
-          "gain_W": -297.2279670171615
+          "gain_W": -270.3097240449297
         },
         {
           "index": 14,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 295.0157072335557,
-          "UA_B_W_K": 264.27880497044305,
+          "UA_base_W_K": 293.4305853697853,
+          "UA_B_W_K": 253.25107358119044,
           "B_converged": true,
-          "gain_W": -290.3978044356936
+          "gain_W": -253.74567795016083
         },
         {
           "index": 15,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 228.18182284320895,
-          "UA_B_W_K": 212.0157885133256,
+          "UA_base_W_K": 225.38482159495746,
+          "UA_B_W_K": 204.06806143865774,
           "B_converged": true,
-          "gain_W": -297.5421000166948
+          "gain_W": -287.5482998086013
         },
         {
           "index": 16,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 315.0560170901373,
-          "UA_B_W_K": 280.0365801309811,
+          "UA_base_W_K": 315.15098312763485,
+          "UA_B_W_K": 269.3930054087887,
           "B_converged": true
         },
         {
           "index": 17,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 356.34893812749635,
-          "UA_B_W_K": 304.0382180665668,
+          "B_feasible": true,
+          "UA_base_W_K": 357.31171570151844,
+          "UA_B_W_K": 288.9129042528824,
           "B_converged": true
         },
         {
           "index": 18,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 390.88346124085473,
-          "UA_B_W_K": 329.11185853687937,
+          "UA_base_W_K": 397.0354429271764,
+          "UA_B_W_K": 315.57924270421404,
           "B_converged": true
         },
         {
           "index": 19,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 409.3062142541961,
-          "UA_B_W_K": 338.31542672198395,
+          "UA_base_W_K": 414.6296815415606,
+          "UA_B_W_K": 322.1450455854162,
           "B_converged": true
         },
         {
           "index": 20,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 296.8688042017217,
-          "UA_B_W_K": 266.4694673321609,
+          "UA_base_W_K": 296.7923524173749,
+          "UA_B_W_K": 256.6799198260909,
           "B_converged": true,
-          "gain_W": -313.72100610191774
+          "gain_W": -314.03398426800413
         },
         {
           "index": 21,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 319.7202453021449,
-          "UA_B_W_K": 282.2120692116576,
+          "UA_base_W_K": 319.12238451461644,
+          "UA_B_W_K": 270.2196112099253,
           "B_converged": true
         },
         {
           "index": 22,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 259.1870312959465,
-          "UA_B_W_K": 237.07897652813583,
+          "UA_base_W_K": 257.05681940443975,
+          "UA_B_W_K": 228.18333710586646,
           "B_converged": true,
-          "gain_W": -297.49395802641857
+          "gain_W": -282.4532271638441
         },
         {
           "index": 23,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 706.8306235338289,
-          "UA_B_W_K": 442.4458847640887,
+          "UA_base_W_K": null,
+          "UA_B_W_K": 415.53541022645794,
           "B_converged": true
         },
         {
           "index": 24,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 318.6774844089831,
-          "UA_B_W_K": 282.35994436317094,
+          "UA_base_W_K": 319.6614923142857,
+          "UA_B_W_K": 271.889995386295,
           "B_converged": true
         },
         {
           "index": 25,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 338.6631575674469,
-          "UA_B_W_K": 296.0182941413402,
+          "UA_base_W_K": 338.27672068000857,
+          "UA_B_W_K": 283.1796560127728,
           "B_converged": true
         },
         {
           "index": 26,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 425.14901341225533,
-          "UA_B_W_K": 346.7202975793969,
+          "UA_base_W_K": 430.5856068372068,
+          "UA_B_W_K": 329.2869441958561,
           "B_converged": true
         },
         {
           "index": 27,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 271.3440116986328,
-          "UA_B_W_K": 246.04793739000297,
+          "UA_base_W_K": 268.89025390108645,
+          "UA_B_W_K": 236.06614780225462,
           "B_converged": true,
-          "gain_W": -300.020989067109
+          "gain_W": -278.5096029931997
         },
         {
           "index": 28,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 322.32818025397,
-          "UA_B_W_K": 285.2294278572991,
+          "UA_base_W_K": 322.63624912115694,
+          "UA_B_W_K": 273.9902937617836,
           "B_converged": true
         },
         {
           "index": 29,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 367.6344146092263,
-          "UA_B_W_K": 314.5343812313394,
+          "B_feasible": true,
+          "UA_base_W_K": 368.3182146018826,
+          "UA_B_W_K": 299.579163213672,
           "B_converged": true
         },
         {
           "index": 30,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 401.0049624169146,
-          "UA_B_W_K": 330.63383196590144,
+          "UA_base_W_K": 401.2132156164884,
+          "UA_B_W_K": 311.78231031196367,
           "B_converged": true
         },
         {
           "index": 31,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 221.0279354013376,
-          "UA_B_W_K": 206.80333354953575,
+          "UA_base_W_K": 218.5152096216951,
+          "UA_B_W_K": 199.83917104313463,
           "B_converged": true,
-          "gain_W": -297.5866022229502
+          "gain_W": -306.90306569974473
         },
         {
           "index": 32,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 233.63567555471909,
-          "UA_B_W_K": 215.88680447713992,
+          "UA_base_W_K": 230.82818510326288,
+          "UA_B_W_K": 207.31957309045512,
           "B_converged": true,
-          "gain_W": -294.6831089000939
+          "gain_W": -265.63595117286104
         },
         {
           "index": 33,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 272.8323863396333,
-          "UA_B_W_K": 247.38117449095446,
+          "UA_base_W_K": 270.93776537256247,
+          "UA_B_W_K": 237.5290064892041,
           "B_converged": true,
-          "gain_W": -294.2541663309721
+          "gain_W": -264.8176907962461
         },
         {
           "index": 34,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 349.0903714096544,
-          "UA_B_W_K": 300.02268014288427,
+          "B_feasible": true,
+          "UA_base_W_K": 349.50055512936086,
+          "UA_B_W_K": 285.8397942916862,
           "B_converged": true
         },
         {
           "index": 35,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 207.40972636609956,
-          "UA_B_W_K": 194.8341820869822,
+          "UA_base_W_K": 204.07304915974186,
+          "UA_B_W_K": 187.59045047914816,
           "B_converged": true,
-          "gain_W": -283.91120801436045
+          "gain_W": -269.825883033654
         },
         {
           "index": 36,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 278.93262968439655,
-          "UA_B_W_K": 251.55059875256165,
+          "UA_base_W_K": 276.7190763170136,
+          "UA_B_W_K": 241.1234019678775,
           "B_converged": true,
-          "gain_W": -310.56112707877764
+          "gain_W": -295.03719870430723
         },
         {
           "index": 37,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 313.65794120889694,
-          "UA_B_W_K": 278.00197665813806,
+          "UA_base_W_K": 311.6536665848807,
+          "UA_B_W_K": 265.5753598576464,
           "B_converged": true
         },
         {
           "index": 38,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 214.79601664036,
-          "UA_B_W_K": 201.6274895284411,
+          "UA_base_W_K": 211.81458065980533,
+          "UA_B_W_K": 194.6647042057261,
           "B_converged": true,
-          "gain_W": -290.2011136078909
+          "gain_W": -295.6405437877602
         },
         {
           "index": 39,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 359.3150761460343,
-          "UA_B_W_K": 306.96492888579144,
+          "B_feasible": true,
+          "UA_base_W_K": 360.21573671915115,
+          "UA_B_W_K": 292.32207603572465,
           "B_converged": true
         },
         {
           "index": 40,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 252.95428838740457,
-          "UA_B_W_K": 231.65110484459706,
+          "UA_base_W_K": 250.54652386839408,
+          "UA_B_W_K": 222.47076515573673,
           "B_converged": true,
-          "gain_W": -297.50940153072406
+          "gain_W": -272.5032587177802
         },
         {
           "index": 41,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 360.9088551667063,
-          "UA_B_W_K": 310.71818410511855,
+          "B_feasible": true,
+          "UA_base_W_K": 362.75786847866533,
+          "UA_B_W_K": 297.71725477096425,
           "B_converged": true
         },
         {
           "index": 42,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 379.3046268808495,
-          "UA_B_W_K": 321.86955395944267,
+          "UA_base_W_K": 380.16879185217743,
+          "UA_B_W_K": 306.4890595916803,
           "B_converged": true
         },
         {
           "index": 43,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 252.69216181094723,
-          "UA_B_W_K": 231.94398012201955,
+          "UA_base_W_K": 250.70046707381616,
+          "UA_B_W_K": 223.37095919727278,
           "B_converged": true,
-          "gain_W": -309.1683064564577
+          "gain_W": -307.757095775316
         },
         {
           "index": 44,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 410.9126950335388,
-          "UA_B_W_K": 338.73390337209497,
+          "UA_base_W_K": 415.40801065490734,
+          "UA_B_W_K": 321.4888874860849,
           "B_converged": true
         },
         {
           "index": 45,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 306.35369612759763,
-          "UA_B_W_K": 273.6473750739865,
+          "UA_base_W_K": 306.9464480685654,
+          "UA_B_W_K": 264.0202779724631,
           "B_converged": true
         },
         {
           "index": 46,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 279.9066265973086,
-          "UA_B_W_K": 252.57044960272538,
+          "UA_base_W_K": 278.47194062298183,
+          "UA_B_W_K": 242.43897272942618,
           "B_converged": true,
-          "gain_W": -312.5092501980703
+          "gain_W": -299.3032103336591
         },
         {
           "index": 47,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 436.9366508576026,
-          "UA_B_W_K": 355.5531148972378,
+          "UA_base_W_K": 443.31908257627623,
+          "UA_B_W_K": 337.40005978578546,
           "B_converged": true
         },
         {
           "index": 48,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 245.1347592235137,
-          "UA_B_W_K": 226.1699825354106,
+          "UA_base_W_K": 242.5702490349277,
+          "UA_B_W_K": 217.74352850483166,
           "B_converged": true,
-          "gain_W": -288.92626571552137
+          "gain_W": -271.1618412648354
         },
         {
           "index": 49,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 289.15850202299936,
-          "UA_B_W_K": 260.9874382238844,
+          "UA_base_W_K": 288.5002417771356,
+          "UA_B_W_K": 251.46538676354064,
           "B_converged": true,
-          "gain_W": -306.62077140261226
+          "gain_W": -304.26788565091647
         },
         {
           "index": 50,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 267.8350547791535,
-          "UA_B_W_K": 243.15309107104522,
+          "UA_base_W_K": 265.6731329039441,
+          "UA_B_W_K": 233.44476272171613,
           "B_converged": true,
-          "gain_W": -299.2348188729811
+          "gain_W": -273.6747237542095
         },
         {
           "index": 51,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 339.6721665940995,
-          "UA_B_W_K": 295.66310426503026,
+          "UA_base_W_K": 340.34702886093135,
+          "UA_B_W_K": 283.1857701855542,
           "B_converged": true
         },
         {
           "index": 52,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 327.2307421003239,
-          "UA_B_W_K": 287.70680440411695,
+          "UA_base_W_K": 327.5738767793731,
+          "UA_B_W_K": 275.62553388579784,
           "B_converged": true
         },
         {
           "index": 53,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 302.0731118933783,
-          "UA_B_W_K": 269.7926160968011,
+          "UA_base_W_K": 301.8348966353698,
+          "UA_B_W_K": 259.5286469027,
           "B_converged": true
         },
         {
           "index": 54,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 311.44117160829296,
-          "UA_B_W_K": 276.10298133968115,
+          "UA_base_W_K": 311.69078451809867,
+          "UA_B_W_K": 265.1844962251348,
           "B_converged": true
         },
         {
           "index": 55,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 258.0524671630777,
-          "UA_B_W_K": 237.0371646700052,
+          "UA_base_W_K": 256.51529322108166,
+          "UA_B_W_K": 229.08720746147378,
           "B_converged": true,
-          "gain_W": -304.82595769786985
+          "gain_W": -312.86951363262324
         },
         {
           "index": 56,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 278.0451596692738,
-          "UA_B_W_K": 251.6077357736381,
+          "UA_base_W_K": 276.690289097781,
+          "UA_B_W_K": 242.21488495666154,
           "B_converged": true,
-          "gain_W": -322.42784902267886
+          "gain_W": -331.5382977560457
         },
         {
           "index": 57,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 320.7581350182019,
-          "UA_B_W_K": 283.59423727302845,
+          "UA_base_W_K": 319.780406597257,
+          "UA_B_W_K": 271.7474598696546,
           "B_converged": true
         },
         {
           "index": 58,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 695.3407471266582,
-          "UA_B_W_K": 434.1768027944444,
+          "UA_base_W_K": 785.4640002489379,
+          "UA_B_W_K": 404.9366880793971,
           "B_converged": true
         },
         {
           "index": 59,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 234.09587017794283,
-          "UA_B_W_K": 217.1161208129166,
+          "UA_base_W_K": 231.51339944322038,
+          "UA_B_W_K": 209.20491788468746,
           "B_converged": true,
-          "gain_W": -295.01005219657554
+          "gain_W": -285.9208797229667
         }
       ]
     },
     "airhot": {
-      "n": 44,
+      "n": 47,
       "positive": 0,
-      "median_W": -276.95547523763616,
+      "median_W": -261.61567965355016,
       "probability_positive": 0.0,
-      "upper_95_probability_positive": 0.06581877114493394,
+      "upper_95_probability_positive": 0.06175013471082448,
       "iqr_W": [
-        -286.6171690679985,
-        -272.1689674156455
+        -279.87799099009453,
+        -247.11177720045862
       ],
       "band90_W": [
-        -298.18030947702016,
-        -265.53642256401963
+        -295.5119056974832,
+        -227.33912178140648
       ],
       "attempted": 60,
-      "base_feasible": 44,
-      "B_feasible": 56,
+      "base_feasible": 47,
+      "B_feasible": 58,
       "first_30_attempts": {
-        "n": 21,
+        "n": 22,
         "positive": 0,
-        "median_W": -276.1513236190085,
+        "median_W": -252.44077250525788,
         "probability_positive": 0.0,
-        "upper_95_probability_positive": 0.13294591102652337,
+        "upper_95_probability_positive": 0.1273054316548387,
         "iqr_W": [
-          -284.4008040598651,
-          -272.44486521361614
+          -279.366969741695,
+          -244.9905822602184
         ],
         "band90_W": [
-          -291.08440189080784,
-          -266.68505209763043
+          -290.03769812849504,
+          -224.02912477617417
         ]
       },
       "records": [
         {
           "index": 0,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 351.59395944235763,
-          "UA_B_W_K": 303.5644364068703,
+          "B_feasible": true,
+          "UA_base_W_K": 347.7709339908223,
+          "UA_B_W_K": 288.61565750248843,
           "B_converged": true
         },
         {
           "index": 1,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 241.9639668575482,
-          "UA_B_W_K": 223.2909731644291,
+          "UA_base_W_K": 238.3449661280398,
+          "UA_B_W_K": 214.68516827323882,
           "B_converged": true,
-          "gain_W": -291.08440189080784
+          "gain_W": -287.3527801314699
         },
         {
           "index": 2,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 275.54452218118587,
-          "UA_B_W_K": 250.08466928009204,
+          "UA_base_W_K": 271.9199310620468,
+          "UA_B_W_K": 239.91615654712967,
           "B_converged": true,
-          "gain_W": -280.1944918865329
+          "gain_W": -261.7132709256871
         },
         {
           "index": 3,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 294.5160406457809,
-          "UA_B_W_K": 265.30765512340105,
+          "UA_base_W_K": 291.15229948344836,
+          "UA_B_W_K": 254.83572110984113,
           "B_converged": true,
-          "gain_W": -284.9541903591735
+          "gain_W": -280.2156394704698
         },
         {
           "index": 4,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 288.88457502892277,
-          "UA_B_W_K": 258.648137352403,
+          "UA_base_W_K": 282.9144678088409,
+          "UA_B_W_K": 245.9174160503881,
           "B_converged": true,
-          "gain_W": -268.7964633255028
+          "gain_W": -223.74749851945217
         },
         {
           "index": 5,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 210.64299432852644,
-          "UA_B_W_K": 197.2612984643514,
+          "UA_base_W_K": 205.3611299414118,
+          "UA_B_W_K": 188.7222842381705,
           "B_converged": true,
-          "gain_W": -254.5279991182938
+          "gain_W": -219.14339676072177
         },
         {
           "index": 6,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 199.58518163511042,
-          "UA_B_W_K": 188.4729402372611,
+          "UA_base_W_K": 195.64682787816838,
+          "UA_B_W_K": 181.66322819172782,
           "B_converged": true,
-          "gain_W": -280.77240915163384
+          "gain_W": -290.1790096020227
         },
         {
           "index": 7,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 338.6709492808558,
-          "UA_B_W_K": 293.4041955024989,
+          "UA_base_W_K": 333.4746328560339,
+          "UA_B_W_K": 278.4763224301957,
           "B_converged": true
         },
         {
           "index": 8,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 232.77387364009113,
-          "UA_B_W_K": 215.59518753726192,
+          "UA_base_W_K": 227.74827607403702,
+          "UA_B_W_K": 206.36377551008425,
           "B_converged": true,
-          "gain_W": -269.6206889506384
+          "gain_W": -244.16984762268066
         },
         {
           "index": 9,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 307.71032250970813,
-          "UA_B_W_K": 273.08861277174196,
+          "UA_base_W_K": 303.2934395874153,
+          "UA_B_W_K": 260.70191874348785,
           "B_converged": true
         },
         {
           "index": 10,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 192.00769896187893,
-          "UA_B_W_K": 181.12912137879923,
+          "UA_base_W_K": 187.8095455790291,
+          "UA_B_W_K": 173.94033667142304,
           "B_converged": true,
-          "gain_W": -284.4008040598651
+          "gain_W": -276.8209605553707
         },
         {
           "index": 11,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 195.41759982863505,
-          "UA_B_W_K": 184.47457305088327,
+          "UA_base_W_K": 190.914084007455,
+          "UA_B_W_K": 177.18147002103223,
           "B_converged": true,
-          "gain_W": -275.2535150064841
+          "gain_W": -270.2779630431528
         },
         {
           "index": 12,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 235.3031498757992,
-          "UA_B_W_K": 217.1907684572325,
+          "UA_base_W_K": 230.18498108397955,
+          "UA_B_W_K": 207.61310818228836,
           "B_converged": true,
-          "gain_W": -276.1513236190085
+          "gain_W": -249.0369045075372
         },
         {
           "index": 13,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 221.25124271210805,
-          "UA_B_W_K": 205.63368340479863,
+          "UA_base_W_K": 216.72440158866465,
+          "UA_B_W_K": 196.88793297737305,
           "B_converged": true,
-          "gain_W": -276.53745055918716
+          "gain_W": -247.52522814607255
         },
         {
           "index": 14,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 260.74332573893207,
-          "UA_B_W_K": 237.95574106156332,
+          "UA_base_W_K": 255.9199361287523,
+          "UA_B_W_K": 227.4962983526442,
           "B_converged": true,
-          "gain_W": -266.68505209763043
+          "gain_W": -229.38002365389207
         },
         {
           "index": 15,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 210.34590704378454,
-          "UA_B_W_K": 196.95071348656558,
+          "UA_base_W_K": 206.0420398968372,
+          "UA_B_W_K": 189.08597633143071,
           "B_converged": true,
-          "gain_W": -277.37349991608517
+          "gain_W": -262.75445609831877
         },
         {
           "index": 16,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 275.0037630919357,
-          "UA_B_W_K": 249.85624902714395,
+          "UA_base_W_K": 271.1945595533322,
+          "UA_B_W_K": 239.8453873685985,
           "B_converged": true,
-          "gain_W": -289.6267521741861
+          "gain_W": -286.30197106038304
         },
         {
           "index": 17,
-          "base_feasible": false,
+          "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 303.171547079721,
-          "UA_B_W_K": 268.0194509804049,
-          "B_converged": true
+          "UA_base_W_K": 298.52095867708994,
+          "UA_B_W_K": 254.72710428490765,
+          "B_converged": true,
+          "gain_W": -243.8597842933225
         },
         {
           "index": 18,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 326.39686410839874,
-          "UA_B_W_K": 287.0875903039449,
+          "UA_base_W_K": 324.4634985669577,
+          "UA_B_W_K": 275.3147510603022,
           "B_converged": true
         },
         {
           "index": 19,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 333.6671566496707,
-          "UA_B_W_K": 291.11317887661374,
+          "UA_base_W_K": 330.0269622335639,
+          "UA_B_W_K": 277.5177653650492,
           "B_converged": true
         },
         {
           "index": 20,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 264.05780481886933,
-          "UA_B_W_K": 241.14241521076863,
+          "UA_base_W_K": 260.7394591243154,
+          "UA_B_W_K": 231.81171024531213,
           "B_converged": true,
-          "gain_W": -289.5964257776877
+          "gain_W": -283.4527977254352
         },
         {
           "index": 21,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 277.89285857541813,
-          "UA_B_W_K": 251.27197116913084,
+          "UA_base_W_K": 273.23248796609124,
+          "UA_B_W_K": 240.15236475210128,
           "B_converged": true,
-          "gain_W": -276.12669711427816
+          "gain_W": -247.45278617283157
         },
         {
           "index": 22,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 234.23481181559745,
-          "UA_B_W_K": 216.86064798889663,
+          "UA_base_W_K": 229.89254749353753,
+          "UA_B_W_K": 208.1744163938466,
           "B_converged": true,
-          "gain_W": -274.3196425007636
+          "gain_W": -254.9650815133332
         },
         {
           "index": 23,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 431.3960915516315,
-          "UA_B_W_K": 352.99021909252406,
+          "UA_base_W_K": 430.55661778142905,
+          "UA_B_W_K": 334.96043813955674,
           "B_converged": true
         },
         {
           "index": 24,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 278.8524648176407,
-          "UA_B_W_K": 252.6075743644591,
+          "UA_base_W_K": 275.7860230538085,
+          "UA_B_W_K": 242.81574875237206,
           "B_converged": true,
-          "gain_W": -301.3324629601948
+          "gain_W": -306.34203011853697
         },
         {
           "index": 25,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 289.13954853092355,
-          "UA_B_W_K": 260.2775674328958,
+          "UA_base_W_K": 284.01400876371923,
+          "UA_B_W_K": 248.54845751702186,
           "B_converged": true,
-          "gain_W": -270.3834149267486
+          "gain_W": -241.54880627815146
         },
         {
           "index": 26,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 341.1330506724767,
-          "UA_B_W_K": 296.0767108125368,
+          "UA_base_W_K": 336.7058365583313,
+          "UA_B_W_K": 281.67766829199275,
           "B_converged": true
         },
         {
           "index": 27,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 241.97775246183951,
-          "UA_B_W_K": 222.74254259118456,
+          "UA_base_W_K": 236.9617482009403,
+          "UA_B_W_K": 213.1300594607849,
           "B_converged": true,
-          "gain_W": -275.06603826954415
+          "gain_W": -249.91646349718258
         },
         {
           "index": 28,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 281.25338262063013,
-          "UA_B_W_K": 254.71136212860486,
+          "UA_base_W_K": 277.3684429559871,
+          "UA_B_W_K": 244.18832576078975,
           "B_converged": true,
-          "gain_W": -272.44486521361614
+          "gain_W": -248.34716433287804
         },
         {
           "index": 29,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 308.3251332388189,
-          "UA_B_W_K": 274.0619045335695,
+          "UA_base_W_K": 302.9905114283203,
+          "UA_B_W_K": 260.85594578348434,
           "B_converged": true
         },
         {
           "index": 30,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 323.9110628874215,
-          "UA_B_W_K": 282.4983865496705,
+          "UA_base_W_K": 316.9519591556252,
+          "UA_B_W_K": 266.8518848091897,
           "B_converged": true
         },
         {
           "index": 31,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 205.18722546161823,
-          "UA_B_W_K": 193.19108002004924,
+          "UA_base_W_K": 201.404796142506,
+          "UA_B_W_K": 186.24129314531754,
           "B_converged": true,
-          "gain_W": -278.44388443510616
+          "gain_W": -280.7424553882779
         },
         {
           "index": 32,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 214.87990737798077,
-          "UA_B_W_K": 200.27608723061272,
+          "UA_base_W_K": 210.4282301311059,
+          "UA_B_W_K": 191.87314196253385,
           "B_converged": true,
-          "gain_W": -274.39440219933886
+          "gain_W": -243.54103402685178
         },
         {
           "index": 33,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 244.9549227968835,
-          "UA_B_W_K": 225.29549478562228,
+          "UA_base_W_K": 240.47709712752797,
+          "UA_B_W_K": 215.80019099885868,
           "B_converged": true,
-          "gain_W": -271.3412740217336
+          "gain_W": -240.03639300854138
         },
         {
           "index": 34,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 296.85774054887366,
-          "UA_B_W_K": 263.924666181581,
+          "UA_base_W_K": 292.03677283234845,
+          "UA_B_W_K": 251.34765784452318,
           "B_converged": true,
-          "gain_W": -289.56885839876895
+          "gain_W": -257.22482984215867
         },
         {
           "index": 35,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 193.1052319511171,
-          "UA_B_W_K": 182.42722863344827,
+          "UA_base_W_K": 188.62949251533104,
+          "UA_B_W_K": 175.18193910774986,
           "B_converged": true,
-          "gain_W": -265.3337232345589
+          "gain_W": -247.33163434636435
         },
         {
           "index": 36,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 247.57856293443865,
-          "UA_B_W_K": 226.98717744439284,
+          "UA_base_W_K": 242.6062644210667,
+          "UA_B_W_K": 217.04521927005806,
           "B_converged": true,
-          "gain_W": -284.69476690302463
+          "gain_W": -264.45197092680564
         },
         {
           "index": 37,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 271.67105697989723,
-          "UA_B_W_K": 246.55871408084693,
+          "UA_base_W_K": 265.88557373825194,
+          "UA_B_W_K": 234.98560303191712,
           "B_converged": true,
-          "gain_W": -264.3973583398565
+          "gain_W": -226.46444955034121
         },
         {
           "index": 38,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 199.13922784236897,
-          "UA_B_W_K": 188.0622035192588,
+          "UA_base_W_K": 194.93150737934639,
+          "UA_B_W_K": 181.0649413602683,
           "B_converged": true,
-          "gain_W": -270.8163319360974
+          "gain_W": -269.4687186291426
         },
         {
           "index": 39,
-          "base_feasible": false,
+          "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 303.2052738237247,
-          "UA_B_W_K": 268.77309616639286,
-          "B_converged": true
+          "UA_base_W_K": 298.4048018307588,
+          "UA_B_W_K": 255.90747164990202,
+          "B_converged": true,
+          "gain_W": -261.61567965355016
         },
         {
           "index": 40,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 229.80003846650803,
-          "UA_B_W_K": 212.81455307830407,
+          "UA_base_W_K": 225.31307466198683,
+          "UA_B_W_K": 203.87492476687947,
           "B_converged": true,
-          "gain_W": -275.610861154742
+          "gain_W": -248.0801879500027
         },
         {
           "index": 41,
-          "base_feasible": false,
+          "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 303.9025847870855,
-          "UA_B_W_K": 271.1601926144815,
-          "B_converged": true
+          "UA_base_W_K": 299.86689926808805,
+          "UA_B_W_K": 259.54882106917114,
+          "B_converged": true,
+          "gain_W": -279.54034250971927
         },
         {
           "index": 42,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 313.2658170426947,
-          "UA_B_W_K": 277.6555726560566,
+          "UA_base_W_K": 307.64295521630913,
+          "UA_B_W_K": 264.27588504538136,
           "B_converged": true
         },
         {
           "index": 43,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 229.917985757885,
-          "UA_B_W_K": 213.2939694929763,
+          "UA_base_W_K": 225.91026195740872,
+          "UA_B_W_K": 204.9132720766686,
           "B_converged": true,
-          "gain_W": -286.8456315753706
+          "gain_W": -279.27502344140066
         },
         {
           "index": 44,
           "base_feasible": false,
           "B_feasible": true,
-          "UA_base_W_K": 335.34163361349124,
-          "UA_B_W_K": 291.9759846345583,
+          "UA_base_W_K": 330.9770354391103,
+          "UA_B_W_K": 277.5027393189112,
           "B_converged": true
         },
         {
           "index": 45,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 270.8961141199607,
-          "UA_B_W_K": 246.66933735558638,
+          "UA_base_W_K": 267.9223170044071,
+          "UA_B_W_K": 237.52390245355926,
           "B_converged": true,
-          "gain_W": -287.46130746104063
+          "gain_W": -282.70183414438407
         },
         {
           "index": 46,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 250.47643487777137,
-          "UA_B_W_K": 229.50201815638053,
+          "UA_base_W_K": 246.2813087638296,
+          "UA_B_W_K": 219.82894765311562,
           "B_converged": true,
-          "gain_W": -288.6045332030758
+          "gain_W": -270.88635579953825
         },
         {
           "index": 47,
           "base_feasible": false,
-          "B_feasible": false,
-          "UA_base_W_K": 349.2384888665347,
-          "UA_B_W_K": 303.11179824967803,
+          "B_feasible": true,
+          "UA_base_W_K": 344.7721401248675,
+          "UA_B_W_K": 288.1111256488537,
           "B_converged": true
         },
         {
           "index": 48,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 223.4025762118678,
-          "UA_B_W_K": 208.16527159456254,
+          "UA_base_W_K": 218.94441031075672,
+          "UA_B_W_K": 199.8409442390669,
           "B_converged": true,
-          "gain_W": -267.4976865873705
+          "gain_W": -246.11776354012227
         },
         {
           "index": 49,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 257.7770413187071,
-          "UA_B_W_K": 236.41148574282133,
+          "UA_base_W_K": 254.1120948359904,
+          "UA_B_W_K": 227.24722381463732,
           "B_converged": true,
-          "gain_W": -282.83967357499796
+          "gain_W": -274.4314235684842
         },
         {
           "index": 50,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 240.5153038479219,
-          "UA_B_W_K": 221.433131057294,
+          "UA_base_W_K": 235.89702729290752,
+          "UA_B_W_K": 212.07386293093083,
           "B_converged": true,
-          "gain_W": -275.26706798001806
+          "gain_W": -246.89192005455288
         },
         {
           "index": 51,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 291.0727132121606,
-          "UA_B_W_K": 260.9969535187292,
+          "UA_base_W_K": 286.8707188423387,
+          "UA_B_W_K": 249.6732409769028,
           "B_converged": true,
-          "gain_W": -286.54101489887444
+          "gain_W": -267.29905207651063
         },
         {
           "index": 52,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 284.54355501050594,
-          "UA_B_W_K": 256.4780285625404,
+          "UA_base_W_K": 280.50101203738274,
+          "UA_B_W_K": 245.3279849167683,
           "B_converged": true,
-          "gain_W": -280.6703150802023
+          "gain_W": -255.09678578940293
         },
         {
           "index": 53,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 266.28929081060477,
-          "UA_B_W_K": 242.47694694613682,
+          "UA_base_W_K": 262.61579010633426,
+          "UA_B_W_K": 232.79041443043482,
           "B_converged": true,
-          "gain_W": -298.49826762033945
+          "gain_W": -298.2812055082295
         },
         {
           "index": 54,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 273.72884250213383,
-          "UA_B_W_K": 247.88304381422634,
+          "UA_base_W_K": 270.2055539909247,
+          "UA_B_W_K": 237.70398054552228,
           "B_converged": true,
-          "gain_W": -299.0101170193543
+          "gain_W": -292.2503224351026
         },
         {
           "index": 55,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 234.04556344378616,
-          "UA_B_W_K": 217.3754924534313,
+          "UA_base_W_K": 230.40160530578683,
+          "UA_B_W_K": 209.53907092855405,
           "B_converged": true,
-          "gain_W": -281.7535233109111
+          "gain_W": -282.10879093438325
         },
         {
           "index": 56,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 247.95503800195283,
-          "UA_B_W_K": 227.8350412545657,
+          "UA_base_W_K": 243.91178695044493,
+          "UA_B_W_K": 218.81206341339794,
           "B_converged": true,
-          "gain_W": -296.3785466648774
+          "gain_W": -296.9097270956463
         },
         {
           "index": 57,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 277.1719818695027,
-          "UA_B_W_K": 251.19795722889194,
+          "UA_base_W_K": 272.13010420842517,
+          "UA_B_W_K": 240.17392311493572,
           "B_converged": true,
-          "gain_W": -270.1867708351642
+          "gain_W": -243.71449024748154
         },
         {
           "index": 58,
           "base_feasible": false,
           "B_feasible": false,
-          "UA_base_W_K": 425.2538689072757,
-          "UA_B_W_K": 346.50483866124125,
+          "UA_base_W_K": 421.99160647411514,
+          "UA_B_W_K": 327.0877458276462,
           "B_converged": true
         },
         {
           "index": 59,
           "base_feasible": true,
           "B_feasible": true,
-          "UA_base_W_K": 215.1404450285316,
-          "UA_B_W_K": 201.1944000515465,
+          "UA_base_W_K": 210.94350519739572,
+          "UA_B_W_K": 193.3592529866781,
           "B_converged": true,
-          "gain_W": -274.335124873679
+          "gain_W": -260.4370037397489
         }
       ]
     }
