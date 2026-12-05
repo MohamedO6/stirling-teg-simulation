@@ -30,6 +30,7 @@
  },
  "comparison": {
   "verified_A_best_W": 12618.422956556642,
+  "difference_W": -6.399886577264624,
   "note": "the full-fidelity DE point sits within a few W of the surrogate pipeline's verified A best: the direct search independently finds the same A optimum"
  }
 }

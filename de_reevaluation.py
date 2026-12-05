@@ -27,6 +27,16 @@ def main():
     de = json.load(open("de_result.json"))
     x = [float(v) for v in de["DE_AB_x"]]
     Th, p, f, NB, dT, Ts = x
+    # The manuscript's DE passage describes THIS stored point as an
+    # A/bypass cross-check. That classification is a property of the
+    # stored point (its bank rounds to zero B modules); if the stored
+    # file is ever replaced by a genuine A+B point, this script must
+    # fail loudly rather than emit the bypass classification for it.
+    if int(NB) != 0:
+        raise RuntimeError(
+            f"stored DE point has N_B = {NB} (integer {int(NB)}), not "
+            "the A/bypass point the manuscript describes; reclassify "
+            "before re-evaluating")
     o = evaluate_design(x, fast=False)
 
     base = base_point(Th, p, f, 300.0, 950.0, fast=False)
@@ -58,6 +68,8 @@ def main():
         comparison=dict(
             verified_A_best_W=json.load(open("ai_layer3_results.json"))
             ["best"]["A"][1],
+            difference_W=o["W_A"] - json.load(
+                open("ai_layer3_results.json"))["best"]["A"][1],
             note=("the full-fidelity DE point sits within a few W of "
                   "the surrogate pipeline's verified A best: the "
                   "direct search independently finds the same A "

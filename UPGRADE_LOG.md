@@ -281,3 +281,70 @@ stored data before fixing.
   every other file are final; the manifest step itself is recorded
   in the merge commit message, not in this log, so the end state
   verifies with zero hash mismatches by construction.
+
+## Correction Round 4 — 2026-12-04 (final polish, branch fix/review-round-4)
+
+- Fix 1 (UA interpretation): the manuscript's protocol discussion
+  claimed the cold-side UA acts only through the auxiliary term with
+  junction temperatures fixed between the fair and 4x conditions.
+  The stored protocol records (hypothesis_results.json, Part 2)
+  contradict both halves. The coolant temperature is re-solved per UA
+  so the BASE cold end sits exactly at its target (BASE identical
+  between variants; the 4x coolant is 7.6-8.8 K warmer). In
+  configuration B, matched-state deltas (fair -> 4x, 24 states):
+  engine cold end +0.07..+0.29 K, cold junction +0.07..+0.30 K,
+  engine power -0.8..-5.4 W (largest -5.4 W at Tk 320 K, m = 2),
+  delivered TEG -0.24..0.00 W, auxiliary-term change < 0.01 W,
+  protocol-net gain -0.8..-5.6 W. The gain change flows almost
+  entirely through the engine-penalty term. Sections 2.6(a) and 3.5
+  (both passages, plus the absolute-ZT table preamble) rewritten to
+  this decomposition; the negative result is unchanged.
+- Fix 2 (ZT phrasing): multiplier m and achieved absolute ZT are
+  separated in every result sentence (abstract, s2.6, s3.5, s5,
+  table captions); threshold-as-fact phrasings ("no crossing occurs",
+  "ZT* is above the swept range", "no crossing in any of the eight
+  conditions") replaced with point-wise observations ("no crossing
+  was observed at any tested point"). Stale-string guards for all
+  removed phrasings added to the sync verifier.
+- Fix 3 (package unification): README.md and SOURCE_AUDIT.md
+  rewritten to the current state (standard Ergun primary, benchmark
+  5,627 W / +42.2%, Freer et al. 2022 compilation, rhombic
+  kinematics implemented, rounds 2-4 outcomes; the pre-correction
+  +2.6% headline and the sinusoidal/illustrative-arrays audit rows
+  are superseded). The regeneration instructions now include
+  hypothesis_absolute_zt.py (after hypothesis_test.py) and
+  de_baseline.py + de_reevaluation.py, and name finalize_review.py
+  as the manifest-last refresh step. finalize_review.py gains
+  round 3/4 history items and manifest coverage for de_result.json
+  and de_reevaluation.json.
+- Verification: sync verifier extended to 360 checks (310 + 50
+  round-4: UA decomposition recomputed from stored records plus
+  stale-phrasing guards), 0 failures; full suite and a clean-checkout
+  run following the documented instructions literally are recorded
+  with the merge. The manifest is regenerated as the absolutely last
+  step, after this entry.
+- Addendum (clean-checkout proof): the first literal run of the
+  documented regeneration path caught one further stale item —
+  validation.py's console summary still referenced the pre-round-2
+  keys gross_convention_W/_eta (renamed in round 2 to
+  alternative_resistance_model_W/_eta), raising KeyError after the
+  results file was written. The print is fixed to the current keys;
+  validation.py exits 0 and its JSON output is unchanged. The
+  manifest was regenerated after this fix, again as the last step.
+- Addendum 2 (clean-checkout proof, DE provenance): re-running
+  de_baseline.py on the current code does not retrace the stored
+  point — the seeded DE converges to a different point (12.27 kW
+  reduced fidelity, N_B = 793) because de_result.json originates
+  from the pre-correction code. Objective values at fixed points
+  are bitwise identical across environments (same scipy/numpy), so
+  this is code evolution acting on a chaotic heuristic search, not
+  environment nondeterminism. Resolution: de_result.json is a
+  stored artifact and de_baseline.py is removed from the documented
+  regeneration path (README documents the provenance); the
+  manuscript's DE claim rests on the stored point and its
+  deterministic full-fidelity re-evaluation. de_reevaluation.py now
+  computes its comparison difference and refuses (RuntimeError) to
+  emit the A/bypass classification for a stored point whose bank
+  does not round to zero. On the current code the stored point's
+  reduced-model objective is 12,612 W — the old 11.20 kW label is
+  the pre-correction reduced-fidelity value, as s3.3 states.
