@@ -80,6 +80,57 @@ strings in `highlights.txt`.
    embedded figures are exactly those referenced by the manuscript
    (step2_ladder.png, step4_v2.png, step5_v3.png).
 
+## Styling pass (author's standing document standard)
+
+Applied on branch `submission/ate-styling` by `submission/restyle_ate.py`
+(kept in the package so the pass is reproducible) and verified by
+`submission/verify_styling.py`. Formatting only — no wording, number or
+scientific content changed.
+
+- **One font everywhere — Times New Roman:** set at run level for every
+  run (body, headings, title page, all table cells, captions, the footer
+  page-number field, the reference list), in `docDefaults`, in all 165
+  styles of each file, and in the theme major/minor Latin fonts;
+  `fontTable.xml` pruned to the single TNR entry. This eliminated the 4
+  Consolas runs (code filenames) and the coloured built-in template
+  styles (blue `Caption`, `Title`, Heading 4–9 and Char styles, the
+  Courier `macro` styles) that the original build had inherited.
+- **All text black (000000)** — headings and table text included. The
+  only exception: the 10 DOI URLs in the reference list, which were
+  plain text in the original build, are now real clickable hyperlinks
+  coloured 0563C1 and underlined, exactly the DOI strings as printed
+  (visible text unchanged). All other URLs (GitHub repository, NASA
+  NTRS, Ohio University) remain black plain text.
+- **Unified margins:** 2.54 cm on all four sides in every section of
+  both documents (verified identical); line spacing 1.5 via the Normal
+  style in both files (the cover letter was unified from 1.15 to 1.5);
+  page numbers present (manuscript footer PAGE field intact);
+  continuous line numbering in the manuscript untouched.
+- **Polish:** the manuscript title-page block (destination line, title,
+  authors, affiliations, corresponding-author line) is fully centred;
+  heading hierarchy set to H1 14 / H2 13 / H3 12 pt, bold, black, TNR
+  (Title style 18 pt); all 4 tables keep "Table Grid" with bold header
+  rows that now repeat across pages (`tblHeader`).
+
+**Verification (`verify_styling.py`, all checks passed):**
+
+- Font/colour audit — manuscript: 728 runs audited, 718 black TNR +
+  10 DOI-blue TNR, 0 nonconforming; cover letter: 24/24 runs black TNR;
+  165/165 styles in each file conform (Hyperlink style blue by design);
+  theme Latin fonts = Times New Roman in both files.
+- Content re-verification against the pre-styling documents — paragraph
+  texts identical (303 paragraphs, tables included), numeric-token
+  multisets identical (1,146 tokens), reference list identical
+  (18 entries, same order), CRediT paragraph identical, all 44 headline
+  numbers present; cover-letter text identical (17 paragraphs).
+- Margins — every section of both documents at 2.54 cm on all sides.
+- Visual check — LibreOffice renders: manuscript 25 pages, cover
+  letter 2 pages; title page centred; DOI links render blue/underlined,
+  all other text black.
+- The `submission/` package files are outside the audit-manifest
+  coverage (only `manuscript_submission.md` is covered, unchanged), so
+  no manifest regeneration was required.
+
 ## Repository cleanup (author instruction: no redundant versions)
 
 Removed in one cleanup commit (no history rewriting):
