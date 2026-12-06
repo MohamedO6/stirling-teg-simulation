@@ -1,6 +1,6 @@
 {
   "audit_date": "2026-12-04",
-  "base_commit": "85f0a76a4e007909e31d1b859d60f518b3d3b1e3",
+  "base_commit": "a4f54ccacc43ba6242baa51cc05ac9eaac855ea9",
   "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
   "dependencies": {
     "numpy": "2.5.5",
@@ -17,7 +17,7 @@
   "reproduction_passed": 32,
   "reproduction_total": 32,
   "sha256": {
-    "AUDIT.md": "7899f091c418c9ca65369caac1185c13493e60a301ff725af359e01a40a12e03",
+    "AUDIT.md": "b878277a85442a43bfce526bf659b78ec88c75f6b337736ea8e5fe26fc6770d5",
     "FULL_REVIEW.md": "65f689f7c4d93348b341a74c38214399b49549c2171b1793c5b2007e2de772c2",
     "MODEL_INPUTS.md": "ae8146fe11104008efa8407c05422b47028fdf2ba66ab691510a8f9ce6f3435f",
     "NOTES.md": "f403d2c48dcad0587b99500b1005b718e5a707f245f676ac36fc63cbecf51fb0",
@@ -35,7 +35,7 @@
     "ai_layer3_results.json": "b022c1095e0659faebb6a457f033d7794015aa8fb095975fabfcee706430d5c7",
     "analysis_regeneration_log.txt": "caeb6555711e4952510e802b5ca7929a21746fe867c4a6a8272a4e27d380756b",
     "audit.py": "837cb370fe23fcfc2f8577d4cb0548a69ae4e3e43ffb9b43f77864438ad5f4bb",
-    "audit_test_log.txt": "a04a92079bd07aa87dd1ce15ca96a72198412778686e7eb07004cfbd029ac130",
+    "audit_test_log.txt": "6092bbb3bb53b2148ba88e748c724391e2ae617115da3a2963c81b7d1a859ef9",
     "bop.py": "495e70fbae9689281987ec0de5f919d83912e96f3237ad329fceb5993a71dcb3",
     "bop_results.json": "4b6176bab85972e55083d1d307d5731f6fe74f4a426b79f1f13fe60a8c7074b8",
     "dataset3.csv": "a089f8c3d58b14ecaa7244bbbe223ac5375c210c4017ad6e2916ebb65fe996af",
@@ -61,7 +61,6 @@
     "hypothesis_test.py": "915c0a7e0424a19b3e53bb2dbfc40dd02bd98f4801e098347cc21b5e56d916b9",
     "kinematics_check.py": "917cb4f1237c641310365e3e799bde5015a61aac4eada2757ddf2e5ce0a14864",
     "losses.py": "34915ae078fa148cac40cbdddd102fbe3ac80fdca3760d8d712ad0be181da750",
-    "manuscript.md": "9b18dc14d1aeded2c671ce0f042bbb8b1e3159891e4b115d13f30207dc3679b2",
     "manuscript_submission.md": "9b18dc14d1aeded2c671ce0f042bbb8b1e3159891e4b115d13f30207dc3679b2",
     "numerical_review.py": "d9e3ed07cf93973de82e7e26f3e860dbbbc5e6b05a2f9cb5aa588e327552f21e",
     "numerical_review_log.txt": "4a241a7219d4e50eb4d36a1cc8c74b40b8bb551e57522c1170fe47126ceb5fe7",
@@ -86,7 +85,7 @@
     "step2_ladder.png": "ddca75a1940225387f984d5ffa1c56f8b23d6b2eb06247def96fde1a15f27f81",
     "step4_v2.png": "10d11c2a4f001f094889f60abbe39774a953c3231a4d81d5e47189c78836f087",
     "step5_v3.png": "75a58c0d82dfdb20c1f87ce6c31392b41f6bb9738d6c38eaf40cd2497008256e",
-    "sync_manuscript_results.py": "bb0e61bcc1347d75bed8f0f7131cc8fe3c332ab912fdf86eea3df2191270c4a7",
+    "sync_manuscript_results.py": "aea1c9781f05a93d1da6aa8d6159593b99a817d157127df6d01ab9d5303db0fb",
     "system.py": "d8ca4900d46c8beff2c849068197095b1d2b8c5692c993bdbef8cd2fe24c3101",
     "system2.py": "48e80482ec88eaee3ec1a4529c0f37930f0d16dd6cc8647514c1d8a147d98753",
     "teg.py": "058f31a8834732502ba97dd1df88b449c3e8437300bf09ff4e71926c8a50982b",

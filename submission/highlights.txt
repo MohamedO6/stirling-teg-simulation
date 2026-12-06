@@ -1,0 +1,5 @@
+Exhaust bottoming adds 5.49 kW conditioned TEG power at the reference point
+Cold-end insertion is negative at every tested point, even at absolute ZT 5
+Air cooling cuts the bottoming net advantage from +113% (water) to +27%
+98.5% of the exhaust gain is heat the engine already discards, not conversion
+Balance of plant, not the device, decides air-cooled bottoming
