@@ -1,6 +1,7 @@
 """
-Numeric synchronisation check: manuscript.md and manuscript_submission.md
-against the stored result files.
+Numeric synchronisation check: manuscript_submission.md (the single
+canonical manuscript; the former byte-identical manuscript.md copy was
+removed in the ATE submission cleanup) against the stored result files.
 
 Round 2: 18 headline checks x 2 manuscripts.
 Round 3 (2026-12-04): extended to a full audit -- every cell of Table 2
@@ -294,7 +295,7 @@ def check_round4(text, tag):
       "\u2264 5", "abs-ZT sweep point-wise claim")
 
 
-for fn in ("manuscript_submission.md", "manuscript.md"):
+for fn in ("manuscript_submission.md",):
     text = open(fn, encoding="utf-8").read()
     check_tables(text, fn)
     check_values(text, fn)

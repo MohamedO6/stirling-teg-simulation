@@ -1,6 +1,6 @@
 # Computational audit — final comprehensive review, 2026-12-04 (incl. Correction Round 2)
 
-Reviewed state: `85f0a76a4e007909e31d1b859d60f518b3d3b1e3` (branch fix/review-round-2, merged to main); upgrade baseline `ed02f3d2e959731658bf29180ccbdbec13a63ac3`; audited baseline `76d3d75`.
+Reviewed state: `a4f54ccacc43ba6242baa51cc05ac9eaac855ea9` (branch fix/review-round-2, merged to main); upgrade baseline `ed02f3d2e959731658bf29180ccbdbec13a63ac3`; audited baseline `76d3d75`.
 Scope: implementation consistency, source/claim checks and numerical reproducibility.
 
 ## Corrections
